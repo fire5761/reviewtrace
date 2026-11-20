@@ -14,6 +14,9 @@ def test_is_patch():
     assert is_patch(news("2026-01-01", "Patch 1.0.2 notes"))
     assert is_patch(news("2026-01-01", "Hotfix"))
     assert not is_patch(news("2026-01-01", "Thank you for 1 year!"))
+    assert not is_patch(news("2026-01-01", "Update 1.2 Sneak Peek: New Area"))
+    assert not is_patch(news("2026-01-01", "Update 1.1.0.18 on the Test Branch"))
+    assert is_patch(news("2026-01-01", "Patch Notes 1.2.0.3"))
 
 
 def test_window_rules():

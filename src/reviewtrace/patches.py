@@ -77,8 +77,15 @@ def fetch_histogram(appid: int) -> dict:
     return {"rollup_type": res.get("rollup_type"), "rollups": rollups, "recent": recent}
 
 
+# 예고·테스트 브랜치·이벤트 공지는 실제 배포가 아니므로 패치로 보지 않는다
+NOT_PATCH_RE = re.compile(r"(sneak peek|coming|test branch|teaser|roadmap|sale|bundle|thank you|win a|community update)", re.I)
+
+
 def is_patch(item: dict) -> bool:
-    return "patchnotes" in [t.lower() for t in item.get("tags", [])] or bool(PATCH_RE.search(item["title"]))
+    title = item.get("title", "")
+    if NOT_PATCH_RE.search(title):
+        return False
+    return "patchnotes" in [t.lower() for t in item.get("tags", [])] or bool(PATCH_RE.search(title))
 
 
 @dataclass
@@ -140,20 +147,27 @@ def build_windows(news: list[dict], release: str | None, hist: dict | None,
     return out
 
 
-def run(config_path: Path, out_dir: Path) -> dict:
+def run(config_path: Path, out_dir: Path, offline: bool = False) -> dict:
     cfg = json.loads(config_path.read_text(encoding="utf-8"))
     rule = cfg["t1_window"]
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "games": []}
     for g in cfg["games"]:
         appid = g["appid"]
-        news = fetch_news(appid)
-        release = fetch_release_date(appid)
-        try:
-            hist = fetch_histogram(appid)
-        except Exception as e:  # 히스토그램은 참고용이라 실패해도 진행
-            hist = None
-            print(f"[warn] histogram {appid}: {e}")
+        if offline:  # 이미 받은 파일로 다시 계산 (규칙만 바꿨을 때)
+            news = json.loads((out_dir / f"patch_news_{appid}.json").read_text(encoding="utf-8"))
+            hp = out_dir / f"review_histogram_{appid}.json"
+            hist = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else None
+            prev = json.loads((out_dir / "patch_candidates.json").read_text(encoding="utf-8"))
+            release = next((x["release_date"] for x in prev["games"] if x["appid"] == appid), None)
+        else:
+            news = fetch_news(appid)
+            release = fetch_release_date(appid)
+            try:
+                hist = fetch_histogram(appid)
+            except Exception as e:  # 히스토그램은 참고용이라 실패해도 진행
+                hist = None
+                print(f"[warn] histogram {appid}: {e}")
         wins = build_windows(news, release, hist, rule["days"], rule["exclude_first_days_after_release"])
         (out_dir / f"patch_news_{appid}.json").write_text(
             json.dumps(news, ensure_ascii=False, indent=1), encoding="utf-8")
