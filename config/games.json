@@ -1,0 +1,12 @@
+{
+  "languages": ["english", "koreana"],
+  "games": [
+    {"role": "main", "name": "Hollow Knight: Silksong", "appid": 1030300,
+     "use": "H1 평가·T1·비용 측정"},
+    {"role": "sub", "name": "Sengoku Dynasty", "appid": 1702010,
+     "use": "표본 부족·기간 연장 동작 확인 (정답 라벨 없음)"}
+  ],
+  "t1_window": {"days": 30, "min_negative": 150, "max_diff_ratio": 0.20,
+                "exclude_first_days_after_release": 30,
+                "cut_at_next_patch": true}
+}

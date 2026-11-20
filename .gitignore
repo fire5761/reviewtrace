@@ -1,0 +1,19 @@
+# 원문 리뷰·정제 데이터는 저장소에 올리지 않는다 (기획서 A8)
+data/raw/
+data/clean/
+*.parquet
+*.duckdb
+
+# 비밀 정보
+.env
+*.env
+!.env.example
+
+# 로컬 점검 파일·캐시
+env_check*.txt
+setup_log*.txt
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
