@@ -1,5 +1,6 @@
 # 검증·결정 기록 (기획서 부록 E5 이어 쓰기)
 
-| 날짜 | 단계 | 목표 | 입력·제약 | AI 산출물 | 사람 수정·테스트 | 채택·기각과 이유 | 다음 행동 |
+| 날짜 | 단계 | 목표 | 입력·제약 | 한 일 | 확인·테스트 | 결정과 이유 | 다음 행동 |
 |---|---|---|---|---|---|---|---|
-| 11.20 | 1단계 | 저장소·환경 준비 | Windows PC, 비공개 저장소, 원문·키 제외(A8) | 폴더 구조·.gitignore·requirements·설정 파일 (Claude) | PC 도구 점검(env_check): git·Python PATH 없음, Miniconda 3.13·RTX 4060 Ti 8GB·LM Studio 있음 | 채택 — Miniconda로 전용 환경 reviewtrace(Python 3.11.18, conda-forge) 생성·패키지 설치 확인(setup_log: OK) | 2단계 유형 정의서 v0.1 |
+| 11.20 | 1단계 | 저장소·환경 준비 | Windows PC, 비공개 저장소, 원문·키 제외(A8) | 폴더 구조·.gitignore·requirements·설정 파일을 만들었다 | PC 도구를 점검했다: git·Python은 PATH에 없고, Miniconda 3.13·RTX 4060 Ti 8GB·LM Studio가 있다. 전용 환경 설치 후 import 확인(OK 3.11.18) | Miniconda로 전용 환경 reviewtrace(Python 3.11)를 쓰기로 했다. 시스템 Python을 건드리지 않기 위해서다 | 2단계 유형 정의서 v0.1 |
+| 11.20 | 2단계 | 유형 정의서 v0.1 | 기획서 A3·A4·A7, 경계·제외 칸 공백 0 | 유형 정의서 v0.1과 types.json을 작성했다. Silksong에 맞춰 런백·사망 시 재화 손실은 밸런스·난이도, 번역 품질은 기타(현지화)로 경계를 정했다 | 10개 유형의 경계·제외 칸이 모두 채워졌는지 확인했다 | v0.1로 정답 라벨 기준을 삼는다. 기타의 절반 이상이 한 사유면 v0.2에서 유형 추가를 검토한다 | 3단계 패치 날짜 확인 |
