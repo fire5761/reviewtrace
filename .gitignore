@@ -17,3 +17,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 .ipynb_checkpoints/
+
+# 개인 기록 (저장소에 올리지 않음): 기말 보고서용 AI 활용 기록 등
+private/
