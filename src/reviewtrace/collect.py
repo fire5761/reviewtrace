@@ -111,7 +111,8 @@ def clean(rows: list[dict], min_chars: int = 10) -> tuple[list[dict], Counter]:
             excluded["리뷰 ID 중복"] += 1
             continue
         seen_id.add(rid)
-        text = (r.get("review") or "").strip()
+        # 본문에 적힌 SteamID64 형식 숫자는 개인 식별 정보이므로 가린다 (R08)
+        text = STEAMID_RE.sub("[STEAMID]", (r.get("review") or "").strip())
         if len(text) < min_chars:
             excluded["10자 미만"] += 1
             continue
@@ -228,6 +229,7 @@ def run(root: Path, offline: bool = False, log=print) -> dict:
             "collected_total": len(rows),
             "excluded": dict(excluded),
             "clean_total": len(cleaned),
+            "masked_steamid_reviews": sum(1 for r in cleaned if "[STEAMID]" in r["review"]),
             "clean_by_language": dict(Counter(r["language"] for r in cleaned)),
             "weekly_negative": weekly_counts(cleaned),
             "windows": [{k: w[k] for k in ("patch_date", "start", "end", "days", "excluded", "negatives_en_ko")}

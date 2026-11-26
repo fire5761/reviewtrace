@@ -89,3 +89,8 @@ def test_fetch_negative_new_api_pages_and_params():
     assert sent[0]["review_type"] == 2 and sent[0]["languages"] == ["koreana"]
     assert sent[0]["filter"] == 1 and sent[0]["purchase_type"] == 1
     assert st["pages"] == 2
+
+
+def test_clean_masks_steamid_in_text():
+    out, _ = clean([rv(1, "add me 76561198000000000 for coop help please")])
+    assert "7656119" not in out[0]["review"] and "[STEAMID]" in out[0]["review"]
