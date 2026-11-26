@@ -2,7 +2,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from reviewtrace.collect import _strip, choose_pair, clean, pii_check, window_counts  # noqa: E402
+import json  # noqa: E402
+
+from reviewtrace.collect import _strip, choose_pair, clean, fetch_negative, pii_check, window_counts  # noqa: E402
 
 TS_2025_10_20 = 1760918400  # 2025-10-20 00:00 UTC
 
@@ -55,3 +57,35 @@ def test_pii_check(tmp_path):
     p = tmp_path / "x.jsonl"
     p.write_text('{"review": "id 76561198000000000"}\n', encoding="utf-8")
     assert "SteamID64 형식 숫자 1건" in pii_check([p])[0]
+
+
+class _Resp:
+    def __init__(self, data, status=200):
+        self.status_code, self._d = status, data
+
+    def json(self):
+        return self._d
+
+    def raise_for_status(self):
+        pass
+
+
+def test_fetch_negative_new_api_pages_and_params():
+    pages = {"*": {"response": {"cursor": "c1", "reviews": [
+                {"recommendationid": "1", "voted_up": False, "review": "bad",
+                 "author": {"steamid": "76561198000000000", "playtime_at_review": 5}}]}},
+             "c1": {"response": {"cursor": "c1", "reviews": []}}}
+    sent = []
+
+    def fake_get(url, params, **kw):
+        body = json.loads(params["input_json"])
+        sent.append(body)
+        assert "api.steampowered.com/IUserReviewsService/GetAppReviews" in url
+        assert kw["allow_redirects"] is False
+        return _Resp(pages[body["cursor"]])
+
+    rows, st = fetch_negative(1030300, "koreana", sleep=0, get=fake_get, log=lambda m: None)
+    assert [r["recommendationid"] for r in rows] == ["1"] and "author" not in rows[0]
+    assert sent[0]["review_type"] == 2 and sent[0]["languages"] == ["koreana"]
+    assert sent[0]["filter"] == 1 and sent[0]["purchase_type"] == 1
+    assert st["pages"] == 2

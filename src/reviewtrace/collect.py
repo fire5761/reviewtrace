@@ -1,6 +1,9 @@
 """4단계: 비추천 리뷰 수집·정제, 작성자 정보 제거, T1 묶음 A·B 확정.
 
-- 수집: Steam GetAppReviews (store.steampowered.com/appreviews), 비추천만, 언어별.
+- 수집: Steam IUserReviewsService/GetAppReviews (api.steampowered.com), 비추천만, 언어별.
+  기존 store.steampowered.com/appreviews 는 2026-10-22에 종료되어 상점 첫 화면으로 돌아간다.
+  새 API는 input_json 하나로 받는다: filter 1=최신순, purchase_type 1=전체, review_type 2=비추천
+  (logs/diag_reviews2.log 에서 확인).
 - 작성자 정보: author 객체(steamid 등)는 받는 즉시 버리고 디스크에 쓰지 않는다 (R08).
   플레이 시간(작성 시점)만 편향 점검(A7)용으로 남긴다.
 - 정제: 10자 미만 제외, 리뷰 ID 중복·같은 본문 중복 제거, 언어 불일치 제외 (05 처리 흐름).
@@ -21,14 +24,15 @@ from pathlib import Path
 import requests
 
 UA = {"User-Agent": "reviewtrace-course-project/0.1"}
-REVIEWS_URL = "https://store.steampowered.com/appreviews/{appid}"
+REVIEWS_URL = "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/"
 LANG_CODE = {"english": "en", "koreana": "ko"}
 STEAMID_RE = re.compile(r"\b7656119\d{10}\b")
 
 # 리뷰에서 남길 필드 (author 객체는 저장하지 않는다)
 KEEP = ("recommendationid", "language", "review", "timestamp_created", "timestamp_updated",
         "voted_up", "votes_up", "steam_purchase", "received_for_free",
-        "written_during_early_access", "timestamp_dev_responded")
+        "written_during_early_access", "timestamp_dev_responded", "refunded",
+        "primarily_steam_deck")
 
 
 def _strip(r: dict) -> dict:
@@ -39,30 +43,37 @@ def _strip(r: dict) -> dict:
     return out
 
 
-def fetch_negative(appid: int, language: str, sleep: float = 1.0, max_pages: int = 2000,
-                   log=print) -> tuple[list[dict], dict]:
-    """비추천 리뷰를 커서로 끝까지 받는다. 429·5xx·시간 초과는 지수 백오프로 재시도 (R07)."""
+def _params(appid: int, language: str, cursor: str, num_per_page: int = 100) -> dict:
+    body = {"appid": appid, "filter": 1, "purchase_type": 1, "review_type": 2,
+            "languages": [language], "num_per_page": num_per_page, "cursor": cursor}
+    return {"input_json": json.dumps(body)}
+
+
+def fetch_negative(appid: int, language: str, sleep: float = 2.0, max_pages: int = 2000,
+                   log=print, get=None) -> tuple[list[dict], dict]:
+    """비추천 리뷰를 커서로 끝까지 받는다.
+    키 없는 호출은 한도가 낮으므로 쪽마다 2초 쉬고, 429·5xx·시간 초과·리디렉션은
+    지수 백오프로 재시도한다 (R07). get 은 테스트에서 requests.get 대신 넣는다."""
+    get = get or requests.get
     cursor, seen_cursors, rows = "*", set(), []
-    stats = {"pages": 0, "retries": 0, "total_reported": None}
+    stats = {"pages": 0, "retries": 0}
     for _ in range(max_pages):
-        params = {"json": 1, "filter": "recent", "language": language, "review_type": "negative",
-                  "purchase_type": "all", "num_per_page": 100, "cursor": cursor}
         for attempt in range(6):
             try:
-                resp = requests.get(REVIEWS_URL.format(appid=appid), params=params, headers=UA, timeout=30)
-                if resp.status_code == 429 or resp.status_code >= 500:
+                resp = get(REVIEWS_URL, params=_params(appid, language, cursor), headers=UA,
+                           timeout=30, allow_redirects=False)
+                if resp.status_code == 429 or resp.status_code >= 500 or 300 <= resp.status_code < 400:
                     raise requests.HTTPError(f"status {resp.status_code}")
-                data = resp.json()
+                resp.raise_for_status()
+                data = resp.json()["response"]
                 break
-            except (requests.RequestException, ValueError) as e:
+            except (requests.RequestException, ValueError, KeyError) as e:
                 stats["retries"] += 1
-                wait = min(60, 2 ** attempt * 2)
+                wait = min(120, 2 ** attempt * 5)
                 log(f"[retry] {appid} {language} {e} → {wait}s 대기")
                 time.sleep(wait)
         else:
             raise RuntimeError(f"{appid} {language}: 재시도 6회 실패")
-        if stats["total_reported"] is None:
-            stats["total_reported"] = (data.get("query_summary") or {}).get("total_reviews")
         batch = data.get("reviews") or []
         stats["pages"] += 1
         rows.extend(_strip(r) for r in batch)
@@ -71,7 +82,7 @@ def fetch_negative(appid: int, language: str, sleep: float = 1.0, max_pages: int
             break
         seen_cursors.add(nxt)
         cursor = nxt
-        if stats["pages"] % 20 == 0:
+        if stats["pages"] % 10 == 0:
             log(f"  {appid} {language}: {stats['pages']}쪽, {len(rows)}건")
         time.sleep(sleep)
     return rows, stats
@@ -197,7 +208,7 @@ def run(root: Path, offline: bool = False, log=print) -> dict:
             p = raw_dir / f"{appid}_{lang}.jsonl"
             if offline:
                 part = read_jsonl(p)
-                st = {"pages": None, "retries": None, "total_reported": None}
+                st = {"pages": None, "retries": None}
             else:
                 log(f"[수집] {g['name']} {lang}")
                 part, st = fetch_negative(appid, lang, log=log)
