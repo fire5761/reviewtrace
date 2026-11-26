@@ -139,3 +139,38 @@ def write_timing_log(root: Path) -> Path:
         w.writeheader()
         w.writerows(rows)
     return out
+
+
+RECHECK_FIELDS = ("review_id", "chars", "before_labels", "after_labels", "before_note", "after_note",
+                  "changed", "recheck_seconds", "rechecked_at")
+
+
+def recheck_path(label_file: Path) -> Path:
+    return label_file.with_name(f"{label_file.stem}_recheck_log.csv")
+
+
+def read_recheck(path: Path) -> dict[str, dict]:
+    return read_labels(path)
+
+
+def recheck_entry(prev_entry: dict | None, before: dict, after: dict, chars: int, seconds: float,
+                  at: str) -> dict:
+    """재확인 기록 한 줄. 같은 리뷰를 두 번 고쳐도 before 는 처음 라벨을 유지한다."""
+    b_lab = prev_entry["before_labels"] if prev_entry else before["labels"]
+    b_note = prev_entry["before_note"] if prev_entry else before["other_note"]
+    sec = (float(prev_entry["recheck_seconds"]) if prev_entry else 0.0) + seconds
+    return {"review_id": before["review_id"], "chars": chars, "before_labels": b_lab,
+            "after_labels": after["labels"], "before_note": b_note, "after_note": after["other_note"],
+            "changed": int(b_lab != after["labels"] or b_note != after["other_note"]),
+            "recheck_seconds": round(sec, 1), "rechecked_at": at}
+
+
+def write_recheck(path: Path, rows: dict[str, dict], order: list[str]) -> None:
+    tmp = path.with_suffix(".tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=RECHECK_FIELDS)
+        w.writeheader()
+        for rid in order:
+            if rid in rows:
+                w.writerow({k: rows[rid].get(k, "") for k in RECHECK_FIELDS})
+    tmp.replace(path)

@@ -4,6 +4,10 @@
   python scripts/label_tool.py --set dev              # 개발셋 50건 → labels/dev_v1_labels.csv
   python scripts/label_tool.py --set eval             # 시험셋 200건 → labels/eval_v1_labels.csv
   python scripts/label_tool.py --set dev --relabel    # 7일 뒤 재라벨 → labels/dev_v1_relabel.csv (첫 라벨은 보여 주지 않음)
+  python scripts/label_tool.py --set eval --recheck-min-chars 1000
+      # 긴 리뷰 재확인: 1000자 이상만 첫 라벨을 띄운 채 다시 보고 고친다.
+      # 라벨 파일의 labels·other_note·uncertain 만 바뀌고, seconds·labeled_at(직접 분류 시간)은 첫 라벨 값을 유지한다.
+      # 바뀐 내역과 재확인 시간은 labels/eval_v1_labels_recheck_log.csv 에 남는다.
 
 - 한 건 저장할 때마다 파일에 바로 쓴다. 창을 닫았다가 다시 열면 이어서 한다.
 - 시간은 리뷰가 화면에 보인 순간부터 저장까지 잰다. 쉬는 동안은 '일시정지'를 누른다.
@@ -24,12 +28,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from reviewtrace.labeling import (label_path, load_items, load_types, make_row, parse_guide,  # noqa: E402
-                                  read_labels, validate, write_labels, write_timing_log)
+                                  read_labels, read_recheck, recheck_entry, recheck_path, validate,
+                                  write_labels, write_recheck, write_timing_log)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--set", choices=["dev", "eval"], required=True)
 ap.add_argument("--relabel", action="store_true")
+ap.add_argument("--recheck-min-chars", type=int, default=0)
 args = ap.parse_args()
+RECHECK = args.recheck_min_chars > 0
+if RECHECK and args.relabel:
+    sys.exit("재확인은 첫 라벨 파일에만 쓴다 (--relabel 과 같이 쓰지 않는다)")
 
 types = load_types(ROOT)
 guide_version = types["guide_version"]
@@ -38,19 +47,25 @@ items = load_items(ROOT, args.set, args.relabel)
 order = [x["review_id"] for x in items]
 out_path = label_path(ROOT, args.set, args.relabel)
 saved = read_labels(out_path)
+rc_path = recheck_path(out_path)
+rechecked = read_recheck(rc_path) if RECHECK else {}
+if RECHECK:
+    items = [x for x in items if len(x["review"]) >= args.recheck_min_chars and x["review_id"] in saved]
+done_ids = rechecked if RECHECK else saved
 type_ids = [t["id"] for t in types["types"]]
 
 
 class App:
     def __init__(self, root):
         self.root = root
-        mode = "재라벨" if args.relabel else "첫 라벨"
+        mode = (f"긴 리뷰 재확인({args.recheck_min_chars}자 이상, {len(items)}건)" if RECHECK
+                else "재라벨" if args.relabel else "첫 라벨")
         root.title(f"ReviewTrace 라벨링 — {args.set} {mode} (유형 정의서 {guide_version})")
         root.geometry("1280x900")
         for name in ("TkDefaultFont", "TkTextFont"):
             tkfont.nametofont(name).configure(family="Malgun Gothic", size=11)
         self.paused, self.t0, self.acc = False, time.monotonic(), 0.0
-        self.idx = next((i for i, x in enumerate(items) if x["review_id"] not in saved), len(items) - 1)
+        self.idx = next((i for i, x in enumerate(items) if x["review_id"] not in done_ids), len(items) - 1)
 
         top = ttk.Frame(root, padding=8)
         top.pack(fill="x")
@@ -114,8 +129,9 @@ class App:
         return self.acc + (0 if self.paused else time.monotonic() - self.t0)
 
     def tick(self):
-        done = sum(1 for r in order if r in saved)
-        self.status.configure(text=f"{self.idx + 1} / {len(items)}번째 리뷰  ·  저장 {done}건  ·  "
+        done = sum(1 for x in items if x["review_id"] in done_ids)
+        self.status.configure(text=f"{self.idx + 1} / {len(items)}번째 리뷰  ·  {'재확인' if RECHECK else '저장'} {done}건  ·  "
+                                   f"{len(items[self.idx]['review'])}자  ·  "
                                    f"언어 {items[self.idx]['language']}  ·  플레이 {items[self.idx]['playtime_bucket']}")
         self.timer.configure(text=("[일시정지] " if self.paused else "") + f"이 리뷰 {self.elapsed():.0f}초")
         self.root.after(500, self.tick)
@@ -138,7 +154,7 @@ class App:
         self.none.set(bool(prev) and not labs)
         self.unc.set(bool(prev) and prev["uncertain"] == "1")
         self.note.set(prev["other_note"] if prev else "")
-        self.acc = float(prev["seconds"]) if prev else 0.0
+        self.acc = 0.0 if RECHECK else (float(prev["seconds"]) if prev else 0.0)
         self.t0 = time.monotonic()
         self.on_change()
 
@@ -170,9 +186,18 @@ class App:
             messagebox.showwarning("확인", err)
             return False
         it = items[self.idx]
-        saved[it["review_id"]] = make_row(it, labs, self.note.get(), self.unc.get(), guide_version,
-                                          datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                          self.elapsed())
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        if RECHECK:
+            before = saved[it["review_id"]]
+            after = make_row(it, labs, self.note.get(), self.unc.get(), guide_version,
+                             before["labeled_at"], float(before["seconds"]))
+            rechecked[it["review_id"]] = recheck_entry(rechecked.get(it["review_id"]), before, after,
+                                                       len(it["review"]), self.elapsed(), now)
+            saved[it["review_id"]] = after
+            write_recheck(rc_path, rechecked, order)
+        else:
+            saved[it["review_id"]] = make_row(it, labs, self.note.get(), self.unc.get(), guide_version,
+                                              now, self.elapsed())
         write_labels(out_path, saved, order)
         write_timing_log(ROOT)
         return True
@@ -180,9 +205,9 @@ class App:
     def save_next(self):
         if not self.save():
             return
-        nxt = next((i for i in range(self.idx + 1, len(items)) if items[i]["review_id"] not in saved), None)
+        nxt = next((i for i in range(self.idx + 1, len(items)) if items[i]["review_id"] not in done_ids), None)
         if nxt is None:
-            nxt = next((i for i, x in enumerate(items) if x["review_id"] not in saved), None)
+            nxt = next((i for i, x in enumerate(items) if x["review_id"] not in done_ids), None)
         if nxt is None:
             messagebox.showinfo("완료", f"{len(items)}건을 모두 저장했습니다.\n{out_path.relative_to(ROOT)}")
             return
@@ -195,7 +220,7 @@ class App:
             self.show()
 
     def on_close(self):
-        done = sum(1 for r in order if r in saved)
+        done = sum(1 for x in items if x["review_id"] in done_ids)
         if messagebox.askokcancel("닫기", f"저장된 {done}/{len(items)}건은 파일에 있습니다. "
                                           "지금 화면의 저장하지 않은 선택은 사라집니다. 닫을까요?"):
             self.root.destroy()
