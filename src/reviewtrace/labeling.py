@@ -4,6 +4,8 @@
   review_id, split, labels("T01;T02", 없으면 빈 값), other_note, uncertain, guide_version, labeled_at, seconds
 - 라벨 파일·시간 기록은 labels/ 에 두고 저장소에 올린다. 본문은 data/clean 에서 읽기만 한다 (A8).
 - AI는 정답 라벨을 만들지 않는다 (06). 이 모듈은 사람이 고른 라벨을 저장·검사만 한다.
+- 영어 리뷰에는 참고용 한국어 번역(AI 번역, data/clean/translations_ko.jsonl, 저장소 제외)을
+  원문 아래에 보여 줄 수 있다. 번역을 보였는지는 timing_log.csv 의 translation_shown 열에 남긴다.
 """
 from __future__ import annotations
 
@@ -45,6 +47,11 @@ def parse_guide(md_text: str) -> dict[str, dict]:
     return out
 
 
+def load_translations(root: Path) -> dict[str, str]:
+    p = root / "data" / "clean" / "translations_ko.jsonl"
+    return {r["review_id"]: r["ko"] for r in read_jsonl(p)} if p.exists() else {}
+
+
 def load_items(root: Path, set_name: str, relabel: bool = False) -> list[dict]:
     """라벨할 리뷰 목록. 순서는 시드 고정 무작위(재라벨은 다른 시드로 순서를 바꾼다)."""
     ids_file, split = SETS[set_name]
@@ -57,7 +64,9 @@ def load_items(root: Path, set_name: str, relabel: bool = False) -> list[dict]:
     missing = [x["review_id"] for x in meta if x["review_id"] not in text]
     if missing:
         raise RuntimeError(f"정제본에 없는 리뷰 ID {len(missing)}건: {missing[:3]}")
-    items = [{**x, "split": split, "review": text[x["review_id"]]} for x in meta]
+    ko = load_translations(root)
+    items = [{**x, "split": split, "review": text[x["review_id"]], "ko": ko.get(x["review_id"], "")}
+             for x in meta]
     random.Random(7 if relabel else 1).shuffle(items)
     return items
 
@@ -113,17 +122,20 @@ def write_timing_log(root: Path) -> Path:
         if p.exists():
             with p.open(encoding="utf-8") as f:
                 meta.update({r["review_id"]: r for r in csv.DictReader(f)})
+    ko = load_translations(root)
     rows = []
     for p in sorted(lab.glob("*_labels.csv")) + sorted(lab.glob("*_relabel.csv")):
         rnd = "relabel" if p.stem.endswith("relabel") else "first"
         for r in read_labels(p).values():
             mm = meta.get(r["review_id"], {})
             rows.append({"file": p.name, "round": rnd, "split": r["split"], "review_id": r["review_id"],
-                         "language": mm.get("language", ""), "seconds": r["seconds"],
+                         "language": mm.get("language", ""),
+                         "translation_shown": int(r["review_id"] in ko), "seconds": r["seconds"],
                          "labeled_at": r["labeled_at"]})
     out = lab / "timing_log.csv"
     with out.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=("file", "round", "split", "review_id", "language", "seconds", "labeled_at"))
+        w = csv.DictWriter(f, fieldnames=("file", "round", "split", "review_id", "language", "translation_shown",
+                                          "seconds", "labeled_at"))
         w.writeheader()
         w.writerows(rows)
     return out

@@ -8,6 +8,8 @@
 - 한 건 저장할 때마다 파일에 바로 쓴다. 창을 닫았다가 다시 열면 이어서 한다.
 - 시간은 리뷰가 화면에 보인 순간부터 저장까지 잰다. 쉬는 동안은 '일시정지'를 누른다.
 - 단축키: 1–9 = T01–T09, 0 = T10, Ctrl+Enter = 저장하고 다음
+- 영어 리뷰는 data/clean/translations_ko.jsonl 이 있으면 원문 아래에 참고용 한국어 번역을 보여 준다.
+  라벨은 원문 기준으로 정한다.
 """
 import argparse
 import sys
@@ -44,7 +46,7 @@ class App:
         self.root = root
         mode = "재라벨" if args.relabel else "첫 라벨"
         root.title(f"ReviewTrace 라벨링 — {args.set} {mode} (유형 정의서 {guide_version})")
-        root.geometry("1280x820")
+        root.geometry("1280x900")
         for name in ("TkDefaultFont", "TkTextFont"):
             tkfont.nametofont(name).configure(family="Malgun Gothic", size=11)
         self.paused, self.t0, self.acc = False, time.monotonic(), 0.0
@@ -59,8 +61,15 @@ class App:
 
         body = ttk.Frame(root, padding=(8, 0))
         body.pack(fill="both", expand=True)
-        self.text = tk.Text(body, wrap="word", font=("Malgun Gothic", 13), height=18, padx=10, pady=10)
-        self.text.pack(side="left", fill="both", expand=True)
+        left = ttk.Frame(body)
+        left.pack(side="left", fill="both", expand=True)
+        ttk.Label(left, text="원문 (라벨은 원문 기준)").pack(anchor="w")
+        self.text = tk.Text(left, wrap="word", font=("Malgun Gothic", 13), height=12, padx=10, pady=10)
+        self.text.pack(fill="both", expand=True)
+        ttk.Label(left, text="참고용 한국어 번역 (AI 번역 · 판단은 원문으로)").pack(anchor="w", pady=(6, 0))
+        self.ko = tk.Text(left, wrap="word", font=("Malgun Gothic", 12), height=10, padx=10, pady=8,
+                          background="#fbf8ee")
+        self.ko.pack(fill="both", expand=True)
         right = ttk.Frame(body, padding=(12, 0))
         right.pack(side="right", fill="y")
 
@@ -117,6 +126,11 @@ class App:
         self.text.delete("1.0", "end")
         self.text.insert("1.0", it["review"])
         self.text.configure(state="disabled")
+        self.ko.configure(state="normal")
+        self.ko.delete("1.0", "end")
+        self.ko.insert("1.0", it["ko"] or ("(한국어 원문 — 번역 없음)" if it["language"] == "koreana"
+                                           else "(번역 없음)"))
+        self.ko.configure(state="disabled")
         prev = saved.get(it["review_id"])
         labs = set(prev["labels"].split(";")) - {""} if prev else set()
         for tid, v in self.vars.items():
