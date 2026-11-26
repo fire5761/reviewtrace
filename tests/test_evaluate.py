@@ -42,3 +42,10 @@ def test_bertopic_predict_rule():
     assert predict(assign, mapping, None) == {"a": {"T03"}, "b": set()}
     assert predict(assign, mapping, 0.25) == {"a": {"T03", "T08"}, "b": set()}
     assert clean_text("[h1]Title[/h1] text [spoiler]x[/spoiler]") == "Title text x"
+
+
+def test_split_sentences():
+    from reviewtrace.baseline_bertopic import split_sentences
+    s = split_sentences("[h1]Bad[/h1]\nThe runback is way too long. Music is ok!\n보스까지 가는 길이 너무 길다.")
+    assert "The runback is way too long." in s and "보스까지 가는 길이 너무 길다." in s
+    assert all(len(x) >= 12 for x in s)

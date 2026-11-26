@@ -81,7 +81,7 @@ def main():
         cand_a[k] = evaluate(gold_dev, pred, dev_ids, jt_dev)["macro_f1"]
     best_k = max(cand_a, key=lambda k: (cand_a[k], -k))
     cand_b = {}
-    for th in (None, 0.1, 0.2, 0.3, 0.4, 0.5):
+    for th in (None, 0.01, 0.1, 0.2, 0.3, 0.4, 0.5):
         pred = bt_predict({i: assign[i] for i in dev_ids}, mapping, th)
         cand_b["배정 토픽만" if th is None else str(th)] = evaluate(gold_dev, pred, dev_ids, jt_dev)["macro_f1"]
     best_b = max(cand_b, key=lambda k: (cand_b[k], k == "배정 토픽만"))

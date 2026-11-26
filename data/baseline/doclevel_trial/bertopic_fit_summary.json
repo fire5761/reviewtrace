@@ -1,0 +1,10 @@
+{
+ "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "seed": 42,
+ "nr_topics": 25,
+ "min_cluster_size": 40,
+ "fit_docs": 10793,
+ "apply_docs": 250,
+ "outlier_share_fit": 0.219,
+ "n_topics": 16
+}
