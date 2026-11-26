@@ -1,0 +1,65 @@
+{
+ "created_at": "2026-11-26T09:26:39+00:00",
+ "game": "Hollow Knight: Silksong",
+ "appid": 1030300,
+ "seed": 20261126,
+ "strata": "언어별 비율 배정 후 언어 안에서 작성 시점 플레이 시간 구간(2h미만·2-20h·20h이상·모름)별 비율 배정",
+ "bundles": {
+  "A": {
+   "start": "2025-10-14",
+   "end": "2025-11-06"
+  },
+  "B": {
+   "start": "2025-11-07",
+   "end": "2025-12-06"
+  }
+ },
+ "population": {
+  "A": 568,
+  "B": 456,
+  "묶음 밖": 9969
+ },
+ "counts": {
+  "eval-v1 A": 100,
+  "eval-v1 B": 100,
+  "dev-v1 묶음 밖": 50
+ },
+ "id_overlap_dev_eval": 0,
+ "duplicate_ids": 0,
+ "by_split_language": {
+  "dev-v1": {
+   "english": 46,
+   "koreana": 4
+  },
+  "eval-v1": {
+   "english": 191,
+   "koreana": 9
+  }
+ },
+ "by_split_playtime": {
+  "dev-v1": {
+   "2-20h": 21,
+   "20h이상": 27,
+   "2h미만": 2
+  },
+  "eval-v1": {
+   "2-20h": 59,
+   "20h이상": 135,
+   "2h미만": 6
+  }
+ },
+ "population_language": {
+  "A": {
+   "english": 549,
+   "koreana": 19
+  },
+  "B": {
+   "english": 430,
+   "koreana": 26
+  },
+  "묶음 밖": {
+   "english": 9079,
+   "koreana": 890
+  }
+ }
+}

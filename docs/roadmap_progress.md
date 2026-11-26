@@ -8,8 +8,8 @@
 | 2 | 9주차 | 유형 정의서 v0.1 | 완료 (PR #2) | docs/type_definition_v0.1.md |
 | 3 | 9주차 | 패치 날짜 확인, 묶음 후보 | 완료 (PR #3) | data/manifest/patch_candidates.md |
 | 4 | 9주차 | 주·보조 게임 비추천 수집·정제, 작성자 정보 제거, 묶음 A·B 확정 | 완료 (PR #5) | data_manifest.json, pii_check.log |
-| 5 | 10주차 | 개발셋 50건·시험셋 200건 추출 (ID 분리, 중복 0) | 다음 | |
-| 6 | 10주차 | 개발셋 50건 라벨 + 직접 분류 시간 측정 | 예정 | timing_log.csv |
+| 5 | 10주차 | 개발셋 50건·시험셋 200건 추출 (ID 분리, 중복 0) | 완료 (PR #6) | data/splits/split_summary.json |
+| 6 | 10주차 | 개발셋 50건 라벨 + 직접 분류 시간 측정 | 다음 | timing_log.csv |
 | 7 | 10주차 | 시험셋 200건 라벨 | 예정 | eval_v1_labels.csv |
 | 8 | 10주차 | 기준선 A(키워드)·B(BERTopic) | 예정 | 기준선 지표표 |
 | 9 | 11주차 | 분류 프롬프트·모델 선택(개발셋), 신뢰도 기준 | 예정 | |
