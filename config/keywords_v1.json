@@ -1,0 +1,27 @@
+{
+ "version": "keywords_v1",
+ "source": "유형 정의서 v0.1 2절 '정의'·'포함' 칸의 낱말과 그 직접 동의어·영어 번역만 썼다. 시험셋을 보고 낱말을 더하거나 빼지 않는다.",
+ "match": "영어는 소문자로 바꾼 뒤 정규식(낱말 경계), 한국어는 부분 문자열. 유형마다 맞은 낱말 수가 min_hits 이상이면 그 유형을 붙인다.",
+ "types": {
+  "T01": {"en": ["\\bfps\\b", "frame ?rates?", "frame ?drops?", "\\bstutter\\w*", "\\blag\\w*", "\\bloading\\b", "load times?", "overheat\\w*", "\\bmemory\\b", "\\bvram\\b", "\\bperformance\\b", "\\boptimi[sz]\\w*", "unoptimi[sz]\\w*"],
+          "ko": ["프레임", "끊김", "버벅", "렉", "로딩", "발열", "메모리", "최적화"]},
+  "T02": {"en": ["\\bbugs?\\b", "\\bbugged\\b", "\\bbuggy\\b", "\\bcrash\\w*", "\\bfreez\\w*", "\\bfroze\\w*", "soft ?lock\\w*", "corrupt\\w*", "\\bglitch\\w*", "hit ?box\\w*", "not responding"],
+          "ko": ["버그", "튕김", "튕기", "튕겨", "크래시", "멈춤", "멈춰", "진행 불가", "진행불가", "세이브", "오류", "글리치", "판정"]},
+  "T03": {"en": ["\\bdifficult\\w*", "\\bhard\\b", "\\btoo hard\\b", "\\bunfair\\w*", "\\bpunish\\w*", "run ?backs?", "\\bcheckpoints?\\b", "\\bbench(es)?\\b", "\\bgrind\\w*", "double damage", "\\b2 damage", "two masks?", "\\bbalanc\\w*"],
+          "ko": ["난이도", "어렵", "어려", "불공정", "런백", "체크포인트", "벤치", "노가다", "파밍", "재화", "밸런스"]},
+  "T04": {"en": ["\\bprices?\\b", "\\bpriced\\b", "overpriced", "\\brefund\\w*", "\\bdlc\\b", "microtransaction\\w*", "\\$\\d+", "full price"],
+          "ko": ["가격", "비싸", "환불", "과금", "유료", "돈값", "가성비"]},
+  "T05": {"en": ["\\bservers?\\b", "\\bconnection\\b", "disconnect\\w*", "matchmaking", "\\bping\\b", "\\bonline\\b", "latency"],
+          "ko": ["서버", "접속", "연결", "매칭", "핑"]},
+  "T06": {"en": ["\\bmenus?\\b", "\\bui\\b", "\\binterface\\b", "\\bmaps?\\b", "\\bcontrols?\\b", "\\bcontroller\\w*", "key ?bind\\w*", "\\bremap\\w*", "\\brebind\\w*", "\\binputs?\\b", "\\bbuttons?\\b"],
+          "ko": ["메뉴", "인터페이스", "지도", "조작", "키 설정", "키설정", "컨트롤러", "패드"]},
+  "T07": {"en": ["\\bshort\\b", "\\bendgame\\b", "\\brepetitive\\b", "\\brepetition\\b", "\\bvariety\\b", "\\bboring\\b", "\\btedious\\b", "\\bcontent\\b", "\\bempty\\b", "\\bfiller\\b", "\\bpadd(ed|ing)\\b", "too long"],
+          "ko": ["짧", "분량", "반복", "지루", "다양성", "콘텐츠", "컨텐츠", "엔드게임"]},
+  "T08": {"en": ["\\bstory\\b", "\\bplot\\b", "\\bending\\w*", "\\bcharacters?\\b", "cut ?scenes?", "\\bdialog(ue)?s?\\b", "\\blore\\b", "\\bnarrative\\b", "\\bwriting\\b"],
+          "ko": ["스토리", "이야기", "결말", "엔딩", "캐릭터", "컷신", "대사", "연출", "서사"]},
+  "T09": {"en": ["\\bmusic\\b", "\\bsounds?\\b", "\\bsoundtrack\\b", "\\baudio\\b", "\\bvolume\\b", "\\bvoices?\\b", "\\bsfx\\b", "\\bost\\b"],
+          "ko": ["음악", "사운드", "효과음", "음량", "소리", "브금", "음성"]},
+  "T10": {"en": ["\\bsale\\b", "\\bdiscount\\w*", "\\btranslat\\w*", "locali[sz]ation", "\\bpublisher\\b", "\\bceo\\b", "\\bcontrovers\\w*"],
+          "ko": ["할인", "세일", "번역", "현지화", "한글화", "퍼블리셔", "논란"]}
+ }
+}
