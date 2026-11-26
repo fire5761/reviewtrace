@@ -10,8 +10,8 @@
 | 4 | 9주차 | 주·보조 게임 비추천 수집·정제, 작성자 정보 제거, 묶음 A·B 확정 | 완료 (PR #5) | data_manifest.json, pii_check.log |
 | 5 | 10주차 | 개발셋 50건·시험셋 200건 추출 (ID 분리, 중복 0) | 완료 (PR #6) | data/splits/split_summary.json |
 | 6 | 10주차 | 개발셋 50건 라벨 + 직접 분류 시간 측정 | 완료 (PR #7) | labels/dev_v1_labels.csv, labels/timing_log.csv |
-| 7 | 10주차 | 시험셋 200건 라벨 | 다음 | eval_v1_labels.csv |
-| 8 | 10주차 | 기준선 A(키워드)·B(BERTopic) | 예정 | 기준선 지표표 |
+| 7 | 10주차 | 시험셋 200건 라벨 | 완료 (PR #8) | labels/eval_v1_labels.csv, eval_v1_labels_recheck_log.csv |
+| 8 | 10주차 | 기준선 A(키워드)·B(BERTopic) | 다음 | 기준선 지표표 |
 | 9 | 11주차 | 분류 프롬프트·모델 선택(개발셋), 신뢰도 기준 | 예정 | |
 | 10 | 11주차 | 주 게임 배치 + trace, 비용 첫 측정, 30건 기준 고정 | 예정 | cost_report.md(1차) |
 | 11 | 11주차 | 개발셋 재라벨(6단계 7일 뒤, 12.03 이후) → κ | 예정 | relabel_report.md |
