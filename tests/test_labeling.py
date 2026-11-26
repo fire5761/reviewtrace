@@ -2,7 +2,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from reviewtrace.labeling import make_row, parse_guide, read_labels, validate, write_labels  # noqa: E402
+from reviewtrace.labeling import (make_row, parse_guide, read_labels, recheck_entry, validate,  # noqa: E402
+                                  write_labels)
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = {f"T{i:02d}" for i in range(1, 11)}
@@ -32,3 +33,14 @@ def test_row_format_and_roundtrip(tmp_path):
     write_labels(p, {"123": r}, ["999", "123"])
     back = read_labels(p)
     assert back["123"]["labels"] == "T01;T02" and back["123"]["split"] == "dev"
+
+
+def test_recheck_entry_keeps_first_before_and_flags_change():
+    before = {"review_id": "1", "labels": "T03", "other_note": ""}
+    after1 = {"labels": "T03;T07", "other_note": ""}
+    e1 = recheck_entry(None, before, after1, 1500, 30.0, "t1")
+    assert e1["changed"] == 1 and e1["before_labels"] == "T03" and e1["after_labels"] == "T03;T07"
+    # 같은 리뷰를 다시 고쳐 원래대로 돌리면 changed 0, before 는 처음 값 유지, 시간은 더해진다
+    e2 = recheck_entry(e1, {"review_id": "1", "labels": "T03;T07", "other_note": ""},
+                       {"labels": "T03", "other_note": ""}, 1500, 10.0, "t2")
+    assert e2["before_labels"] == "T03" and e2["changed"] == 0 and e2["recheck_seconds"] == 40.0
