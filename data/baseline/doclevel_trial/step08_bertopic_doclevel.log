@@ -1,0 +1,5 @@
+bertopic 0.17.3, sentence-transformers 6.3.0
+학습 10793건(시험셋 제외), 적용 250건(개발셋+시험셋)
+임베딩 계산 중 (몇 분 걸린다)
+토픽 학습 중
+OK {"model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", "seed": 42, "nr_topics": 25, "min_cluster_size": 40, "fit_docs": 10793, "apply_docs": 250, "outlier_share_fit": 0.219, "n_topics": 16}

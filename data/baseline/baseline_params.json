@@ -1,0 +1,42 @@
+{
+ "fixed_at": "2026-11-27T11:26:11+00:00",
+ "A": {
+  "dictionary": "keywords_v1.json",
+  "sha256_16": "76a3955ace5acffd",
+  "min_hits": 1,
+  "dev_candidates": {
+   "1": 0.581,
+   "2": 0.3355,
+   "3": 0.1185
+  }
+ },
+ "B": {
+  "mapping": "bertopic_mapping_v1.json",
+  "sha256_16": "6d3fe0a9d60899c1",
+  "theta": 0.01,
+  "dev_candidates": {
+   "배정 토픽만": 0.2613,
+   "0.01": 0.4372,
+   "0.1": 0.346,
+   "0.2": 0.2613,
+   "0.3": 0.2613,
+   "0.4": 0.2613,
+   "0.5": 0.2613
+  },
+  "fit_summary": {
+   "unit": "sentence",
+   "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "seed": 42,
+   "nr_topics": 40,
+   "min_cluster_size": 50,
+   "min_sentence_chars": 12,
+   "max_sentences_per_review_fit": 40,
+   "fit_reviews": 10793,
+   "fit_sentences": 89750,
+   "apply_reviews": 250,
+   "outlier_share_fit": 0.407,
+   "n_topics": 39
+  }
+ },
+ "selection": "개발셋 판정 가능 유형 macro-F1 최대, 같으면 단순한 쪽(min_hits 작게, 배정 토픽만)"
+}
