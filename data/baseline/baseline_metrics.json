@@ -1,0 +1,754 @@
+{
+ "test": {
+  "A": {
+   "n": 200,
+   "judgeable_types": [
+    "T02",
+    "T03",
+    "T06",
+    "T07",
+    "T08"
+   ],
+   "not_judgeable": [
+    "T01",
+    "T04",
+    "T05",
+    "T09"
+   ],
+   "macro_f1": 0.3821,
+   "macro_f1_all9": 0.2197,
+   "exact_match": 0.19,
+   "per_type": {
+    "T01": {
+     "support": 2,
+     "predicted": 4,
+     "tp": 0,
+     "fp": 4,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T02": {
+     "support": 6,
+     "predicted": 13,
+     "tp": 4,
+     "fp": 9,
+     "fn": 2,
+     "precision": 0.3077,
+     "recall": 0.6667,
+     "f1": 0.4211
+    },
+    "T03": {
+     "support": 132,
+     "predicted": 103,
+     "tp": 92,
+     "fp": 11,
+     "fn": 40,
+     "precision": 0.8932,
+     "recall": 0.697,
+     "f1": 0.783
+    },
+    "T04": {
+     "support": 0,
+     "predicted": 12,
+     "tp": 0,
+     "fp": 12,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T05": {
+     "support": 0,
+     "predicted": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T06": {
+     "support": 8,
+     "predicted": 23,
+     "tp": 4,
+     "fp": 19,
+     "fn": 4,
+     "precision": 0.1739,
+     "recall": 0.5,
+     "f1": 0.2581
+    },
+    "T07": {
+     "support": 16,
+     "predicted": 41,
+     "tp": 5,
+     "fp": 36,
+     "fn": 11,
+     "precision": 0.122,
+     "recall": 0.3125,
+     "f1": 0.1754
+    },
+    "T08": {
+     "support": 23,
+     "predicted": 43,
+     "tp": 9,
+     "fp": 34,
+     "fn": 14,
+     "precision": 0.2093,
+     "recall": 0.3913,
+     "f1": 0.2727
+    },
+    "T09": {
+     "support": 2,
+     "predicted": 28,
+     "tp": 1,
+     "fp": 27,
+     "fn": 1,
+     "precision": 0.0357,
+     "recall": 0.5,
+     "f1": 0.0667
+    },
+    "T10": {
+     "support": 38,
+     "predicted": 3,
+     "tp": 0,
+     "fp": 3,
+     "fn": 38,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  "B": {
+   "n": 200,
+   "judgeable_types": [
+    "T02",
+    "T03",
+    "T06",
+    "T07",
+    "T08"
+   ],
+   "not_judgeable": [
+    "T01",
+    "T04",
+    "T05",
+    "T09"
+   ],
+   "macro_f1": 0.3092,
+   "macro_f1_all9": 0.1803,
+   "exact_match": 0.395,
+   "per_type": {
+    "T01": {
+     "support": 2,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T02": {
+     "support": 6,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 6,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T03": {
+     "support": 132,
+     "predicted": 158,
+     "tp": 116,
+     "fp": 42,
+     "fn": 16,
+     "precision": 0.7342,
+     "recall": 0.8788,
+     "f1": 0.8
+    },
+    "T04": {
+     "support": 0,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T05": {
+     "support": 0,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T06": {
+     "support": 8,
+     "predicted": 8,
+     "tp": 1,
+     "fp": 7,
+     "fn": 7,
+     "precision": 0.125,
+     "recall": 0.125,
+     "f1": 0.125
+    },
+    "T07": {
+     "support": 16,
+     "predicted": 14,
+     "tp": 3,
+     "fp": 11,
+     "fn": 13,
+     "precision": 0.2143,
+     "recall": 0.1875,
+     "f1": 0.2
+    },
+    "T08": {
+     "support": 23,
+     "predicted": 15,
+     "tp": 8,
+     "fp": 7,
+     "fn": 15,
+     "precision": 0.5333,
+     "recall": 0.3478,
+     "f1": 0.4211
+    },
+    "T09": {
+     "support": 2,
+     "predicted": 24,
+     "tp": 1,
+     "fp": 23,
+     "fn": 1,
+     "precision": 0.0417,
+     "recall": 0.5,
+     "f1": 0.0769
+    },
+    "T10": {
+     "support": 38,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 38,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  "모두 T03": {
+   "n": 200,
+   "judgeable_types": [
+    "T02",
+    "T03",
+    "T06",
+    "T07",
+    "T08"
+   ],
+   "not_judgeable": [
+    "T01",
+    "T04",
+    "T05",
+    "T09"
+   ],
+   "macro_f1": 0.159,
+   "macro_f1_all9": 0.0884,
+   "exact_match": 0.53,
+   "per_type": {
+    "T01": {
+     "support": 2,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T02": {
+     "support": 6,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 6,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T03": {
+     "support": 132,
+     "predicted": 200,
+     "tp": 132,
+     "fp": 68,
+     "fn": 0,
+     "precision": 0.66,
+     "recall": 1.0,
+     "f1": 0.7952
+    },
+    "T04": {
+     "support": 0,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T05": {
+     "support": 0,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T06": {
+     "support": 8,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 8,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T07": {
+     "support": 16,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 16,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T08": {
+     "support": 23,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 23,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T09": {
+     "support": 2,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T10": {
+     "support": 38,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 38,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  }
+ },
+ "dev": {
+  "A": {
+   "n": 50,
+   "judgeable_types": [
+    "T03",
+    "T07",
+    "T08"
+   ],
+   "not_judgeable": [
+    "T01",
+    "T02",
+    "T04",
+    "T05",
+    "T06",
+    "T09"
+   ],
+   "macro_f1": 0.581,
+   "macro_f1_all9": 0.2663,
+   "exact_match": 0.28,
+   "per_type": {
+    "T01": {
+     "support": 2,
+     "predicted": 4,
+     "tp": 0,
+     "fp": 4,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T02": {
+     "support": 2,
+     "predicted": 6,
+     "tp": 2,
+     "fp": 4,
+     "fn": 0,
+     "precision": 0.3333,
+     "recall": 1.0,
+     "f1": 0.5
+    },
+    "T03": {
+     "support": 35,
+     "predicted": 32,
+     "tp": 28,
+     "fp": 4,
+     "fn": 7,
+     "precision": 0.875,
+     "recall": 0.8,
+     "f1": 0.8358
+    },
+    "T04": {
+     "support": 0,
+     "predicted": 4,
+     "tp": 0,
+     "fp": 4,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T05": {
+     "support": 0,
+     "predicted": 1,
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T06": {
+     "support": 2,
+     "predicted": 11,
+     "tp": 1,
+     "fp": 10,
+     "fn": 1,
+     "precision": 0.0909,
+     "recall": 0.5,
+     "f1": 0.1538
+    },
+    "T07": {
+     "support": 7,
+     "predicted": 14,
+     "tp": 4,
+     "fp": 10,
+     "fn": 3,
+     "precision": 0.2857,
+     "recall": 0.5714,
+     "f1": 0.381
+    },
+    "T08": {
+     "support": 6,
+     "predicted": 13,
+     "tp": 5,
+     "fp": 8,
+     "fn": 1,
+     "precision": 0.3846,
+     "recall": 0.8333,
+     "f1": 0.5263
+    },
+    "T09": {
+     "support": 0,
+     "predicted": 10,
+     "tp": 0,
+     "fp": 10,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T10": {
+     "support": 6,
+     "predicted": 2,
+     "tp": 1,
+     "fp": 1,
+     "fn": 5,
+     "precision": 0.5,
+     "recall": 0.1667,
+     "f1": 0.25
+    }
+   }
+  },
+  "B": {
+   "n": 50,
+   "judgeable_types": [
+    "T03",
+    "T07",
+    "T08"
+   ],
+   "not_judgeable": [
+    "T01",
+    "T02",
+    "T04",
+    "T05",
+    "T06",
+    "T09"
+   ],
+   "macro_f1": 0.4372,
+   "macro_f1_all9": 0.1735,
+   "exact_match": 0.26,
+   "per_type": {
+    "T01": {
+     "support": 2,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T02": {
+     "support": 2,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T03": {
+     "support": 35,
+     "predicted": 42,
+     "tp": 31,
+     "fp": 11,
+     "fn": 4,
+     "precision": 0.7381,
+     "recall": 0.8857,
+     "f1": 0.8052
+    },
+    "T04": {
+     "support": 0,
+     "predicted": 2,
+     "tp": 0,
+     "fp": 2,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T05": {
+     "support": 0,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T06": {
+     "support": 2,
+     "predicted": 6,
+     "tp": 1,
+     "fp": 5,
+     "fn": 1,
+     "precision": 0.1667,
+     "recall": 0.5,
+     "f1": 0.25
+    },
+    "T07": {
+     "support": 7,
+     "predicted": 7,
+     "tp": 1,
+     "fp": 6,
+     "fn": 6,
+     "precision": 0.1429,
+     "recall": 0.1429,
+     "f1": 0.1429
+    },
+    "T08": {
+     "support": 6,
+     "predicted": 5,
+     "tp": 2,
+     "fp": 3,
+     "fn": 4,
+     "precision": 0.4,
+     "recall": 0.3333,
+     "f1": 0.3636
+    },
+    "T09": {
+     "support": 0,
+     "predicted": 6,
+     "tp": 0,
+     "fp": 6,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T10": {
+     "support": 6,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 6,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  "모두 T03": {
+   "n": 50,
+   "judgeable_types": [
+    "T03",
+    "T07",
+    "T08"
+   ],
+   "not_judgeable": [
+    "T01",
+    "T02",
+    "T04",
+    "T05",
+    "T06",
+    "T09"
+   ],
+   "macro_f1": 0.2745,
+   "macro_f1_all9": 0.0915,
+   "exact_match": 0.46,
+   "per_type": {
+    "T01": {
+     "support": 2,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T02": {
+     "support": 2,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T03": {
+     "support": 35,
+     "predicted": 50,
+     "tp": 35,
+     "fp": 15,
+     "fn": 0,
+     "precision": 0.7,
+     "recall": 1.0,
+     "f1": 0.8235
+    },
+    "T04": {
+     "support": 0,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T05": {
+     "support": 0,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T06": {
+     "support": 2,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T07": {
+     "support": 7,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T08": {
+     "support": 6,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 6,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T09": {
+     "support": 0,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "T10": {
+     "support": 6,
+     "predicted": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 6,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  }
+ },
+ "B_minus_A_test": {
+  "diff": -0.0729,
+  "ci95": [
+   -0.1689,
+   0.0251
+  ],
+  "n_boot": 2000,
+  "seed": 0
+ },
+ "judgeable_test": [
+  "T02",
+  "T03",
+  "T06",
+  "T07",
+  "T08"
+ ],
+ "runs": [
+  {
+   "at": "2026-11-27T11:26:12+00:00",
+   "reuse": false
+  }
+ ]
+}
