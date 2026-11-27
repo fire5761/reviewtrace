@@ -1,0 +1,14 @@
+{
+ "unit": "sentence",
+ "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "seed": 42,
+ "nr_topics": 40,
+ "min_cluster_size": 50,
+ "min_sentence_chars": 12,
+ "max_sentences_per_review_fit": 40,
+ "fit_reviews": 10793,
+ "fit_sentences": 89750,
+ "apply_reviews": 250,
+ "outlier_share_fit": 0.407,
+ "n_topics": 39
+}
