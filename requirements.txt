@@ -7,3 +7,5 @@ pytest>=8.0
 # 8단계 기준선 B (BERTopic). 0.16.x 는 최신 scipy 와 맞지 않아 0.17.3 으로 고정
 bertopic==0.17.3
 sentence-transformers>=3.0
+langfuse==5.2.0
+httpx==0.28.1
