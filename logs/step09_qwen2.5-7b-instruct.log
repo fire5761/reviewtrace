@@ -1,0 +1,116 @@
+run_id=s09-20261129T154401Z
+Ollama 0.40.19 · qwen2.5:7b-instruct · 7.6B Q4_K_M · digest 845dbda0ea48
+Langfuse: 켜짐 http://localhost:3011
+개발셋 50건 · 정답 dev_v1_labels.csv
+cls-v1 sha256=d00563ff3469 (1341자)
+cls-v2 sha256=b3a1fbeadba9 (2439자)
+  cls-v1  1/50 203515529 pending_review labels=T10 conf=0.85 gold=T10 3.4s
+  cls-v1  2/50 203549270 pending_review labels=- conf=0.80 gold=T10 1.2s
+  cls-v1  3/50 203648308 auto_confirmed labels=T03 conf=0.95 gold=T03 2.3s
+  cls-v1  4/50 203650291 auto_confirmed labels=T03 conf=0.95 gold=T07 1.5s
+  cls-v1  5/50 203662010 pending_review labels=T01;T03 conf=0.85 gold=T01;T03 4.8s
+  cls-v1  6/50 203666843 auto_confirmed labels=T03 conf=0.95 gold=T03 2.2s
+  cls-v1  7/50 203673224 auto_confirmed labels=T03;T07 conf=0.95 gold=T01 2.1s
+  cls-v1  8/50 203683489 pending_review labels=T03 conf=0.85 gold=T03;T07 1.9s
+  cls-v1  9/50 203699650 pending_review labels=T04;T08;T10 conf=0.85 gold=T02;T03 2.7s
+  cls-v1 10/50 203720474 pending_review labels=T03;T07 conf=0.85 gold=T08 2.8s
+  cls-v1 11/50 203725655 auto_confirmed labels=T04;T07 conf=0.95 gold=T03;T08 2.5s
+  cls-v1 12/50 203738844 auto_confirmed labels=T03 conf=0.95 gold=T03 1.6s
+  cls-v1 13/50 203760673 failed         labels=- conf=0.00 gold=T02 31.8s ERR=output_truncated
+  cls-v1 14/50 203771134 auto_confirmed labels=T03;T06 conf=0.85 gold=T06 2.7s
+  cls-v1 15/50 203778262 pending_review labels=T03 conf=0.85 gold=T03 1.5s
+  cls-v1 16/50 203809201 auto_confirmed labels=T03 conf=0.95 gold=T03 2.2s
+  cls-v1 17/50 203849453 pending_review labels=T03;T07;T08;T09 conf=0.95 gold=T03 2.6s
+  cls-v1 18/50 203897841 pending_review labels=T03 conf=0.85 gold=T03 1.4s
+  cls-v1 19/50 203914312 pending_review labels=T03;T06 conf=0.85 gold=T03;T07 4.9s
+  cls-v1 20/50 203925978 failed         labels=- conf=0.00 gold=T03 31.5s ERR=output_truncated
+  cls-v1 21/50 203982198 pending_review labels=- conf=0.50 gold=T03 1.2s
+  cls-v1 22/50 204001848 pending_review labels=T03;T07 conf=0.95 gold=T03;T07 3.8s
+  cls-v1 23/50 204018586 auto_confirmed labels=T03;T06 conf=0.95 gold=T03 3.1s
+  cls-v1 24/50 204101830 auto_confirmed labels=T03 conf=0.95 gold=T03;T07 3.5s
+  cls-v1 25/50 204222233 auto_confirmed labels=- conf=0.70 gold=T10 1.4s
+  cls-v1 26/50 204283119 auto_confirmed labels=T03;T07 conf=0.95 gold=T03;T06 2.9s
+  cls-v1 27/50 204362441 pending_review labels=T03 conf=0.95 gold=T03 3.1s
+  cls-v1 28/50 204471260 pending_review labels=- conf=0.00 gold=T10 1.3s
+  cls-v1 29/50 204661764 pending_review labels=T03;T07 conf=0.95 gold=T03 3.0s
+  cls-v1 30/50 204805255 pending_review labels=T01;T03 conf=0.95 gold=T03 5.0s
+  cls-v1 31/50 204853646 auto_confirmed labels=T03;T07 conf=0.95 gold=T03 1.8s
+  cls-v1 32/50 204876472 pending_review labels=- conf=0.50 gold=T10 1.1s
+  cls-v1 33/50 204936987 auto_confirmed labels=T03 conf=0.95 gold=T03 1.9s
+  cls-v1 34/50 204937554 auto_confirmed labels=T03;T07 conf=0.95 gold=T03;T08 3.3s
+  cls-v1 35/50 205001042 pending_review labels=- conf=0.80 gold=- 1.4s
+  cls-v1 36/50 205653890 pending_review labels=T03;T06 conf=0.85 gold=T03 2.2s
+  cls-v1 37/50 206008992 pending_review labels=T03;T07 conf=0.95 gold=T03;T08 3.4s
+  cls-v1 38/50 206263114 pending_review labels=T03;T04 conf=0.95 gold=- 5.4s
+  cls-v1 39/50 206285809 auto_confirmed labels=T03;T07 conf=0.95 gold=T03 3.8s
+  cls-v1 40/50 212953704 auto_confirmed labels=T03;T07 conf=0.80 gold=T03 2.0s
+  cls-v1 41/50 213646786 auto_confirmed labels=T03;T07 conf=0.95 gold=T03;T07 1.7s
+  cls-v1 42/50 213876158 pending_review labels=- conf=0.95 gold=T03 3.3s
+  cls-v1 43/50 215064204 pending_review labels=- conf=0.50 gold=- 1.1s
+  cls-v1 44/50 215377113 auto_confirmed labels=T03;T07 conf=0.95 gold=T03 3.8s
+  cls-v1 45/50 220904224 pending_review labels=T03;T07 conf=0.95 gold=T03;T08 4.5s
+  cls-v1 46/50 221248794 pending_review labels=T03 conf=0.85 gold=T03 2.9s
+  cls-v1 47/50 221432370 auto_confirmed labels=T03 conf=0.95 gold=T03 2.4s
+  cls-v1 48/50 225090837 auto_confirmed labels=T03 conf=0.95 gold=T03 1.9s
+  cls-v1 49/50 233175185 auto_confirmed labels=T03;T07 conf=0.95 gold=T07;T08 2.7s
+  cls-v1 50/50 233676315 pending_review labels=- conf=0.80 gold=T10 1.1s
+cls-v1: macro-F1 0.369 (T03,T07,T08) · 완전 일치 0.34 · 형식 통과 0.96 (첫 응답 0.92) · 근거 원문 일치 0.88 · p50 2.6s · 토큰 73957/6765
+    기준 0.5: 검토 대기 0.46 · 자동 확정 오류율 0.640 · 사유 {'low_confidence': 1, 'sarcasm_suspected': 19, 'evidence_not_verbatim': 6}
+    기준 0.6: 검토 대기 0.52 · 자동 확정 오류율 0.636 · 사유 {'low_confidence': 4, 'sarcasm_suspected': 19, 'evidence_not_verbatim': 6}
+    기준 0.7: 검토 대기 0.52 · 자동 확정 오류율 0.636 · 사유 {'low_confidence': 4, 'sarcasm_suspected': 19, 'evidence_not_verbatim': 6}
+  cls-v2  1/50 203515529 pending_review labels=T10 conf=0.85 gold=T10 2.1s
+  cls-v2  2/50 203549270 pending_review labels=- conf=0.80 gold=T10 1.3s
+  cls-v2  3/50 203648308 auto_confirmed labels=T03;T06 conf=0.90 gold=T03 2.5s
+  cls-v2  4/50 203650291 auto_confirmed labels=T03 conf=0.95 gold=T07 1.6s
+  cls-v2  5/50 203662010 auto_confirmed labels=T02;T03;T06 conf=0.95 gold=T01;T03 5.0s
+  cls-v2  6/50 203666843 auto_confirmed labels=T03;T04 conf=0.95 gold=T03 3.2s
+  cls-v2  7/50 203673224 auto_confirmed labels=T03;T07 conf=0.90 gold=T01 2.2s
+  cls-v2  8/50 203683489 pending_review labels=T03;T07 conf=0.85 gold=T03;T07 2.1s
+  cls-v2  9/50 203699650 pending_review labels=T04;T07;T10 conf=0.85 gold=T02;T03 3.1s
+  cls-v2 10/50 203720474 auto_confirmed labels=T03;T07 conf=0.95 gold=T08 2.8s
+  cls-v2 11/50 203725655 auto_confirmed labels=T03;T08 conf=0.95 gold=T03;T08 3.2s
+  cls-v2 12/50 203738844 auto_confirmed labels=T03;T06 conf=0.95 gold=T03 1.7s
+  cls-v2 13/50 203760673 failed         labels=- conf=0.00 gold=T02 32.5s ERR=output_truncated
+  cls-v2 14/50 203771134 auto_confirmed labels=T03;T06 conf=0.85 gold=T06 2.4s
+  cls-v2 15/50 203778262 pending_review labels=- conf=0.80 gold=T03 1.4s
+  cls-v2 16/50 203809201 auto_confirmed labels=T03 conf=0.95 gold=T03 2.3s
+  cls-v2 17/50 203849453 pending_review labels=T03;T06 conf=0.95 gold=T03 2.2s
+  cls-v2 18/50 203897841 pending_review labels=T03 conf=0.85 gold=T03 1.4s
+  cls-v2 19/50 203914312 pending_review labels=T03;T06 conf=0.85 gold=T03;T07 5.2s
+  cls-v2 20/50 203925978 failed         labels=- conf=0.00 gold=T03 31.9s ERR=output_truncated
+  cls-v2 21/50 203982198 pending_review labels=- conf=0.50 gold=T03 1.2s
+  cls-v2 22/50 204001848 pending_review labels=T03;T07 conf=0.95 gold=T03;T07 4.6s
+  cls-v2 23/50 204018586 auto_confirmed labels=T03 conf=0.95 gold=T03 3.3s
+  cls-v2 24/50 204101830 auto_confirmed labels=T03 conf=0.95 gold=T03;T07 2.8s
+  cls-v2 25/50 204222233 auto_confirmed labels=- conf=0.80 gold=T10 1.3s
+  cls-v2 26/50 204283119 auto_confirmed labels=T03;T07 conf=0.95 gold=T03;T06 3.1s
+  cls-v2 27/50 204362441 auto_confirmed labels=T03 conf=0.95 gold=T03 3.2s
+  cls-v2 28/50 204471260 pending_review labels=- conf=0.00 gold=T10 1.3s
+  cls-v2 29/50 204661764 pending_review labels=T03;T06 conf=0.85 gold=T03 4.1s
+  cls-v2 30/50 204805255 pending_review labels=T03;T07 conf=0.85 gold=T03 5.1s
+  cls-v2 31/50 204853646 auto_confirmed labels=T03;T07 conf=0.95 gold=T03 2.2s
+  cls-v2 32/50 204876472 auto_confirmed labels=T03;T07 conf=0.80 gold=T10 3.2s
+  cls-v2 33/50 204936987 auto_confirmed labels=T03;T06 conf=0.95 gold=T03 2.0s
+  cls-v2 34/50 204937554 pending_review labels=T03;T07 conf=0.95 gold=T03;T08 7.2s
+  cls-v2 35/50 205001042 pending_review labels=T03;T07 conf=0.85 gold=- 1.7s
+  cls-v2 36/50 205653890 pending_review labels=T03;T06 conf=0.85 gold=T03 1.9s
+  cls-v2 37/50 206008992 auto_confirmed labels=T03;T07 conf=0.95 gold=T03;T08 3.4s
+  cls-v2 38/50 206263114 pending_review labels=T03;T06 conf=0.90 gold=- 3.2s
+  cls-v2 39/50 206285809 auto_confirmed labels=T03;T07 conf=0.95 gold=T03 3.3s
+  cls-v2 40/50 212953704 auto_confirmed labels=T03;T07 conf=0.85 gold=T03 2.1s
+  cls-v2 41/50 213646786 auto_confirmed labels=T01;T03 conf=0.95 gold=T03;T07 2.9s
+  cls-v2 42/50 213876158 pending_review labels=- conf=0.80 gold=T03 1.6s
+  cls-v2 43/50 215064204 pending_review labels=- conf=0.50 gold=- 1.5s
+  cls-v2 44/50 215377113 auto_confirmed labels=T03;T06 conf=0.95 gold=T03 3.9s
+  cls-v2 45/50 220904224 pending_review labels=T03;T07 conf=0.95 gold=T03;T08 4.4s
+  cls-v2 46/50 221248794 auto_confirmed labels=T03;T06 conf=0.95 gold=T03 3.3s
+  cls-v2 47/50 221432370 pending_review labels=T03;T06 conf=0.95 gold=T03 3.8s
+  cls-v2 48/50 225090837 auto_confirmed labels=T03 conf=0.95 gold=T03 2.0s
+  cls-v2 49/50 233175185 auto_confirmed labels=T03;T07 conf=0.95 gold=T07;T08 2.7s
+  cls-v2 50/50 233676315 pending_review labels=- conf=0.80 gold=T10 1.2s
+cls-v2: macro-F1 0.456 (T03,T07,T08) · 완전 일치 0.20 · 형식 통과 0.96 (첫 응답 0.94) · 근거 원문 일치 0.88 · p50 2.8s · 토큰 111754/6976
+    기준 0.5: 검토 대기 0.40 · 자동 확정 오류율 0.786 · 사유 {'low_confidence': 1, 'sarcasm_suspected': 15, 'evidence_not_verbatim': 6}
+    기준 0.6: 검토 대기 0.44 · 자동 확정 오류율 0.808 · 사유 {'low_confidence': 3, 'sarcasm_suspected': 15, 'evidence_not_verbatim': 6}
+    기준 0.7: 검토 대기 0.44 · 자동 확정 오류율 0.808 · 사유 {'low_confidence': 3, 'sarcasm_suspected': 15, 'evidence_not_verbatim': 6}
+선택: cls-v2 · 확신 기준 0.5 (검토 대기 20% 이하인 값이 없음)
+완료: config/llm_v1.json, data/llm/, docs/llm_dev_report.md
