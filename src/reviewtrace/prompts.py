@@ -83,7 +83,8 @@ def build_prompt(root: Path, version: str) -> dict:
         g = guide[tid]
         line = f"- {tid} {names[tid]}: {g['definition']} (포함: {g['include']})"
         if version == "cls-v2":
-            line += f" / 경계: {re.sub(r'\s+', ' ', g['boundary'])}"
+            boundary = re.sub(r"\s+", " ", g["boundary"])
+            line += f" / 경계: {boundary}"
         lines.append(line)
     parts = [RULES, "유형", "\n".join(lines)]
     if version == "cls-v2":
