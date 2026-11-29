@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from reviewtrace.classify import classify_one, confidence_bins, summarize, write_jsonl  # noqa: E402
-from reviewtrace.evaluate import evaluate, load_labels  # noqa: E402
+from reviewtrace.evaluate import bootstrap_diff, evaluate, load_labels  # noqa: E402
 from reviewtrace.labeling import load_items  # noqa: E402
 from reviewtrace.ollama_client import OllamaClient, ProviderError  # noqa: E402
 from reviewtrace.prompts import VERSIONS, build_prompt  # noqa: E402
@@ -246,6 +246,28 @@ def select_and_report() -> None:
     log("완료: config/llm_v1.json, docs/llm_dev_report.md")
 
 
+def read_pred(path: Path) -> dict:
+    with path.open(encoding="utf-8") as f:
+        return {r["review_id"]: set(r["labels"].split(";")) - {""} for r in csv.DictReader(f)}
+
+
+def uncertainty(results, model, pv, jt):
+    gold = load_labels(ROOT / "labels" / "dev_v1_labels.csv")
+    ids = sorted(gold)
+    pred = lambda m, v: read_pred(OUT / f"dev_{tag(m)}" / f"pred_{v}.csv")  # noqa: E731
+    mine = pred(model, pv)
+    out = []
+    for m in results:
+        for v in VERSIONS:
+            if (m, v) != (model, pv):
+                out.append((f"{m} {v}", bootstrap_diff(gold, mine, pred(m, v), ids, jt)))
+    for b in ("A", "B"):
+        p = ROOT / "data" / "baseline" / f"pred_{b}_dev.csv"
+        if p.exists():
+            out.append((f"기준선 {b}", bootstrap_diff(gold, mine, read_pred(p), ids, jt)))
+    return out
+
+
 def f3(x):
     return "—" if x is None else f"{x:.3f}"
 
@@ -299,7 +321,12 @@ def write_report(results, cands, model, pv, thr, within):
             f"{results[mdl]['metrics'][cands[mdl]['prompt']]['confidence_bins'][i]['n']} / {f3(results[mdl]['metrics'][cands[mdl]['prompt']]['confidence_bins'][i]['exact_match'])}"
             for mdl in results) + " |")
     L += ["", "구간이 높을수록 일치율이 높아야 confidence 로 검토 대기를 나누는 근거가 된다. 50건이라 구간별 건수가 작다.", "",
-          "## 5. 고정한 값", "",
+          "## 5. 차이는 믿을 만한가 (개발셋 부트스트랩 95% 구간)", "",
+          f"| 비교 (선택한 {model} {pv} − 상대) | macro-F1 차이 | 95% 구간 |", "|---|---|---|"]
+    for name, d in uncertainty(results, model, pv, e1["judgeable_types"]):
+        L.append(f"| {name} | {d['diff']:+.3f} | [{d['ci95'][0]:+.3f}, {d['ci95'][1]:+.3f}] |")
+    L += ["", "구간이 0을 포함하면 50건으로는 차이를 확신할 수 없다는 뜻이다. 기준선 A는 개발셋에서 min_hits 를 골랐으므로 개발셋 점수가 유리하다.", "",
+          "## 6. 고정한 값", "",
           f"- 모델 {model} · 프롬프트 {pv} (sha256 {results[model]['manifest']['prompts'][pv]['sha256'][:12]}) · 확신 기준 {thr} → `config/llm_v1.json`",
           f"- 선택 규칙(실행 전에 정함): 모델마다 cls-v2 가 macro-F1 을 {TIE_MARGIN} 이상 올리지 못하면 cls-v1. "
           f"모델은 macro-F1 1위와 {TIE_MARGIN} 미만 차이면 지연이 짧은 쪽. 기준은 검토 대기 ≤{QUEUE_MAX:.0%} 중 자동 확정 오류율 최소.",
