@@ -133,6 +133,8 @@ def main():
         log(f"{v}: macro-F1 {ev['macro_f1']:.3f} ({','.join(ev['judgeable_types'])}) · 완전 일치 {ev['exact_match']:.2f} · "
             f"형식 통과 {s['schema_pass_rate']:.2f} (첫 응답 {s['first_try_schema_pass_rate']:.2f}) · 근거 원문 일치 {s['evidence_verbatim_rate']:.2f} · "
             f"p50 {s['latency_ms_p50']/1000:.1f}s · 토큰 {s['input_tokens']}/{s['output_tokens']}")
+        for t in THRESHOLDS:
+            log(f"    기준 {t}: 검토 대기 {summ[t]['review_queue_ratio']:.2f} · 자동 확정 오류율 {f3(summ[t]['auto_confirmed_error_rate'])} · 사유 {summ[t]['pending_reasons']}")
     tracer.flush()
 
     chosen = pick_prompt(res)
@@ -207,11 +209,13 @@ def write_report(m, res, chosen, thr, within):
         L.append(f"| {t} | {e1['per_type'][t]['support']} | " +
                  " | ".join(f"{r['eval']['per_type'][t]['f1']:.3f} (예측 {r['eval']['per_type'][t]['predicted']})" for r in res.values()) + " |")
     L += ["", f"## 3. 확신 기준 ({chosen})", "",
-          "| 기준 | 자동 확정 | 검토 대기 | 검토 대기 비율 | 자동 확정 오류율 |", "|---|---|---|---|---|"]
+          "| 기준 | 자동 확정 | 검토 대기 | 검토 대기 비율 | 자동 확정 오류율 | 사유: 낮은 확신 / 반어 의심 / 근거 불일치 |",
+          "|---|---|---|---|---|---|"]
     for t in THRESHOLDS:
         s = res[chosen]["summary"][t]
         L.append(f"| {t}{' ✔' if t == thr else ''} | {s['status_counts'].get('auto_confirmed', 0)} | {s['status_counts'].get('pending_review', 0)} | "
-                 f"{s['review_queue_ratio']:.2f} | {f3(s['auto_confirmed_error_rate'])} |")
+                 f"{s['review_queue_ratio']:.2f} | {f3(s['auto_confirmed_error_rate'])} | "
+                 f"{s['pending_reasons']['low_confidence']} / {s['pending_reasons']['sarcasm_suspected']} / {s['pending_reasons']['evidence_not_verbatim']} |")
     L += ["", "검토 대기는 confidence < 기준, 반어 의심, 근거가 원문에 없음 중 하나다. 오류는 정답과 완전 일치하지 않는 경우다.",
           "" if within else "**검토 대기 20% 이하인 기준이 없어 검토 대기가 가장 적은 값을 골랐다.**", "",
           f"## 4. 자기 보고 confidence 는 믿을 만한가 ({chosen})", "",

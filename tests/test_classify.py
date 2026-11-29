@@ -136,6 +136,7 @@ def test_summary_and_bins(prompt):
     r2 = classify_one(FakeClient([good(confidence=0.55)]), prompt, "2", TEXT, run_id="r", split="dev")
     s = summarize([r1, r2], gold, 0.6)
     assert s["review_queue_ratio"] == 0.5 and s["auto_confirmed_error_rate"] == 0.0
+    assert s["pending_reasons"] == {"low_confidence": 1, "sarcasm_suspected": 0, "evidence_not_verbatim": 0}
     s = summarize([r1, r2], gold, 0.5)
     assert s["auto_confirmed_error_rate"] == 0.5
     bins = {b["bin"]: b for b in confidence_bins([r1, r2], gold)}

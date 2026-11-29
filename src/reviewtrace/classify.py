@@ -227,6 +227,7 @@ def summarize(recs: list[dict], gold: dict | None, threshold: float) -> dict:
            "status_counts": status,
            "review_queue_ratio": round(status.get("pending_review", 0) / n, 4) if n else 0.0,
            "failed": status.get("failed", 0),
+           "pending_reasons": pending_reasons(recs, threshold),
            "error_codes": _count(r["error_code"] for r in recs if r["error_code"]),
            "provider_retries": sum(r["provider_retries"] for r in recs),
            "truncated": sum(1 for r in recs if r["truncated"]),
@@ -239,6 +240,18 @@ def summarize(recs: list[dict], gold: dict | None, threshold: float) -> dict:
         wrong = [r for r in auto if set(r["labels"]) != gold[r["review_id"]]]
         out["auto_confirmed_n"] = len(auto)
         out["auto_confirmed_error_rate"] = round(len(wrong) / len(auto), 4) if auto else None
+    return out
+
+
+def pending_reasons(recs: list[dict], threshold: float) -> dict:
+    """검토 대기 사유별 건수 (한 건에 사유가 여럿이면 각각 센다)."""
+    out = {"low_confidence": 0, "sarcasm_suspected": 0, "evidence_not_verbatim": 0}
+    for r in recs:
+        if not r["schema_ok"]:
+            continue
+        out["low_confidence"] += r["confidence"] < threshold
+        out["sarcasm_suspected"] += bool(r["sarcasm_suspected"])
+        out["evidence_not_verbatim"] += not r["evidence_ok"]
     return out
 
 
