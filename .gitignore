@@ -23,3 +23,6 @@ private/
 
 # 라벨 저장 중 임시 파일
 labels/*.tmp
+
+# 실행별 trace (evidence_span 이 원문 인용이라 PC에만 둔다)
+runs/

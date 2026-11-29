@@ -1,0 +1,72 @@
+{
+  "run_id": "s09-20261129T161722Z",
+  "step": 9,
+  "split": "dev",
+  "n": 50,
+  "smoke": false,
+  "started_at": "2026-11-29T16:17:22+00:00",
+  "finished_at": "2026-11-29T16:23:44+00:00",
+  "wall_seconds": 381.9,
+  "python": "3.11.18",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "model": {
+    "ollama_version": "0.40.19",
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ],
+    "quantization": "Q4_K_M",
+    "parameter_size": "8.2B"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "num_predict": 384
+  },
+  "prompts": {
+    "cls-v1": {
+      "sha256": "d00563ff3469cd6d9dae2387dc204d025d95bea40aa0a9ba9a99e1cc3215a6ff",
+      "chars": 1341
+    },
+    "cls-v2": {
+      "sha256": "b3a1fbeadba9908fc07da708d438ff251915271f22973249e43fee13a6edbcaf",
+      "chars": 2439
+    }
+  },
+  "guide_version": "v0.1",
+  "inputs": {
+    "dev_ids": "8f9acb8cc91a998a",
+    "dev_labels": "16430b68f6e66747",
+    "types": "8340fabfff9dc756",
+    "type_definition": "a59945625cfa9b54"
+  },
+  "code": {
+    "src/reviewtrace/prompts.py": "6659659c7ad630fd",
+    "src/reviewtrace/classify.py": "4270e5064d8da0ac",
+    "src/reviewtrace/ollama_client.py": "25151e01b8bfa403",
+    "src/reviewtrace/tracing.py": "d8d50634946d8a42",
+    "scripts/step09_dev_compare.py": "159633c5c89f26ef"
+  },
+  "langfuse": {
+    "enabled": true,
+    "error": null,
+    "base_url": "http://localhost:3011"
+  },
+  "rules": {
+    "thresholds": [
+      0.5,
+      0.6,
+      0.7
+    ],
+    "review_queue_max": 0.2,
+    "tie_margin": 0.02
+  },
+  "cost": {
+    "api_usd": 0.0,
+    "note": "로컬 모델이라 API 비용 없음. 시간·토큰으로 기록한다"
+  }
+}

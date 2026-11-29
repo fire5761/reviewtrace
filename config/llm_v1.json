@@ -1,0 +1,30 @@
+{
+  "frozen_at": "2026-11-29T16:24:41+00:00",
+  "from_run": "s09-20261129T154401Z",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "options": {
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "num_predict": 384
+  },
+  "prompt_version": "cls-v2",
+  "prompt_sha256": "b3a1fbeadba9908fc07da708d438ff251915271f22973249e43fee13a6edbcaf",
+  "guide_version": "v0.1",
+  "confidence_threshold": 0.5,
+  "queue_rule_met": false,
+  "max_input_chars": 6000,
+  "schema_retries": 2,
+  "candidates": {
+    "qwen2.5:7b-instruct": {
+      "prompt": "cls-v2",
+      "dev_macro_f1": 0.4562
+    },
+    "qwen3:8b": {
+      "prompt": "cls-v2",
+      "dev_macro_f1": 0.3875
+    }
+  }
+}
