@@ -1,0 +1,8 @@
+{
+  "fixed_at": "2026-11-30T10:35:49+00:00",
+  "from_run": "s10-20261130T034124Z",
+  "min_sample": 30,
+  "confirmed_basis": "auto_confirmed (사람 검토 결과가 생기면 human_confirmed·human_corrected 포함)",
+  "rank_types": "T01–T09 (T10 기타는 따로 보고)",
+  "rule": "기획서 가정값 30을 유지한다. 10·30·50 비교는 근거로 남기고, 30에서 순위 대상이 3개 미만인 묶음은 T1 규칙대로 30건 이상 유형까지만 결론을 낸다."
+}

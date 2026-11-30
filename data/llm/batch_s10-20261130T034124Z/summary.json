@@ -1,0 +1,738 @@
+{
+  "run_id": "s10-20261130T034124Z",
+  "coverage": {
+    "done": 10993,
+    "total": 10993,
+    "by_period_done": {
+      "A": 568,
+      "B": 456,
+      "묶음 밖": 9969
+    },
+    "by_period_total": {
+      "A": 568,
+      "B": 456,
+      "묶음 밖": 9969
+    }
+  },
+  "overall": {
+    "n": 10993,
+    "status": {
+      "pending_review": 4426,
+      "auto_confirmed": 6490,
+      "failed": 77
+    },
+    "schema_pass_rate": 0.993,
+    "review_queue_ratio": 0.4026,
+    "evidence_verbatim_rate": 0.7866,
+    "pending_reasons": {
+      "evidence_not_verbatim": 2330,
+      "sarcasm_suspected": 2562,
+      "low_confidence": 21
+    },
+    "error_codes": {
+      "output_truncated": 66,
+      "schema_evidence_empty": 7,
+      "provider_http_500": 1,
+      "schema_note": 3
+    },
+    "provider_retries": 3,
+    "truncated_input": 180,
+    "input_tokens": 21429453,
+    "output_tokens": 1127109,
+    "latency_ms_sum": 22261372.5
+  },
+  "per_period": {
+    "A": {
+      "n": 568,
+      "status": {
+        "pending_review": 216,
+        "auto_confirmed": 349,
+        "failed": 3
+      },
+      "schema_pass_rate": 0.9947,
+      "review_queue_ratio": 0.3803,
+      "evidence_verbatim_rate": 0.8088,
+      "pending_reasons": {
+        "evidence_not_verbatim": 108,
+        "sarcasm_suspected": 133
+      },
+      "error_codes": {
+        "output_truncated": 3
+      },
+      "provider_retries": 0,
+      "truncated_input": 7,
+      "input_tokens": 1093082,
+      "output_tokens": 56437,
+      "latency_ms_sum": 1115699.8
+    },
+    "B": {
+      "n": 456,
+      "status": {
+        "auto_confirmed": 295,
+        "pending_review": 159,
+        "failed": 2
+      },
+      "schema_pass_rate": 0.9956,
+      "review_queue_ratio": 0.3487,
+      "evidence_verbatim_rate": 0.8348,
+      "pending_reasons": {
+        "evidence_not_verbatim": 75,
+        "sarcasm_suspected": 94,
+        "low_confidence": 2
+      },
+      "error_codes": {
+        "output_truncated": 1,
+        "schema_evidence_empty": 1
+      },
+      "provider_retries": 0,
+      "truncated_input": 2,
+      "input_tokens": 871101,
+      "output_tokens": 40609,
+      "latency_ms_sum": 795310.7
+    },
+    "묶음 밖": {
+      "n": 9969,
+      "status": {
+        "pending_review": 4051,
+        "auto_confirmed": 5846,
+        "failed": 72
+      },
+      "schema_pass_rate": 0.9928,
+      "review_queue_ratio": 0.4064,
+      "evidence_verbatim_rate": 0.7831,
+      "pending_reasons": {
+        "sarcasm_suspected": 2335,
+        "evidence_not_verbatim": 2147,
+        "low_confidence": 19
+      },
+      "error_codes": {
+        "output_truncated": 62,
+        "schema_evidence_empty": 6,
+        "provider_http_500": 1,
+        "schema_note": 3
+      },
+      "provider_retries": 3,
+      "truncated_input": 171,
+      "input_tokens": 19465270,
+      "output_tokens": 1030063,
+      "latency_ms_sum": 20350362.0
+    }
+  },
+  "cost": {
+    "n_done": 11074,
+    "n_valid": 10916,
+    "wall_hours": 6.65,
+    "per_1k": {
+      "hours": 0.6,
+      "input_tokens": 1935114,
+      "output_tokens": 101780,
+      "api_usd_actual": 0.0,
+      "hypothetical_haiku_usd": 0.2444,
+      "hypothetical_haiku_batch_usd": 0.1222,
+      "gpu_kwh": 0.082,
+      "gpu_electricity_krw": 18.7
+    },
+    "throughput_per_hour": 1665.3,
+    "per_valid_result_krw_haiku": 0.3471
+  },
+  "peaks": {
+    "peak_day": [
+      "2025-09-07",
+      902
+    ],
+    "top5_days": [
+      [
+        "2025-09-07",
+        902
+      ],
+      [
+        "2025-09-06",
+        885
+      ],
+      [
+        "2025-09-05",
+        825
+      ],
+      [
+        "2025-09-08",
+        611
+      ],
+      [
+        "2025-09-09",
+        420
+      ]
+    ],
+    "by_month": {
+      "2025-09": 7336,
+      "2025-10": 1203,
+      "2025-11": 490,
+      "2025-12": 350,
+      "2026-01": 372,
+      "2026-02": 179,
+      "2026-03": 137,
+      "2026-04": 147,
+      "2026-05": 119,
+      "2026-06": 121,
+      "2026-07": 134,
+      "2026-08": 116,
+      "2026-09": 129,
+      "2026-10": 91,
+      "2026-11": 69
+    }
+  },
+  "min_sample_compare": {
+    "A": {
+      "n_reviews": 568,
+      "n_confirmed": 349,
+      "confirmed_counts": {
+        "T01": 16,
+        "T02": 32,
+        "T03": 244,
+        "T04": 21,
+        "T06": 82,
+        "T07": 130,
+        "T08": 2,
+        "T09": 1,
+        "T10": 6
+      },
+      "all_counts": {
+        "T01": 28,
+        "T02": 51,
+        "T03": 405,
+        "T04": 32,
+        "T06": 151,
+        "T07": 194,
+        "T08": 4,
+        "T09": 2,
+        "T10": 18
+      },
+      "by_min_n": {
+        "10": {
+          "min_n": 10,
+          "ranked": [
+            [
+              "T03",
+              244
+            ],
+            [
+              "T07",
+              130
+            ],
+            [
+              "T06",
+              82
+            ],
+            [
+              "T02",
+              32
+            ],
+            [
+              "T04",
+              21
+            ],
+            [
+              "T01",
+              16
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T07",
+            "T06"
+          ],
+          "n_ranked": 6,
+          "tie_3_4": false,
+          "insufficient": [
+            "T08",
+            "T09"
+          ],
+          "other_T10": 6
+        },
+        "30": {
+          "min_n": 30,
+          "ranked": [
+            [
+              "T03",
+              244
+            ],
+            [
+              "T07",
+              130
+            ],
+            [
+              "T06",
+              82
+            ],
+            [
+              "T02",
+              32
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T07",
+            "T06"
+          ],
+          "n_ranked": 4,
+          "tie_3_4": false,
+          "insufficient": [
+            "T01",
+            "T04",
+            "T08",
+            "T09"
+          ],
+          "other_T10": 6
+        },
+        "50": {
+          "min_n": 50,
+          "ranked": [
+            [
+              "T03",
+              244
+            ],
+            [
+              "T07",
+              130
+            ],
+            [
+              "T06",
+              82
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T07",
+            "T06"
+          ],
+          "n_ranked": 3,
+          "tie_3_4": false,
+          "insufficient": [
+            "T01",
+            "T02",
+            "T04",
+            "T08",
+            "T09"
+          ],
+          "other_T10": 6
+        }
+      },
+      "all_inclusive_by_min_n": {
+        "10": {
+          "min_n": 10,
+          "ranked": [
+            [
+              "T03",
+              405
+            ],
+            [
+              "T07",
+              194
+            ],
+            [
+              "T06",
+              151
+            ],
+            [
+              "T02",
+              51
+            ],
+            [
+              "T04",
+              32
+            ],
+            [
+              "T01",
+              28
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T07",
+            "T06"
+          ],
+          "n_ranked": 6,
+          "tie_3_4": false,
+          "insufficient": [
+            "T08",
+            "T09"
+          ],
+          "other_T10": 18
+        },
+        "30": {
+          "min_n": 30,
+          "ranked": [
+            [
+              "T03",
+              405
+            ],
+            [
+              "T07",
+              194
+            ],
+            [
+              "T06",
+              151
+            ],
+            [
+              "T02",
+              51
+            ],
+            [
+              "T04",
+              32
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T07",
+            "T06"
+          ],
+          "n_ranked": 5,
+          "tie_3_4": false,
+          "insufficient": [
+            "T01",
+            "T08",
+            "T09"
+          ],
+          "other_T10": 18
+        },
+        "50": {
+          "min_n": 50,
+          "ranked": [
+            [
+              "T03",
+              405
+            ],
+            [
+              "T07",
+              194
+            ],
+            [
+              "T06",
+              151
+            ],
+            [
+              "T02",
+              51
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T07",
+            "T06"
+          ],
+          "n_ranked": 4,
+          "tie_3_4": false,
+          "insufficient": [
+            "T01",
+            "T04",
+            "T08",
+            "T09"
+          ],
+          "other_T10": 18
+        }
+      }
+    },
+    "B": {
+      "n_reviews": 456,
+      "n_confirmed": 295,
+      "confirmed_counts": {
+        "T01": 16,
+        "T02": 18,
+        "T03": 206,
+        "T04": 12,
+        "T06": 84,
+        "T07": 84,
+        "T08": 4,
+        "T10": 8
+      },
+      "all_counts": {
+        "T01": 26,
+        "T02": 29,
+        "T03": 314,
+        "T04": 23,
+        "T06": 136,
+        "T07": 134,
+        "T08": 9,
+        "T10": 18
+      },
+      "by_min_n": {
+        "10": {
+          "min_n": 10,
+          "ranked": [
+            [
+              "T03",
+              206
+            ],
+            [
+              "T06",
+              84
+            ],
+            [
+              "T07",
+              84
+            ],
+            [
+              "T02",
+              18
+            ],
+            [
+              "T01",
+              16
+            ],
+            [
+              "T04",
+              12
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T06",
+            "T07"
+          ],
+          "n_ranked": 6,
+          "tie_3_4": false,
+          "insufficient": [
+            "T08"
+          ],
+          "other_T10": 8
+        },
+        "30": {
+          "min_n": 30,
+          "ranked": [
+            [
+              "T03",
+              206
+            ],
+            [
+              "T06",
+              84
+            ],
+            [
+              "T07",
+              84
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T06",
+            "T07"
+          ],
+          "n_ranked": 3,
+          "tie_3_4": false,
+          "insufficient": [
+            "T01",
+            "T02",
+            "T04",
+            "T08"
+          ],
+          "other_T10": 8
+        },
+        "50": {
+          "min_n": 50,
+          "ranked": [
+            [
+              "T03",
+              206
+            ],
+            [
+              "T06",
+              84
+            ],
+            [
+              "T07",
+              84
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T06",
+            "T07"
+          ],
+          "n_ranked": 3,
+          "tie_3_4": false,
+          "insufficient": [
+            "T01",
+            "T02",
+            "T04",
+            "T08"
+          ],
+          "other_T10": 8
+        }
+      },
+      "all_inclusive_by_min_n": {
+        "10": {
+          "min_n": 10,
+          "ranked": [
+            [
+              "T03",
+              314
+            ],
+            [
+              "T06",
+              136
+            ],
+            [
+              "T07",
+              134
+            ],
+            [
+              "T02",
+              29
+            ],
+            [
+              "T01",
+              26
+            ],
+            [
+              "T04",
+              23
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T06",
+            "T07"
+          ],
+          "n_ranked": 6,
+          "tie_3_4": false,
+          "insufficient": [
+            "T08"
+          ],
+          "other_T10": 18
+        },
+        "30": {
+          "min_n": 30,
+          "ranked": [
+            [
+              "T03",
+              314
+            ],
+            [
+              "T06",
+              136
+            ],
+            [
+              "T07",
+              134
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T06",
+            "T07"
+          ],
+          "n_ranked": 3,
+          "tie_3_4": false,
+          "insufficient": [
+            "T01",
+            "T02",
+            "T04",
+            "T08"
+          ],
+          "other_T10": 18
+        },
+        "50": {
+          "min_n": 50,
+          "ranked": [
+            [
+              "T03",
+              314
+            ],
+            [
+              "T06",
+              136
+            ],
+            [
+              "T07",
+              134
+            ]
+          ],
+          "top3": [
+            "T03",
+            "T06",
+            "T07"
+          ],
+          "n_ranked": 3,
+          "tie_3_4": false,
+          "insufficient": [
+            "T01",
+            "T02",
+            "T04",
+            "T08"
+          ],
+          "other_T10": 18
+        }
+      }
+    }
+  },
+  "sessions": [
+    {
+      "started_at": "2026-11-30T03:41:24+00:00",
+      "ended_at": "2026-11-30T09:53:40+00:00",
+      "wall_seconds": 22333.5,
+      "processed": 10993,
+      "retry_failed": false,
+      "gpu_wh": 847.88,
+      "gpu_samples": 1482,
+      "gpu_mean_w": 136.6,
+      "stopped": null,
+      "langfuse": {
+        "enabled": true,
+        "error": null,
+        "sample": 0.1
+      },
+      "python": "3.11.18",
+      "ollama": {
+        "ollama_version": "0.40.19",
+        "model": "qwen2.5:7b-instruct",
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "capabilities": [
+          "completion",
+          "tools"
+        ],
+        "quantization": "Q4_K_M",
+        "parameter_size": "7.6B"
+      }
+    },
+    {
+      "started_at": "2026-11-30T10:08:59+00:00",
+      "ended_at": "2026-11-30T10:35:49+00:00",
+      "wall_seconds": 1606.2,
+      "processed": 81,
+      "retry_failed": true,
+      "gpu_wh": 59.94,
+      "gpu_samples": 107,
+      "gpu_mean_w": 134.1,
+      "stopped": null,
+      "langfuse": {
+        "enabled": true,
+        "error": null,
+        "sample": 0.1
+      },
+      "python": "3.11.18",
+      "ollama": {
+        "ollama_version": "0.40.19",
+        "model": "qwen2.5:7b-instruct",
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "capabilities": [
+          "completion",
+          "tools"
+        ],
+        "quantization": "Q4_K_M",
+        "parameter_size": "7.6B"
+      }
+    }
+  ],
+  "prices": {
+    "haiku_in_usd_per_m": 0.1,
+    "haiku_out_usd_per_m": 0.5,
+    "batch_discount": 0.5,
+    "price_source": "platform.claude.com/docs/en/about-claude/pricing (Claude Haiku 5.5, 프롬프트 10만 토큰 이하)",
+    "krw_per_kwh": 228.6,
+    "kwh_source": "주택용 저압 2단계 214.6원 + 기후환경 9원 + 연료비조정 5원 (부가세·기금 제외, 가정)",
+    "usd_krw": 1400,
+    "usd_krw_note": "가정",
+    "monthly_budget_krw": 30000
+  }
+}
