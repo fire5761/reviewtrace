@@ -1,0 +1,612 @@
+run_id=s10-20261130T033922Z-smoke · qwen2.5:7b-instruct cls-v2 기준 0.5 · 전체 20건 · 기록됨 0건 · 이번에 20건 · Langfuse 켜짐(표본 0.1)
+  20/20 (A) · 2093건/시간 · 남은 시간 0.0시간 · {'pending_review': 8, 'auto_confirmed': 12}
+이번 세션 완료: 20건, 0.01시간
+점검 요약: runs/s10-20261130T033922Z-smoke/summary.json (결과 고정 안 함)
+run_id=s10-20261130T034124Z · qwen2.5:7b-instruct cls-v2 기준 0.5 · 전체 10993건 · 기록됨 0건 · 이번에 10993건 · Langfuse 켜짐(표본 0.1)
+  25/10993 (A) · 1916건/시간 · 남은 시간 5.7시간 · {'pending_review': 9, 'auto_confirmed': 16}
+  50/10993 (A) · 1906건/시간 · 남은 시간 5.7시간 · {'pending_review': 22, 'auto_confirmed': 28}
+  75/10993 (A) · 1916건/시간 · 남은 시간 5.7시간 · {'pending_review': 33, 'auto_confirmed': 42}
+  100/10993 (A) · 1994건/시간 · 남은 시간 5.5시간 · {'pending_review': 40, 'auto_confirmed': 60}
+  125/10993 (A) · 2035건/시간 · 남은 시간 5.3시간 · {'pending_review': 50, 'auto_confirmed': 75}
+  150/10993 (A) · 1992건/시간 · 남은 시간 5.4시간 · {'pending_review': 57, 'auto_confirmed': 93}
+  175/10993 (A) · 1903건/시간 · 남은 시간 5.7시간 · {'pending_review': 66, 'auto_confirmed': 109}
+  200/10993 (A) · 1933건/시간 · 남은 시간 5.6시간 · {'pending_review': 69, 'auto_confirmed': 131}
+  225/10993 (A) · 1932건/시간 · 남은 시간 5.6시간 · {'pending_review': 84, 'auto_confirmed': 141}
+  실패 207264444 (A) output_truncated
+  250/10993 (A) · 1883건/시간 · 남은 시간 5.7시간 · {'pending_review': 93, 'auto_confirmed': 156, 'failed': 1}
+  275/10993 (A) · 1881건/시간 · 남은 시간 5.7시간 · {'pending_review': 105, 'auto_confirmed': 169, 'failed': 1}
+  300/10993 (A) · 1895건/시간 · 남은 시간 5.6시간 · {'pending_review': 114, 'auto_confirmed': 185, 'failed': 1}
+  325/10993 (A) · 1906건/시간 · 남은 시간 5.6시간 · {'pending_review': 122, 'auto_confirmed': 202, 'failed': 1}
+  350/10993 (A) · 1883건/시간 · 남은 시간 5.7시간 · {'pending_review': 132, 'auto_confirmed': 217, 'failed': 1}
+  375/10993 (A) · 1892건/시간 · 남은 시간 5.6시간 · {'pending_review': 138, 'auto_confirmed': 236, 'failed': 1}
+  400/10993 (A) · 1901건/시간 · 남은 시간 5.6시간 · {'pending_review': 146, 'auto_confirmed': 253, 'failed': 1}
+  425/10993 (A) · 1912건/시간 · 남은 시간 5.5시간 · {'pending_review': 158, 'auto_confirmed': 266, 'failed': 1}
+  실패 207853165 (A) output_truncated
+  실패 207940712 (A) output_truncated
+  450/10993 (A) · 1836건/시간 · 남은 시간 5.7시간 · {'pending_review': 167, 'auto_confirmed': 280, 'failed': 3}
+  475/10993 (A) · 1834건/시간 · 남은 시간 5.7시간 · {'pending_review': 180, 'auto_confirmed': 292, 'failed': 3}
+  500/10993 (A) · 1849건/시간 · 남은 시간 5.7시간 · {'pending_review': 185, 'auto_confirmed': 312, 'failed': 3}
+  525/10993 (A) · 1841건/시간 · 남은 시간 5.7시간 · {'pending_review': 199, 'auto_confirmed': 323, 'failed': 3}
+  550/10993 (A) · 1857건/시간 · 남은 시간 5.6시간 · {'pending_review': 211, 'auto_confirmed': 336, 'failed': 3}
+  575/10993 (B) · 1828건/시간 · 남은 시간 5.7시간 · {'pending_review': 220, 'auto_confirmed': 352, 'failed': 3}
+  600/10993 (B) · 1835건/시간 · 남은 시간 5.7시간 · {'pending_review': 232, 'auto_confirmed': 365, 'failed': 3}
+  625/10993 (B) · 1844건/시간 · 남은 시간 5.6시간 · {'pending_review': 239, 'auto_confirmed': 383, 'failed': 3}
+  650/10993 (B) · 1837건/시간 · 남은 시간 5.6시간 · {'pending_review': 251, 'auto_confirmed': 396, 'failed': 3}
+  675/10993 (B) · 1842건/시간 · 남은 시간 5.6시간 · {'pending_review': 259, 'auto_confirmed': 413, 'failed': 3}
+  700/10993 (B) · 1848건/시간 · 남은 시간 5.6시간 · {'pending_review': 265, 'auto_confirmed': 432, 'failed': 3}
+  725/10993 (B) · 1856건/시간 · 남은 시간 5.5시간 · {'pending_review': 278, 'auto_confirmed': 444, 'failed': 3}
+  750/10993 (B) · 1858건/시간 · 남은 시간 5.5시간 · {'pending_review': 288, 'auto_confirmed': 459, 'failed': 3}
+  775/10993 (B) · 1869건/시간 · 남은 시간 5.5시간 · {'pending_review': 296, 'auto_confirmed': 476, 'failed': 3}
+  800/10993 (B) · 1879건/시간 · 남은 시간 5.4시간 · {'pending_review': 304, 'auto_confirmed': 493, 'failed': 3}
+  825/10993 (B) · 1897건/시간 · 남은 시간 5.4시간 · {'pending_review': 316, 'auto_confirmed': 506, 'failed': 3}
+  실패 210105144 (B) output_truncated
+  850/10993 (B) · 1883건/시간 · 남은 시간 5.4시간 · {'pending_review': 324, 'auto_confirmed': 522, 'failed': 4}
+  875/10993 (B) · 1889건/시간 · 남은 시간 5.4시간 · {'pending_review': 329, 'auto_confirmed': 542, 'failed': 4}
+  실패 211114584 (B) schema_evidence_empty
+  900/10993 (B) · 1900건/시간 · 남은 시간 5.3시간 · {'pending_review': 330, 'auto_confirmed': 565, 'failed': 5}
+  925/10993 (B) · 1906건/시간 · 남은 시간 5.3시간 · {'pending_review': 339, 'auto_confirmed': 581, 'failed': 5}
+  950/10993 (B) · 1912건/시간 · 남은 시간 5.3시간 · {'pending_review': 346, 'auto_confirmed': 599, 'failed': 5}
+  975/10993 (B) · 1916건/시간 · 남은 시간 5.2시간 · {'pending_review': 359, 'auto_confirmed': 611, 'failed': 5}
+  1000/10993 (B) · 1924건/시간 · 남은 시간 5.2시간 · {'pending_review': 368, 'auto_confirmed': 627, 'failed': 5}
+  1025/10993 (묶음 밖) · 1929건/시간 · 남은 시간 5.2시간 · {'pending_review': 376, 'auto_confirmed': 644, 'failed': 5}
+  1050/10993 (묶음 밖) · 1943건/시간 · 남은 시간 5.1시간 · {'pending_review': 384, 'auto_confirmed': 661, 'failed': 5}
+  1075/10993 (묶음 밖) · 1951건/시간 · 남은 시간 5.1시간 · {'pending_review': 395, 'auto_confirmed': 675, 'failed': 5}
+  1100/10993 (묶음 밖) · 1959건/시간 · 남은 시간 5.0시간 · {'pending_review': 404, 'auto_confirmed': 691, 'failed': 5}
+  1125/10993 (묶음 밖) · 1965건/시간 · 남은 시간 5.0시간 · {'pending_review': 416, 'auto_confirmed': 704, 'failed': 5}
+  1150/10993 (묶음 밖) · 1971건/시간 · 남은 시간 5.0시간 · {'pending_review': 429, 'auto_confirmed': 716, 'failed': 5}
+  1175/10993 (묶음 밖) · 1969건/시간 · 남은 시간 5.0시간 · {'pending_review': 441, 'auto_confirmed': 729, 'failed': 5}
+  1200/10993 (묶음 밖) · 1962건/시간 · 남은 시간 5.0시간 · {'pending_review': 451, 'auto_confirmed': 744, 'failed': 5}
+  실패 203536836 (묶음 밖) output_truncated
+  1225/10993 (묶음 밖) · 1942건/시간 · 남은 시간 5.0시간 · {'pending_review': 463, 'auto_confirmed': 756, 'failed': 6}
+  1250/10993 (묶음 밖) · 1947건/시간 · 남은 시간 5.0시간 · {'pending_review': 471, 'auto_confirmed': 773, 'failed': 6}
+  1275/10993 (묶음 밖) · 1945건/시간 · 남은 시간 5.0시간 · {'pending_review': 480, 'auto_confirmed': 789, 'failed': 6}
+  1300/10993 (묶음 밖) · 1944건/시간 · 남은 시간 5.0시간 · {'pending_review': 486, 'auto_confirmed': 808, 'failed': 6}
+  1325/10993 (묶음 밖) · 1943건/시간 · 남은 시간 5.0시간 · {'pending_review': 497, 'auto_confirmed': 822, 'failed': 6}
+  1350/10993 (묶음 밖) · 1947건/시간 · 남은 시간 5.0시간 · {'pending_review': 506, 'auto_confirmed': 838, 'failed': 6}
+  1375/10993 (묶음 밖) · 1939건/시간 · 남은 시간 5.0시간 · {'pending_review': 515, 'auto_confirmed': 854, 'failed': 6}
+  1400/10993 (묶음 밖) · 1936건/시간 · 남은 시간 5.0시간 · {'pending_review': 526, 'auto_confirmed': 868, 'failed': 6}
+  실패 203556684 (묶음 밖) output_truncated
+  1425/10993 (묶음 밖) · 1923건/시간 · 남은 시간 5.0시간 · {'pending_review': 537, 'auto_confirmed': 881, 'failed': 7}
+  1450/10993 (묶음 밖) · 1919건/시간 · 남은 시간 5.0시간 · {'pending_review': 546, 'auto_confirmed': 897, 'failed': 7}
+  1475/10993 (묶음 밖) · 1919건/시간 · 남은 시간 5.0시간 · {'pending_review': 552, 'auto_confirmed': 916, 'failed': 7}
+  실패 203565453 (묶음 밖) output_truncated
+  1500/10993 (묶음 밖) · 1904건/시간 · 남은 시간 5.0시간 · {'pending_review': 557, 'auto_confirmed': 935, 'failed': 8}
+  1525/10993 (묶음 밖) · 1904건/시간 · 남은 시간 5.0시간 · {'pending_review': 570, 'auto_confirmed': 947, 'failed': 8}
+  1550/10993 (묶음 밖) · 1900건/시간 · 남은 시간 5.0시간 · {'pending_review': 583, 'auto_confirmed': 959, 'failed': 8}
+  1575/10993 (묶음 밖) · 1880건/시간 · 남은 시간 5.0시간 · {'pending_review': 598, 'auto_confirmed': 969, 'failed': 8}
+  1600/10993 (묶음 밖) · 1881건/시간 · 남은 시간 5.0시간 · {'pending_review': 609, 'auto_confirmed': 983, 'failed': 8}
+  1625/10993 (묶음 밖) · 1883건/시간 · 남은 시간 5.0시간 · {'pending_review': 617, 'auto_confirmed': 1000, 'failed': 8}
+  1650/10993 (묶음 밖) · 1888건/시간 · 남은 시간 4.9시간 · {'pending_review': 628, 'auto_confirmed': 1014, 'failed': 8}
+  1675/10993 (묶음 밖) · 1887건/시간 · 남은 시간 4.9시간 · {'pending_review': 637, 'auto_confirmed': 1030, 'failed': 8}
+  실패 203588383 (묶음 밖) output_truncated
+  실패 203588750 (묶음 밖) output_truncated
+  1700/10993 (묶음 밖) · 1866건/시간 · 남은 시간 5.0시간 · {'pending_review': 643, 'auto_confirmed': 1047, 'failed': 10}
+  1725/10993 (묶음 밖) · 1857건/시간 · 남은 시간 5.0시간 · {'pending_review': 663, 'auto_confirmed': 1052, 'failed': 10}
+  실패 203591988 (묶음 밖) output_truncated
+  1750/10993 (묶음 밖) · 1846건/시간 · 남은 시간 5.0시간 · {'pending_review': 671, 'auto_confirmed': 1068, 'failed': 11}
+  실패 203597783 (묶음 밖) output_truncated
+  1775/10993 (묶음 밖) · 1839건/시간 · 남은 시간 5.0시간 · {'pending_review': 681, 'auto_confirmed': 1082, 'failed': 12}
+  1800/10993 (묶음 밖) · 1844건/시간 · 남은 시간 5.0시간 · {'pending_review': 691, 'auto_confirmed': 1097, 'failed': 12}
+  실패 203603831 (묶음 밖) schema_evidence_empty
+  1825/10993 (묶음 밖) · 1832건/시간 · 남은 시간 5.0시간 · {'pending_review': 703, 'auto_confirmed': 1109, 'failed': 13}
+  실패 203606680 (묶음 밖) output_truncated
+  1850/10993 (묶음 밖) · 1820건/시간 · 남은 시간 5.0시간 · {'pending_review': 712, 'auto_confirmed': 1124, 'failed': 14}
+  1875/10993 (묶음 밖) · 1816건/시간 · 남은 시간 5.0시간 · {'pending_review': 726, 'auto_confirmed': 1135, 'failed': 14}
+  1900/10993 (묶음 밖) · 1822건/시간 · 남은 시간 5.0시간 · {'pending_review': 738, 'auto_confirmed': 1148, 'failed': 14}
+  1925/10993 (묶음 밖) · 1826건/시간 · 남은 시간 5.0시간 · {'pending_review': 743, 'auto_confirmed': 1168, 'failed': 14}
+  실패 203623139 (묶음 밖) output_truncated
+  1950/10993 (묶음 밖) · 1818건/시간 · 남은 시간 5.0시간 · {'pending_review': 752, 'auto_confirmed': 1183, 'failed': 15}
+  1975/10993 (묶음 밖) · 1818건/시간 · 남은 시간 5.0시간 · {'pending_review': 765, 'auto_confirmed': 1195, 'failed': 15}
+  2000/10993 (묶음 밖) · 1819건/시간 · 남은 시간 4.9시간 · {'pending_review': 775, 'auto_confirmed': 1210, 'failed': 15}
+  2025/10993 (묶음 밖) · 1819건/시간 · 남은 시간 4.9시간 · {'pending_review': 785, 'auto_confirmed': 1225, 'failed': 15}
+  2050/10993 (묶음 밖) · 1818건/시간 · 남은 시간 4.9시간 · {'pending_review': 796, 'auto_confirmed': 1239, 'failed': 15}
+  2075/10993 (묶음 밖) · 1820건/시간 · 남은 시간 4.9시간 · {'pending_review': 806, 'auto_confirmed': 1254, 'failed': 15}
+  2100/10993 (묶음 밖) · 1818건/시간 · 남은 시간 4.9시간 · {'pending_review': 819, 'auto_confirmed': 1266, 'failed': 15}
+  2125/10993 (묶음 밖) · 1820건/시간 · 남은 시간 4.9시간 · {'pending_review': 830, 'auto_confirmed': 1280, 'failed': 15}
+  2150/10993 (묶음 밖) · 1811건/시간 · 남은 시간 4.9시간 · {'pending_review': 843, 'auto_confirmed': 1292, 'failed': 15}
+  2175/10993 (묶음 밖) · 1813건/시간 · 남은 시간 4.9시간 · {'pending_review': 853, 'auto_confirmed': 1307, 'failed': 15}
+  실패 203647158 (묶음 밖) provider_http_500
+  실패 203648224 (묶음 밖) output_truncated
+  2200/10993 (묶음 밖) · 1785건/시간 · 남은 시간 4.9시간 · {'pending_review': 859, 'auto_confirmed': 1324, 'failed': 17}
+  2225/10993 (묶음 밖) · 1788건/시간 · 남은 시간 4.9시간 · {'pending_review': 871, 'auto_confirmed': 1337, 'failed': 17}
+  실패 203652124 (묶음 밖) output_truncated
+  실패 203654332 (묶음 밖) output_truncated
+  2250/10993 (묶음 밖) · 1771건/시간 · 남은 시간 4.9시간 · {'pending_review': 881, 'auto_confirmed': 1350, 'failed': 19}
+  2275/10993 (묶음 밖) · 1770건/시간 · 남은 시간 4.9시간 · {'pending_review': 889, 'auto_confirmed': 1367, 'failed': 19}
+  2300/10993 (묶음 밖) · 1766건/시간 · 남은 시간 4.9시간 · {'pending_review': 903, 'auto_confirmed': 1378, 'failed': 19}
+  2325/10993 (묶음 밖) · 1768건/시간 · 남은 시간 4.9시간 · {'pending_review': 914, 'auto_confirmed': 1392, 'failed': 19}
+  2350/10993 (묶음 밖) · 1768건/시간 · 남은 시간 4.9시간 · {'pending_review': 923, 'auto_confirmed': 1408, 'failed': 19}
+  2375/10993 (묶음 밖) · 1762건/시간 · 남은 시간 4.9시간 · {'pending_review': 937, 'auto_confirmed': 1419, 'failed': 19}
+  2400/10993 (묶음 밖) · 1760건/시간 · 남은 시간 4.9시간 · {'pending_review': 947, 'auto_confirmed': 1434, 'failed': 19}
+  2425/10993 (묶음 밖) · 1759건/시간 · 남은 시간 4.9시간 · {'pending_review': 958, 'auto_confirmed': 1448, 'failed': 19}
+  실패 203672581 (묶음 밖) output_truncated
+  2450/10993 (묶음 밖) · 1753건/시간 · 남은 시간 4.9시간 · {'pending_review': 967, 'auto_confirmed': 1463, 'failed': 20}
+  2475/10993 (묶음 밖) · 1754건/시간 · 남은 시간 4.9시간 · {'pending_review': 979, 'auto_confirmed': 1476, 'failed': 20}
+  2500/10993 (묶음 밖) · 1754건/시간 · 남은 시간 4.8시간 · {'pending_review': 991, 'auto_confirmed': 1489, 'failed': 20}
+  2525/10993 (묶음 밖) · 1755건/시간 · 남은 시간 4.8시간 · {'pending_review': 1000, 'auto_confirmed': 1505, 'failed': 20}
+  2550/10993 (묶음 밖) · 1756건/시간 · 남은 시간 4.8시간 · {'pending_review': 1011, 'auto_confirmed': 1519, 'failed': 20}
+  2575/10993 (묶음 밖) · 1756건/시간 · 남은 시간 4.8시간 · {'pending_review': 1023, 'auto_confirmed': 1532, 'failed': 20}
+  2600/10993 (묶음 밖) · 1759건/시간 · 남은 시간 4.8시간 · {'pending_review': 1033, 'auto_confirmed': 1547, 'failed': 20}
+  2625/10993 (묶음 밖) · 1760건/시간 · 남은 시간 4.8시간 · {'pending_review': 1043, 'auto_confirmed': 1562, 'failed': 20}
+  실패 203697980 (묶음 밖) output_truncated
+  2650/10993 (묶음 밖) · 1754건/시간 · 남은 시간 4.8시간 · {'pending_review': 1056, 'auto_confirmed': 1573, 'failed': 21}
+  2675/10993 (묶음 밖) · 1757건/시간 · 남은 시간 4.7시간 · {'pending_review': 1067, 'auto_confirmed': 1587, 'failed': 21}
+  2700/10993 (묶음 밖) · 1759건/시간 · 남은 시간 4.7시간 · {'pending_review': 1081, 'auto_confirmed': 1598, 'failed': 21}
+  2725/10993 (묶음 밖) · 1761건/시간 · 남은 시간 4.7시간 · {'pending_review': 1091, 'auto_confirmed': 1613, 'failed': 21}
+  2750/10993 (묶음 밖) · 1762건/시간 · 남은 시간 4.7시간 · {'pending_review': 1100, 'auto_confirmed': 1629, 'failed': 21}
+  2775/10993 (묶음 밖) · 1764건/시간 · 남은 시간 4.7시간 · {'pending_review': 1109, 'auto_confirmed': 1645, 'failed': 21}
+  2800/10993 (묶음 밖) · 1764건/시간 · 남은 시간 4.6시간 · {'pending_review': 1121, 'auto_confirmed': 1658, 'failed': 21}
+  2825/10993 (묶음 밖) · 1766건/시간 · 남은 시간 4.6시간 · {'pending_review': 1129, 'auto_confirmed': 1675, 'failed': 21}
+  2850/10993 (묶음 밖) · 1765건/시간 · 남은 시간 4.6시간 · {'pending_review': 1138, 'auto_confirmed': 1691, 'failed': 21}
+  2875/10993 (묶음 밖) · 1763건/시간 · 남은 시간 4.6시간 · {'pending_review': 1150, 'auto_confirmed': 1704, 'failed': 21}
+  2900/10993 (묶음 밖) · 1763건/시간 · 남은 시간 4.6시간 · {'pending_review': 1159, 'auto_confirmed': 1720, 'failed': 21}
+  2925/10993 (묶음 밖) · 1764건/시간 · 남은 시간 4.6시간 · {'pending_review': 1170, 'auto_confirmed': 1734, 'failed': 21}
+  2950/10993 (묶음 밖) · 1763건/시간 · 남은 시간 4.6시간 · {'pending_review': 1181, 'auto_confirmed': 1748, 'failed': 21}
+  2975/10993 (묶음 밖) · 1762건/시간 · 남은 시간 4.5시간 · {'pending_review': 1191, 'auto_confirmed': 1763, 'failed': 21}
+  3000/10993 (묶음 밖) · 1763건/시간 · 남은 시간 4.5시간 · {'pending_review': 1203, 'auto_confirmed': 1776, 'failed': 21}
+  실패 203736131 (묶음 밖) output_truncated
+  3025/10993 (묶음 밖) · 1756건/시간 · 남은 시간 4.5시간 · {'pending_review': 1212, 'auto_confirmed': 1791, 'failed': 22}
+  실패 203739497 (묶음 밖) output_truncated
+  3050/10993 (묶음 밖) · 1750건/시간 · 남은 시간 4.5시간 · {'pending_review': 1226, 'auto_confirmed': 1801, 'failed': 23}
+  실패 203740390 (묶음 밖) output_truncated
+  3075/10993 (묶음 밖) · 1746건/시간 · 남은 시간 4.5시간 · {'pending_review': 1232, 'auto_confirmed': 1819, 'failed': 24}
+  3100/10993 (묶음 밖) · 1746건/시간 · 남은 시간 4.5시간 · {'pending_review': 1242, 'auto_confirmed': 1834, 'failed': 24}
+  실패 203745935 (묶음 밖) output_truncated
+  3125/10993 (묶음 밖) · 1739건/시간 · 남은 시간 4.5시간 · {'pending_review': 1257, 'auto_confirmed': 1843, 'failed': 25}
+  실패 203747170 (묶음 밖) output_truncated
+  3150/10993 (묶음 밖) · 1734건/시간 · 남은 시간 4.5시간 · {'pending_review': 1272, 'auto_confirmed': 1852, 'failed': 26}
+  3175/10993 (묶음 밖) · 1731건/시간 · 남은 시간 4.5시간 · {'pending_review': 1287, 'auto_confirmed': 1862, 'failed': 26}
+  실패 203752293 (묶음 밖) output_truncated
+  3200/10993 (묶음 밖) · 1727건/시간 · 남은 시간 4.5시간 · {'pending_review': 1297, 'auto_confirmed': 1876, 'failed': 27}
+  실패 203753750 (묶음 밖) output_truncated
+  3225/10993 (묶음 밖) · 1722건/시간 · 남은 시간 4.5시간 · {'pending_review': 1308, 'auto_confirmed': 1889, 'failed': 28}
+  3250/10993 (묶음 밖) · 1724건/시간 · 남은 시간 4.5시간 · {'pending_review': 1317, 'auto_confirmed': 1905, 'failed': 28}
+  3275/10993 (묶음 밖) · 1724건/시간 · 남은 시간 4.5시간 · {'pending_review': 1328, 'auto_confirmed': 1919, 'failed': 28}
+  실패 203760673 (묶음 밖) output_truncated
+  3300/10993 (묶음 밖) · 1721건/시간 · 남은 시간 4.5시간 · {'pending_review': 1341, 'auto_confirmed': 1930, 'failed': 29}
+  3325/10993 (묶음 밖) · 1721건/시간 · 남은 시간 4.5시간 · {'pending_review': 1354, 'auto_confirmed': 1942, 'failed': 29}
+  3350/10993 (묶음 밖) · 1720건/시간 · 남은 시간 4.4시간 · {'pending_review': 1365, 'auto_confirmed': 1956, 'failed': 29}
+  3375/10993 (묶음 밖) · 1721건/시간 · 남은 시간 4.4시간 · {'pending_review': 1376, 'auto_confirmed': 1970, 'failed': 29}
+  3400/10993 (묶음 밖) · 1723건/시간 · 남은 시간 4.4시간 · {'pending_review': 1386, 'auto_confirmed': 1985, 'failed': 29}
+  3425/10993 (묶음 밖) · 1723건/시간 · 남은 시간 4.4시간 · {'pending_review': 1397, 'auto_confirmed': 1999, 'failed': 29}
+  3450/10993 (묶음 밖) · 1724건/시간 · 남은 시간 4.4시간 · {'pending_review': 1414, 'auto_confirmed': 2007, 'failed': 29}
+  3475/10993 (묶음 밖) · 1724건/시간 · 남은 시간 4.4시간 · {'pending_review': 1427, 'auto_confirmed': 2019, 'failed': 29}
+  3500/10993 (묶음 밖) · 1723건/시간 · 남은 시간 4.3시간 · {'pending_review': 1436, 'auto_confirmed': 2035, 'failed': 29}
+  3525/10993 (묶음 밖) · 1724건/시간 · 남은 시간 4.3시간 · {'pending_review': 1446, 'auto_confirmed': 2050, 'failed': 29}
+  3550/10993 (묶음 밖) · 1725건/시간 · 남은 시간 4.3시간 · {'pending_review': 1457, 'auto_confirmed': 2064, 'failed': 29}
+  3575/10993 (묶음 밖) · 1722건/시간 · 남은 시간 4.3시간 · {'pending_review': 1471, 'auto_confirmed': 2075, 'failed': 29}
+  3600/10993 (묶음 밖) · 1723건/시간 · 남은 시간 4.3시간 · {'pending_review': 1485, 'auto_confirmed': 2086, 'failed': 29}
+  3625/10993 (묶음 밖) · 1726건/시간 · 남은 시간 4.3시간 · {'pending_review': 1494, 'auto_confirmed': 2102, 'failed': 29}
+  3650/10993 (묶음 밖) · 1727건/시간 · 남은 시간 4.3시간 · {'pending_review': 1504, 'auto_confirmed': 2117, 'failed': 29}
+  3675/10993 (묶음 밖) · 1729건/시간 · 남은 시간 4.2시간 · {'pending_review': 1517, 'auto_confirmed': 2129, 'failed': 29}
+  3700/10993 (묶음 밖) · 1729건/시간 · 남은 시간 4.2시간 · {'pending_review': 1526, 'auto_confirmed': 2145, 'failed': 29}
+  3725/10993 (묶음 밖) · 1730건/시간 · 남은 시간 4.2시간 · {'pending_review': 1532, 'auto_confirmed': 2164, 'failed': 29}
+  3750/10993 (묶음 밖) · 1733건/시간 · 남은 시간 4.2시간 · {'pending_review': 1540, 'auto_confirmed': 2181, 'failed': 29}
+  3775/10993 (묶음 밖) · 1733건/시간 · 남은 시간 4.2시간 · {'pending_review': 1551, 'auto_confirmed': 2195, 'failed': 29}
+  3800/10993 (묶음 밖) · 1734건/시간 · 남은 시간 4.1시간 · {'pending_review': 1559, 'auto_confirmed': 2212, 'failed': 29}
+  3825/10993 (묶음 밖) · 1735건/시간 · 남은 시간 4.1시간 · {'pending_review': 1571, 'auto_confirmed': 2225, 'failed': 29}
+  3850/10993 (묶음 밖) · 1736건/시간 · 남은 시간 4.1시간 · {'pending_review': 1578, 'auto_confirmed': 2243, 'failed': 29}
+  3875/10993 (묶음 밖) · 1736건/시간 · 남은 시간 4.1시간 · {'pending_review': 1590, 'auto_confirmed': 2256, 'failed': 29}
+  3900/10993 (묶음 밖) · 1737건/시간 · 남은 시간 4.1시간 · {'pending_review': 1602, 'auto_confirmed': 2269, 'failed': 29}
+  3925/10993 (묶음 밖) · 1736건/시간 · 남은 시간 4.1시간 · {'pending_review': 1614, 'auto_confirmed': 2282, 'failed': 29}
+  3950/10993 (묶음 밖) · 1736건/시간 · 남은 시간 4.1시간 · {'pending_review': 1623, 'auto_confirmed': 2298, 'failed': 29}
+  3975/10993 (묶음 밖) · 1736건/시간 · 남은 시간 4.0시간 · {'pending_review': 1637, 'auto_confirmed': 2309, 'failed': 29}
+  4000/10993 (묶음 밖) · 1737건/시간 · 남은 시간 4.0시간 · {'pending_review': 1646, 'auto_confirmed': 2325, 'failed': 29}
+  4025/10993 (묶음 밖) · 1737건/시간 · 남은 시간 4.0시간 · {'pending_review': 1656, 'auto_confirmed': 2340, 'failed': 29}
+  4050/10993 (묶음 밖) · 1736건/시간 · 남은 시간 4.0시간 · {'pending_review': 1666, 'auto_confirmed': 2355, 'failed': 29}
+  4075/10993 (묶음 밖) · 1736건/시간 · 남은 시간 4.0시간 · {'pending_review': 1674, 'auto_confirmed': 2372, 'failed': 29}
+  4100/10993 (묶음 밖) · 1737건/시간 · 남은 시간 4.0시간 · {'pending_review': 1684, 'auto_confirmed': 2387, 'failed': 29}
+  4125/10993 (묶음 밖) · 1739건/시간 · 남은 시간 3.9시간 · {'pending_review': 1694, 'auto_confirmed': 2402, 'failed': 29}
+  실패 203854039 (묶음 밖) output_truncated
+  4150/10993 (묶음 밖) · 1736건/시간 · 남은 시간 3.9시간 · {'pending_review': 1704, 'auto_confirmed': 2416, 'failed': 30}
+  4175/10993 (묶음 밖) · 1739건/시간 · 남은 시간 3.9시간 · {'pending_review': 1712, 'auto_confirmed': 2433, 'failed': 30}
+  4200/10993 (묶음 밖) · 1740건/시간 · 남은 시간 3.9시간 · {'pending_review': 1720, 'auto_confirmed': 2450, 'failed': 30}
+  실패 203862788 (묶음 밖) output_truncated
+  4225/10993 (묶음 밖) · 1737건/시간 · 남은 시간 3.9시간 · {'pending_review': 1730, 'auto_confirmed': 2464, 'failed': 31}
+  실패 203865216 (묶음 밖) output_truncated
+  4250/10993 (묶음 밖) · 1733건/시간 · 남은 시간 3.9시간 · {'pending_review': 1739, 'auto_confirmed': 2479, 'failed': 32}
+  4275/10993 (묶음 밖) · 1735건/시간 · 남은 시간 3.9시간 · {'pending_review': 1752, 'auto_confirmed': 2491, 'failed': 32}
+  4300/10993 (묶음 밖) · 1737건/시간 · 남은 시간 3.9시간 · {'pending_review': 1762, 'auto_confirmed': 2506, 'failed': 32}
+  4325/10993 (묶음 밖) · 1737건/시간 · 남은 시간 3.8시간 · {'pending_review': 1771, 'auto_confirmed': 2522, 'failed': 32}
+  4350/10993 (묶음 밖) · 1738건/시간 · 남은 시간 3.8시간 · {'pending_review': 1784, 'auto_confirmed': 2534, 'failed': 32}
+  4375/10993 (묶음 밖) · 1739건/시간 · 남은 시간 3.8시간 · {'pending_review': 1794, 'auto_confirmed': 2549, 'failed': 32}
+  실패 203887906 (묶음 밖) output_truncated
+  4400/10993 (묶음 밖) · 1735건/시간 · 남은 시간 3.8시간 · {'pending_review': 1805, 'auto_confirmed': 2562, 'failed': 33}
+  4425/10993 (묶음 밖) · 1736건/시간 · 남은 시간 3.8시간 · {'pending_review': 1819, 'auto_confirmed': 2573, 'failed': 33}
+  4450/10993 (묶음 밖) · 1736건/시간 · 남은 시간 3.8시간 · {'pending_review': 1829, 'auto_confirmed': 2588, 'failed': 33}
+  4475/10993 (묶음 밖) · 1736건/시간 · 남은 시간 3.8시간 · {'pending_review': 1841, 'auto_confirmed': 2601, 'failed': 33}
+  4500/10993 (묶음 밖) · 1735건/시간 · 남은 시간 3.7시간 · {'pending_review': 1855, 'auto_confirmed': 2612, 'failed': 33}
+  4525/10993 (묶음 밖) · 1736건/시간 · 남은 시간 3.7시간 · {'pending_review': 1863, 'auto_confirmed': 2629, 'failed': 33}
+  실패 203902421 (묶음 밖) output_truncated
+  4550/10993 (묶음 밖) · 1732건/시간 · 남은 시간 3.7시간 · {'pending_review': 1875, 'auto_confirmed': 2641, 'failed': 34}
+  4575/10993 (묶음 밖) · 1732건/시간 · 남은 시간 3.7시간 · {'pending_review': 1884, 'auto_confirmed': 2657, 'failed': 34}
+  4600/10993 (묶음 밖) · 1734건/시간 · 남은 시간 3.7시간 · {'pending_review': 1896, 'auto_confirmed': 2670, 'failed': 34}
+  4625/10993 (묶음 밖) · 1735건/시간 · 남은 시간 3.7시간 · {'pending_review': 1907, 'auto_confirmed': 2684, 'failed': 34}
+  4650/10993 (묶음 밖) · 1735건/시간 · 남은 시간 3.7시간 · {'pending_review': 1915, 'auto_confirmed': 2701, 'failed': 34}
+  실패 203917968 (묶음 밖) output_truncated
+  4675/10993 (묶음 밖) · 1733건/시간 · 남은 시간 3.6시간 · {'pending_review': 1920, 'auto_confirmed': 2720, 'failed': 35}
+  4700/10993 (묶음 밖) · 1730건/시간 · 남은 시간 3.6시간 · {'pending_review': 1934, 'auto_confirmed': 2731, 'failed': 35}
+  실패 203925978 (묶음 밖) output_truncated
+  4725/10993 (묶음 밖) · 1727건/시간 · 남은 시간 3.6시간 · {'pending_review': 1942, 'auto_confirmed': 2747, 'failed': 36}
+  4750/10993 (묶음 밖) · 1728건/시간 · 남은 시간 3.6시간 · {'pending_review': 1953, 'auto_confirmed': 2761, 'failed': 36}
+  4775/10993 (묶음 밖) · 1730건/시간 · 남은 시간 3.6시간 · {'pending_review': 1962, 'auto_confirmed': 2777, 'failed': 36}
+  4800/10993 (묶음 밖) · 1730건/시간 · 남은 시간 3.6시간 · {'pending_review': 1975, 'auto_confirmed': 2789, 'failed': 36}
+  실패 203940526 (묶음 밖) output_truncated
+  4825/10993 (묶음 밖) · 1729건/시간 · 남은 시간 3.6시간 · {'pending_review': 1985, 'auto_confirmed': 2803, 'failed': 37}
+  4850/10993 (묶음 밖) · 1731건/시간 · 남은 시간 3.5시간 · {'pending_review': 1992, 'auto_confirmed': 2821, 'failed': 37}
+  4875/10993 (묶음 밖) · 1731건/시간 · 남은 시간 3.5시간 · {'pending_review': 2001, 'auto_confirmed': 2837, 'failed': 37}
+  4900/10993 (묶음 밖) · 1731건/시간 · 남은 시간 3.5시간 · {'pending_review': 2011, 'auto_confirmed': 2852, 'failed': 37}
+  4925/10993 (묶음 밖) · 1732건/시간 · 남은 시간 3.5시간 · {'pending_review': 2020, 'auto_confirmed': 2868, 'failed': 37}
+  4950/10993 (묶음 밖) · 1733건/시간 · 남은 시간 3.5시간 · {'pending_review': 2030, 'auto_confirmed': 2883, 'failed': 37}
+  4975/10993 (묶음 밖) · 1733건/시간 · 남은 시간 3.5시간 · {'pending_review': 2042, 'auto_confirmed': 2896, 'failed': 37}
+  5000/10993 (묶음 밖) · 1730건/시간 · 남은 시간 3.5시간 · {'pending_review': 2052, 'auto_confirmed': 2911, 'failed': 37}
+  5025/10993 (묶음 밖) · 1732건/시간 · 남은 시간 3.4시간 · {'pending_review': 2060, 'auto_confirmed': 2928, 'failed': 37}
+  5050/10993 (묶음 밖) · 1733건/시간 · 남은 시간 3.4시간 · {'pending_review': 2066, 'auto_confirmed': 2947, 'failed': 37}
+  5075/10993 (묶음 밖) · 1734건/시간 · 남은 시간 3.4시간 · {'pending_review': 2075, 'auto_confirmed': 2963, 'failed': 37}
+  5100/10993 (묶음 밖) · 1734건/시간 · 남은 시간 3.4시간 · {'pending_review': 2085, 'auto_confirmed': 2978, 'failed': 37}
+  5125/10993 (묶음 밖) · 1734건/시간 · 남은 시간 3.4시간 · {'pending_review': 2100, 'auto_confirmed': 2988, 'failed': 37}
+  5150/10993 (묶음 밖) · 1735건/시간 · 남은 시간 3.4시간 · {'pending_review': 2113, 'auto_confirmed': 3000, 'failed': 37}
+  5175/10993 (묶음 밖) · 1735건/시간 · 남은 시간 3.4시간 · {'pending_review': 2129, 'auto_confirmed': 3009, 'failed': 37}
+  실패 204011999 (묶음 밖) output_truncated
+  5200/10993 (묶음 밖) · 1730건/시간 · 남은 시간 3.3시간 · {'pending_review': 2145, 'auto_confirmed': 3017, 'failed': 38}
+  5225/10993 (묶음 밖) · 1732건/시간 · 남은 시간 3.3시간 · {'pending_review': 2151, 'auto_confirmed': 3036, 'failed': 38}
+  5250/10993 (묶음 밖) · 1732건/시간 · 남은 시간 3.3시간 · {'pending_review': 2166, 'auto_confirmed': 3046, 'failed': 38}
+  5275/10993 (묶음 밖) · 1729건/시간 · 남은 시간 3.3시간 · {'pending_review': 2177, 'auto_confirmed': 3060, 'failed': 38}
+  5300/10993 (묶음 밖) · 1730건/시간 · 남은 시간 3.3시간 · {'pending_review': 2187, 'auto_confirmed': 3075, 'failed': 38}
+  5325/10993 (묶음 밖) · 1732건/시간 · 남은 시간 3.3시간 · {'pending_review': 2196, 'auto_confirmed': 3091, 'failed': 38}
+  실패 204043399 (묶음 밖) schema_evidence_empty
+  5350/10993 (묶음 밖) · 1731건/시간 · 남은 시간 3.3시간 · {'pending_review': 2206, 'auto_confirmed': 3105, 'failed': 39}
+  실패 204043934 (묶음 밖) output_truncated
+  5375/10993 (묶음 밖) · 1729건/시간 · 남은 시간 3.3시간 · {'pending_review': 2219, 'auto_confirmed': 3116, 'failed': 40}
+  실패 204047527 (묶음 밖) output_truncated
+  5400/10993 (묶음 밖) · 1726건/시간 · 남은 시간 3.2시간 · {'pending_review': 2227, 'auto_confirmed': 3132, 'failed': 41}
+  5425/10993 (묶음 밖) · 1727건/시간 · 남은 시간 3.2시간 · {'pending_review': 2235, 'auto_confirmed': 3149, 'failed': 41}
+  실패 204056896 (묶음 밖) output_truncated
+  5450/10993 (묶음 밖) · 1725건/시간 · 남은 시간 3.2시간 · {'pending_review': 2246, 'auto_confirmed': 3162, 'failed': 42}
+  5475/10993 (묶음 밖) · 1725건/시간 · 남은 시간 3.2시간 · {'pending_review': 2258, 'auto_confirmed': 3175, 'failed': 42}
+  실패 204066861 (묶음 밖) output_truncated
+  5500/10993 (묶음 밖) · 1722건/시간 · 남은 시간 3.2시간 · {'pending_review': 2265, 'auto_confirmed': 3192, 'failed': 43}
+  실패 204072788 (묶음 밖) output_truncated
+  5525/10993 (묶음 밖) · 1719건/시간 · 남은 시간 3.2시간 · {'pending_review': 2280, 'auto_confirmed': 3201, 'failed': 44}
+  5550/10993 (묶음 밖) · 1721건/시간 · 남은 시간 3.2시간 · {'pending_review': 2287, 'auto_confirmed': 3219, 'failed': 44}
+  5575/10993 (묶음 밖) · 1720건/시간 · 남은 시간 3.2시간 · {'pending_review': 2299, 'auto_confirmed': 3232, 'failed': 44}
+  5600/10993 (묶음 밖) · 1721건/시간 · 남은 시간 3.1시간 · {'pending_review': 2309, 'auto_confirmed': 3247, 'failed': 44}
+  5625/10993 (묶음 밖) · 1723건/시간 · 남은 시간 3.1시간 · {'pending_review': 2315, 'auto_confirmed': 3266, 'failed': 44}
+  5650/10993 (묶음 밖) · 1723건/시간 · 남은 시간 3.1시간 · {'pending_review': 2325, 'auto_confirmed': 3281, 'failed': 44}
+  5675/10993 (묶음 밖) · 1725건/시간 · 남은 시간 3.1시간 · {'pending_review': 2332, 'auto_confirmed': 3299, 'failed': 44}
+  5700/10993 (묶음 밖) · 1726건/시간 · 남은 시간 3.1시간 · {'pending_review': 2343, 'auto_confirmed': 3313, 'failed': 44}
+  5725/10993 (묶음 밖) · 1726건/시간 · 남은 시간 3.1시간 · {'pending_review': 2355, 'auto_confirmed': 3326, 'failed': 44}
+  5750/10993 (묶음 밖) · 1727건/시간 · 남은 시간 3.0시간 · {'pending_review': 2367, 'auto_confirmed': 3339, 'failed': 44}
+  5775/10993 (묶음 밖) · 1727건/시간 · 남은 시간 3.0시간 · {'pending_review': 2377, 'auto_confirmed': 3354, 'failed': 44}
+  5800/10993 (묶음 밖) · 1729건/시간 · 남은 시간 3.0시간 · {'pending_review': 2393, 'auto_confirmed': 3363, 'failed': 44}
+  5825/10993 (묶음 밖) · 1729건/시간 · 남은 시간 3.0시간 · {'pending_review': 2403, 'auto_confirmed': 3378, 'failed': 44}
+  실패 204180638 (묶음 밖) output_truncated
+  5850/10993 (묶음 밖) · 1727건/시간 · 남은 시간 3.0시간 · {'pending_review': 2413, 'auto_confirmed': 3392, 'failed': 45}
+  5875/10993 (묶음 밖) · 1728건/시간 · 남은 시간 3.0시간 · {'pending_review': 2422, 'auto_confirmed': 3408, 'failed': 45}
+  5900/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.9시간 · {'pending_review': 2431, 'auto_confirmed': 3424, 'failed': 45}
+  실패 204198043 (묶음 밖) output_truncated
+  5925/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.9시간 · {'pending_review': 2437, 'auto_confirmed': 3442, 'failed': 46}
+  5950/10993 (묶음 밖) · 1727건/시간 · 남은 시간 2.9시간 · {'pending_review': 2447, 'auto_confirmed': 3457, 'failed': 46}
+  5975/10993 (묶음 밖) · 1727건/시간 · 남은 시간 2.9시간 · {'pending_review': 2459, 'auto_confirmed': 3470, 'failed': 46}
+  6000/10993 (묶음 밖) · 1726건/시간 · 남은 시간 2.9시간 · {'pending_review': 2473, 'auto_confirmed': 3481, 'failed': 46}
+  6025/10993 (묶음 밖) · 1727건/시간 · 남은 시간 2.9시간 · {'pending_review': 2485, 'auto_confirmed': 3494, 'failed': 46}
+  6050/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.9시간 · {'pending_review': 2493, 'auto_confirmed': 3511, 'failed': 46}
+  6075/10993 (묶음 밖) · 1731건/시간 · 남은 시간 2.8시간 · {'pending_review': 2498, 'auto_confirmed': 3531, 'failed': 46}
+  6100/10993 (묶음 밖) · 1731건/시간 · 남은 시간 2.8시간 · {'pending_review': 2510, 'auto_confirmed': 3544, 'failed': 46}
+  6125/10993 (묶음 밖) · 1732건/시간 · 남은 시간 2.8시간 · {'pending_review': 2523, 'auto_confirmed': 3556, 'failed': 46}
+  6150/10993 (묶음 밖) · 1732건/시간 · 남은 시간 2.8시간 · {'pending_review': 2535, 'auto_confirmed': 3569, 'failed': 46}
+  6175/10993 (묶음 밖) · 1732건/시간 · 남은 시간 2.8시간 · {'pending_review': 2546, 'auto_confirmed': 3583, 'failed': 46}
+  실패 204278514 (묶음 밖) output_truncated
+  6200/10993 (묶음 밖) · 1731건/시간 · 남은 시간 2.8시간 · {'pending_review': 2554, 'auto_confirmed': 3599, 'failed': 47}
+  6225/10993 (묶음 밖) · 1731건/시간 · 남은 시간 2.8시간 · {'pending_review': 2560, 'auto_confirmed': 3618, 'failed': 47}
+  6250/10993 (묶음 밖) · 1731건/시간 · 남은 시간 2.7시간 · {'pending_review': 2571, 'auto_confirmed': 3632, 'failed': 47}
+  실패 204297719 (묶음 밖) output_truncated
+  6275/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.7시간 · {'pending_review': 2580, 'auto_confirmed': 3647, 'failed': 48}
+  6300/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.7시간 · {'pending_review': 2592, 'auto_confirmed': 3660, 'failed': 48}
+  실패 204317369 (묶음 밖) output_truncated
+  6325/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.7시간 · {'pending_review': 2605, 'auto_confirmed': 3671, 'failed': 49}
+  6350/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.7시간 · {'pending_review': 2613, 'auto_confirmed': 3688, 'failed': 49}
+  6375/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.7시간 · {'pending_review': 2627, 'auto_confirmed': 3699, 'failed': 49}
+  6400/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.7시간 · {'pending_review': 2633, 'auto_confirmed': 3718, 'failed': 49}
+  실패 204351359 (묶음 밖) output_truncated
+  6425/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.6시간 · {'pending_review': 2642, 'auto_confirmed': 3733, 'failed': 50}
+  6450/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.6시간 · {'pending_review': 2652, 'auto_confirmed': 3748, 'failed': 50}
+  6475/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.6시간 · {'pending_review': 2666, 'auto_confirmed': 3759, 'failed': 50}
+  6500/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.6시간 · {'pending_review': 2675, 'auto_confirmed': 3775, 'failed': 50}
+  실패 204383573 (묶음 밖) output_truncated
+  6525/10993 (묶음 밖) · 1725건/시간 · 남은 시간 2.6시간 · {'pending_review': 2686, 'auto_confirmed': 3788, 'failed': 51}
+  실패 204397808 (묶음 밖) schema_note
+  6550/10993 (묶음 밖) · 1726건/시간 · 남은 시간 2.6시간 · {'pending_review': 2700, 'auto_confirmed': 3798, 'failed': 52}
+  실패 204409945 (묶음 밖) output_truncated
+  6575/10993 (묶음 밖) · 1724건/시간 · 남은 시간 2.6시간 · {'pending_review': 2712, 'auto_confirmed': 3810, 'failed': 53}
+  6600/10993 (묶음 밖) · 1723건/시간 · 남은 시간 2.5시간 · {'pending_review': 2722, 'auto_confirmed': 3825, 'failed': 53}
+  6625/10993 (묶음 밖) · 1724건/시간 · 남은 시간 2.5시간 · {'pending_review': 2728, 'auto_confirmed': 3844, 'failed': 53}
+  6650/10993 (묶음 밖) · 1726건/시간 · 남은 시간 2.5시간 · {'pending_review': 2737, 'auto_confirmed': 3860, 'failed': 53}
+  6675/10993 (묶음 밖) · 1727건/시간 · 남은 시간 2.5시간 · {'pending_review': 2747, 'auto_confirmed': 3875, 'failed': 53}
+  6700/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.5시간 · {'pending_review': 2759, 'auto_confirmed': 3888, 'failed': 53}
+  6725/10993 (묶음 밖) · 1727건/시간 · 남은 시간 2.5시간 · {'pending_review': 2773, 'auto_confirmed': 3899, 'failed': 53}
+  6750/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.5시간 · {'pending_review': 2785, 'auto_confirmed': 3912, 'failed': 53}
+  6775/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.4시간 · {'pending_review': 2797, 'auto_confirmed': 3925, 'failed': 53}
+  6800/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.4시간 · {'pending_review': 2808, 'auto_confirmed': 3939, 'failed': 53}
+  6825/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.4시간 · {'pending_review': 2820, 'auto_confirmed': 3952, 'failed': 53}
+  실패 204525021 (묶음 밖) schema_evidence_empty
+  6850/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.4시간 · {'pending_review': 2827, 'auto_confirmed': 3969, 'failed': 54}
+  6875/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.4시간 · {'pending_review': 2836, 'auto_confirmed': 3985, 'failed': 54}
+  6900/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.4시간 · {'pending_review': 2845, 'auto_confirmed': 4001, 'failed': 54}
+  6925/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.4시간 · {'pending_review': 2856, 'auto_confirmed': 4015, 'failed': 54}
+  실패 204576943 (묶음 밖) output_truncated
+  6950/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.3시간 · {'pending_review': 2868, 'auto_confirmed': 4027, 'failed': 55}
+  6975/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.3시간 · {'pending_review': 2879, 'auto_confirmed': 4041, 'failed': 55}
+  7000/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.3시간 · {'pending_review': 2888, 'auto_confirmed': 4057, 'failed': 55}
+  7025/10993 (묶음 밖) · 1731건/시간 · 남은 시간 2.3시간 · {'pending_review': 2897, 'auto_confirmed': 4073, 'failed': 55}
+  7050/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.3시간 · {'pending_review': 2909, 'auto_confirmed': 4086, 'failed': 55}
+  실패 204640807 (묶음 밖) output_truncated
+  7075/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.3시간 · {'pending_review': 2918, 'auto_confirmed': 4101, 'failed': 56}
+  7100/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.2시간 · {'pending_review': 2930, 'auto_confirmed': 4114, 'failed': 56}
+  7125/10993 (묶음 밖) · 1730건/시간 · 남은 시간 2.2시간 · {'pending_review': 2939, 'auto_confirmed': 4130, 'failed': 56}
+  7150/10993 (묶음 밖) · 1731건/시간 · 남은 시간 2.2시간 · {'pending_review': 2953, 'auto_confirmed': 4141, 'failed': 56}
+  실패 204679147 (묶음 밖) schema_evidence_empty
+  7175/10993 (묶음 밖) · 1731건/시간 · 남은 시간 2.2시간 · {'pending_review': 2962, 'auto_confirmed': 4156, 'failed': 57}
+  실패 204705381 (묶음 밖) schema_evidence_empty
+  7200/10993 (묶음 밖) · 1732건/시간 · 남은 시간 2.2시간 · {'pending_review': 2972, 'auto_confirmed': 4170, 'failed': 58}
+  7225/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.2시간 · {'pending_review': 2984, 'auto_confirmed': 4183, 'failed': 58}
+  7250/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.2시간 · {'pending_review': 2990, 'auto_confirmed': 4202, 'failed': 58}
+  실패 204748784 (묶음 밖) output_truncated
+  7275/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.2시간 · {'pending_review': 2996, 'auto_confirmed': 4220, 'failed': 59}
+  7300/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.1시간 · {'pending_review': 3010, 'auto_confirmed': 4231, 'failed': 59}
+  7325/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.1시간 · {'pending_review': 3018, 'auto_confirmed': 4248, 'failed': 59}
+  7350/10993 (묶음 밖) · 1729건/시간 · 남은 시간 2.1시간 · {'pending_review': 3029, 'auto_confirmed': 4262, 'failed': 59}
+  7375/10993 (묶음 밖) · 1731건/시간 · 남은 시간 2.1시간 · {'pending_review': 3035, 'auto_confirmed': 4281, 'failed': 59}
+  실패 204810107 (묶음 밖) output_truncated
+  실패 204815065 (묶음 밖) output_truncated
+  7400/10993 (묶음 밖) · 1726건/시간 · 남은 시간 2.1시간 · {'pending_review': 3046, 'auto_confirmed': 4293, 'failed': 61}
+  7425/10993 (묶음 밖) · 1725건/시간 · 남은 시간 2.1시간 · {'pending_review': 3055, 'auto_confirmed': 4309, 'failed': 61}
+  7450/10993 (묶음 밖) · 1726건/시간 · 남은 시간 2.1시간 · {'pending_review': 3060, 'auto_confirmed': 4329, 'failed': 61}
+  7475/10993 (묶음 밖) · 1726건/시간 · 남은 시간 2.0시간 · {'pending_review': 3071, 'auto_confirmed': 4343, 'failed': 61}
+  7500/10993 (묶음 밖) · 1727건/시간 · 남은 시간 2.0시간 · {'pending_review': 3084, 'auto_confirmed': 4355, 'failed': 61}
+  7525/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.0시간 · {'pending_review': 3093, 'auto_confirmed': 4371, 'failed': 61}
+  7550/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.0시간 · {'pending_review': 3102, 'auto_confirmed': 4387, 'failed': 61}
+  7575/10993 (묶음 밖) · 1727건/시간 · 남은 시간 2.0시간 · {'pending_review': 3114, 'auto_confirmed': 4400, 'failed': 61}
+  7600/10993 (묶음 밖) · 1728건/시간 · 남은 시간 2.0시간 · {'pending_review': 3125, 'auto_confirmed': 4414, 'failed': 61}
+  7625/10993 (묶음 밖) · 1728건/시간 · 남은 시간 1.9시간 · {'pending_review': 3133, 'auto_confirmed': 4431, 'failed': 61}
+  7650/10993 (묶음 밖) · 1729건/시간 · 남은 시간 1.9시간 · {'pending_review': 3144, 'auto_confirmed': 4445, 'failed': 61}
+  7675/10993 (묶음 밖) · 1729건/시간 · 남은 시간 1.9시간 · {'pending_review': 3154, 'auto_confirmed': 4460, 'failed': 61}
+  7700/10993 (묶음 밖) · 1730건/시간 · 남은 시간 1.9시간 · {'pending_review': 3168, 'auto_confirmed': 4471, 'failed': 61}
+  7725/10993 (묶음 밖) · 1728건/시간 · 남은 시간 1.9시간 · {'pending_review': 3181, 'auto_confirmed': 4483, 'failed': 61}
+  7750/10993 (묶음 밖) · 1729건/시간 · 남은 시간 1.9시간 · {'pending_review': 3189, 'auto_confirmed': 4500, 'failed': 61}
+  7775/10993 (묶음 밖) · 1730건/시간 · 남은 시간 1.9시간 · {'pending_review': 3202, 'auto_confirmed': 4512, 'failed': 61}
+  7800/10993 (묶음 밖) · 1731건/시간 · 남은 시간 1.8시간 · {'pending_review': 3212, 'auto_confirmed': 4527, 'failed': 61}
+  7825/10993 (묶음 밖) · 1731건/시간 · 남은 시간 1.8시간 · {'pending_review': 3221, 'auto_confirmed': 4543, 'failed': 61}
+  7850/10993 (묶음 밖) · 1731건/시간 · 남은 시간 1.8시간 · {'pending_review': 3230, 'auto_confirmed': 4559, 'failed': 61}
+  실패 205146938 (묶음 밖) output_truncated
+  7875/10993 (묶음 밖) · 1730건/시간 · 남은 시간 1.8시간 · {'pending_review': 3240, 'auto_confirmed': 4573, 'failed': 62}
+  7900/10993 (묶음 밖) · 1730건/시간 · 남은 시간 1.8시간 · {'pending_review': 3252, 'auto_confirmed': 4586, 'failed': 62}
+  7925/10993 (묶음 밖) · 1731건/시간 · 남은 시간 1.8시간 · {'pending_review': 3267, 'auto_confirmed': 4596, 'failed': 62}
+  실패 205195380 (묶음 밖) output_truncated
+  7950/10993 (묶음 밖) · 1728건/시간 · 남은 시간 1.8시간 · {'pending_review': 3274, 'auto_confirmed': 4613, 'failed': 63}
+  7975/10993 (묶음 밖) · 1729건/시간 · 남은 시간 1.7시간 · {'pending_review': 3283, 'auto_confirmed': 4629, 'failed': 63}
+  8000/10993 (묶음 밖) · 1730건/시간 · 남은 시간 1.7시간 · {'pending_review': 3292, 'auto_confirmed': 4645, 'failed': 63}
+  8025/10993 (묶음 밖) · 1731건/시간 · 남은 시간 1.7시간 · {'pending_review': 3301, 'auto_confirmed': 4661, 'failed': 63}
+  8050/10993 (묶음 밖) · 1732건/시간 · 남은 시간 1.7시간 · {'pending_review': 3312, 'auto_confirmed': 4675, 'failed': 63}
+  8075/10993 (묶음 밖) · 1733건/시간 · 남은 시간 1.7시간 · {'pending_review': 3321, 'auto_confirmed': 4691, 'failed': 63}
+  8100/10993 (묶음 밖) · 1733건/시간 · 남은 시간 1.7시간 · {'pending_review': 3327, 'auto_confirmed': 4710, 'failed': 63}
+  8125/10993 (묶음 밖) · 1734건/시간 · 남은 시간 1.7시간 · {'pending_review': 3337, 'auto_confirmed': 4725, 'failed': 63}
+  8150/10993 (묶음 밖) · 1735건/시간 · 남은 시간 1.6시간 · {'pending_review': 3345, 'auto_confirmed': 4742, 'failed': 63}
+  실패 205374448 (묶음 밖) output_truncated
+  8175/10993 (묶음 밖) · 1734건/시간 · 남은 시간 1.6시간 · {'pending_review': 3356, 'auto_confirmed': 4755, 'failed': 64}
+  8200/10993 (묶음 밖) · 1735건/시간 · 남은 시간 1.6시간 · {'pending_review': 3364, 'auto_confirmed': 4772, 'failed': 64}
+  8225/10993 (묶음 밖) · 1735건/시간 · 남은 시간 1.6시간 · {'pending_review': 3378, 'auto_confirmed': 4783, 'failed': 64}
+  8250/10993 (묶음 밖) · 1735건/시간 · 남은 시간 1.6시간 · {'pending_review': 3387, 'auto_confirmed': 4799, 'failed': 64}
+  실패 205487730 (묶음 밖) output_truncated
+  8275/10993 (묶음 밖) · 1733건/시간 · 남은 시간 1.6시간 · {'pending_review': 3400, 'auto_confirmed': 4810, 'failed': 65}
+  8300/10993 (묶음 밖) · 1733건/시간 · 남은 시간 1.6시간 · {'pending_review': 3413, 'auto_confirmed': 4822, 'failed': 65}
+  8325/10993 (묶음 밖) · 1734건/시간 · 남은 시간 1.5시간 · {'pending_review': 3426, 'auto_confirmed': 4834, 'failed': 65}
+  실패 205559877 (묶음 밖) output_truncated
+  8350/10993 (묶음 밖) · 1729건/시간 · 남은 시간 1.5시간 · {'pending_review': 3436, 'auto_confirmed': 4848, 'failed': 66}
+  8375/10993 (묶음 밖) · 1730건/시간 · 남은 시간 1.5시간 · {'pending_review': 3445, 'auto_confirmed': 4864, 'failed': 66}
+  실패 205591403 (묶음 밖) output_truncated
+  실패 205612831 (묶음 밖) output_truncated
+  8400/10993 (묶음 밖) · 1727건/시간 · 남은 시간 1.5시간 · {'pending_review': 3457, 'auto_confirmed': 4875, 'failed': 68}
+  8425/10993 (묶음 밖) · 1725건/시간 · 남은 시간 1.5시간 · {'pending_review': 3469, 'auto_confirmed': 4888, 'failed': 68}
+  8450/10993 (묶음 밖) · 1725건/시간 · 남은 시간 1.5시간 · {'pending_review': 3481, 'auto_confirmed': 4901, 'failed': 68}
+  8475/10993 (묶음 밖) · 1725건/시간 · 남은 시간 1.5시간 · {'pending_review': 3493, 'auto_confirmed': 4914, 'failed': 68}
+  실패 205714615 (묶음 밖) output_truncated
+  8500/10993 (묶음 밖) · 1724건/시간 · 남은 시간 1.4시간 · {'pending_review': 3502, 'auto_confirmed': 4929, 'failed': 69}
+  8525/10993 (묶음 밖) · 1724건/시간 · 남은 시간 1.4시간 · {'pending_review': 3516, 'auto_confirmed': 4940, 'failed': 69}
+  8550/10993 (묶음 밖) · 1725건/시간 · 남은 시간 1.4시간 · {'pending_review': 3524, 'auto_confirmed': 4957, 'failed': 69}
+  8575/10993 (묶음 밖) · 1726건/시간 · 남은 시간 1.4시간 · {'pending_review': 3535, 'auto_confirmed': 4971, 'failed': 69}
+  실패 205855119 (묶음 밖) schema_note
+  8600/10993 (묶음 밖) · 1727건/시간 · 남은 시간 1.4시간 · {'pending_review': 3543, 'auto_confirmed': 4987, 'failed': 70}
+  8625/10993 (묶음 밖) · 1727건/시간 · 남은 시간 1.4시간 · {'pending_review': 3553, 'auto_confirmed': 5002, 'failed': 70}
+  8650/10993 (묶음 밖) · 1727건/시간 · 남은 시간 1.4시간 · {'pending_review': 3567, 'auto_confirmed': 5013, 'failed': 70}
+  8675/10993 (묶음 밖) · 1727건/시간 · 남은 시간 1.3시간 · {'pending_review': 3575, 'auto_confirmed': 5030, 'failed': 70}
+  실패 205964913 (묶음 밖) output_truncated
+  8700/10993 (묶음 밖) · 1726건/시간 · 남은 시간 1.3시간 · {'pending_review': 3584, 'auto_confirmed': 5045, 'failed': 71}
+  8725/10993 (묶음 밖) · 1727건/시간 · 남은 시간 1.3시간 · {'pending_review': 3598, 'auto_confirmed': 5056, 'failed': 71}
+  8750/10993 (묶음 밖) · 1727건/시간 · 남은 시간 1.3시간 · {'pending_review': 3614, 'auto_confirmed': 5065, 'failed': 71}
+  실패 206085022 (묶음 밖) output_truncated
+  8775/10993 (묶음 밖) · 1726건/시간 · 남은 시간 1.3시간 · {'pending_review': 3625, 'auto_confirmed': 5078, 'failed': 72}
+  8800/10993 (묶음 밖) · 1727건/시간 · 남은 시간 1.3시간 · {'pending_review': 3636, 'auto_confirmed': 5092, 'failed': 72}
+  8825/10993 (묶음 밖) · 1727건/시간 · 남은 시간 1.3시간 · {'pending_review': 3646, 'auto_confirmed': 5107, 'failed': 72}
+  실패 206160347 (묶음 밖) schema_note
+  8850/10993 (묶음 밖) · 1728건/시간 · 남은 시간 1.2시간 · {'pending_review': 3656, 'auto_confirmed': 5121, 'failed': 73}
+  8875/10993 (묶음 밖) · 1728건/시간 · 남은 시간 1.2시간 · {'pending_review': 3668, 'auto_confirmed': 5134, 'failed': 73}
+  8900/10993 (묶음 밖) · 1728건/시간 · 남은 시간 1.2시간 · {'pending_review': 3681, 'auto_confirmed': 5146, 'failed': 73}
+  8925/10993 (묶음 밖) · 1728건/시간 · 남은 시간 1.2시간 · {'pending_review': 3691, 'auto_confirmed': 5161, 'failed': 73}
+  8950/10993 (묶음 밖) · 1729건/시간 · 남은 시간 1.2시간 · {'pending_review': 3701, 'auto_confirmed': 5176, 'failed': 73}
+  8975/10993 (묶음 밖) · 1730건/시간 · 남은 시간 1.2시간 · {'pending_review': 3713, 'auto_confirmed': 5189, 'failed': 73}
+  9000/10993 (묶음 밖) · 1731건/시간 · 남은 시간 1.2시간 · {'pending_review': 3720, 'auto_confirmed': 5207, 'failed': 73}
+  9025/10993 (묶음 밖) · 1732건/시간 · 남은 시간 1.1시간 · {'pending_review': 3724, 'auto_confirmed': 5228, 'failed': 73}
+  실패 206523494 (묶음 밖) output_truncated
+  9050/10993 (묶음 밖) · 1730건/시간 · 남은 시간 1.1시간 · {'pending_review': 3731, 'auto_confirmed': 5245, 'failed': 74}
+  9075/10993 (묶음 밖) · 1731건/시간 · 남은 시간 1.1시간 · {'pending_review': 3742, 'auto_confirmed': 5259, 'failed': 74}
+  9100/10993 (묶음 밖) · 1731건/시간 · 남은 시간 1.1시간 · {'pending_review': 3754, 'auto_confirmed': 5272, 'failed': 74}
+  9125/10993 (묶음 밖) · 1732건/시간 · 남은 시간 1.1시간 · {'pending_review': 3762, 'auto_confirmed': 5289, 'failed': 74}
+  9150/10993 (묶음 밖) · 1733건/시간 · 남은 시간 1.1시간 · {'pending_review': 3773, 'auto_confirmed': 5303, 'failed': 74}
+  9175/10993 (묶음 밖) · 1734건/시간 · 남은 시간 1.0시간 · {'pending_review': 3780, 'auto_confirmed': 5321, 'failed': 74}
+  실패 213401617 (묶음 밖) schema_evidence_empty
+  9200/10993 (묶음 밖) · 1735건/시간 · 남은 시간 1.0시간 · {'pending_review': 3789, 'auto_confirmed': 5336, 'failed': 75}
+  9225/10993 (묶음 밖) · 1735건/시간 · 남은 시간 1.0시간 · {'pending_review': 3798, 'auto_confirmed': 5352, 'failed': 75}
+  9250/10993 (묶음 밖) · 1737건/시간 · 남은 시간 1.0시간 · {'pending_review': 3809, 'auto_confirmed': 5366, 'failed': 75}
+  실패 214069958 (묶음 밖) output_truncated
+  9275/10993 (묶음 밖) · 1736건/시간 · 남은 시간 1.0시간 · {'pending_review': 3814, 'auto_confirmed': 5385, 'failed': 76}
+  9300/10993 (묶음 밖) · 1737건/시간 · 남은 시간 1.0시간 · {'pending_review': 3823, 'auto_confirmed': 5401, 'failed': 76}
+  9325/10993 (묶음 밖) · 1737건/시간 · 남은 시간 1.0시간 · {'pending_review': 3831, 'auto_confirmed': 5418, 'failed': 76}
+  9350/10993 (묶음 밖) · 1738건/시간 · 남은 시간 0.9시간 · {'pending_review': 3843, 'auto_confirmed': 5431, 'failed': 76}
+  9375/10993 (묶음 밖) · 1739건/시간 · 남은 시간 0.9시간 · {'pending_review': 3856, 'auto_confirmed': 5443, 'failed': 76}
+  9400/10993 (묶음 밖) · 1739건/시간 · 남은 시간 0.9시간 · {'pending_review': 3864, 'auto_confirmed': 5460, 'failed': 76}
+  9425/10993 (묶음 밖) · 1740건/시간 · 남은 시간 0.9시간 · {'pending_review': 3872, 'auto_confirmed': 5477, 'failed': 76}
+  9450/10993 (묶음 밖) · 1741건/시간 · 남은 시간 0.9시간 · {'pending_review': 3882, 'auto_confirmed': 5492, 'failed': 76}
+  9475/10993 (묶음 밖) · 1741건/시간 · 남은 시간 0.9시간 · {'pending_review': 3892, 'auto_confirmed': 5507, 'failed': 76}
+  9500/10993 (묶음 밖) · 1743건/시간 · 남은 시간 0.9시간 · {'pending_review': 3904, 'auto_confirmed': 5520, 'failed': 76}
+  9525/10993 (묶음 밖) · 1742건/시간 · 남은 시간 0.8시간 · {'pending_review': 3910, 'auto_confirmed': 5539, 'failed': 76}
+  9550/10993 (묶음 밖) · 1743건/시간 · 남은 시간 0.8시간 · {'pending_review': 3921, 'auto_confirmed': 5553, 'failed': 76}
+  9575/10993 (묶음 밖) · 1743건/시간 · 남은 시간 0.8시간 · {'pending_review': 3930, 'auto_confirmed': 5569, 'failed': 76}
+  9600/10993 (묶음 밖) · 1744건/시간 · 남은 시간 0.8시간 · {'pending_review': 3940, 'auto_confirmed': 5584, 'failed': 76}
+  9625/10993 (묶음 밖) · 1745건/시간 · 남은 시간 0.8시간 · {'pending_review': 3946, 'auto_confirmed': 5603, 'failed': 76}
+  9650/10993 (묶음 밖) · 1746건/시간 · 남은 시간 0.8시간 · {'pending_review': 3953, 'auto_confirmed': 5621, 'failed': 76}
+  9675/10993 (묶음 밖) · 1746건/시간 · 남은 시간 0.8시간 · {'pending_review': 3964, 'auto_confirmed': 5635, 'failed': 76}
+  9700/10993 (묶음 밖) · 1747건/시간 · 남은 시간 0.7시간 · {'pending_review': 3977, 'auto_confirmed': 5647, 'failed': 76}
+  9725/10993 (묶음 밖) · 1748건/시간 · 남은 시간 0.7시간 · {'pending_review': 3984, 'auto_confirmed': 5665, 'failed': 76}
+  9750/10993 (묶음 밖) · 1749건/시간 · 남은 시간 0.7시간 · {'pending_review': 3990, 'auto_confirmed': 5684, 'failed': 76}
+  9775/10993 (묶음 밖) · 1750건/시간 · 남은 시간 0.7시간 · {'pending_review': 3996, 'auto_confirmed': 5703, 'failed': 76}
+  9800/10993 (묶음 밖) · 1750건/시간 · 남은 시간 0.7시간 · {'pending_review': 4008, 'auto_confirmed': 5716, 'failed': 76}
+  9825/10993 (묶음 밖) · 1749건/시간 · 남은 시간 0.7시간 · {'pending_review': 4018, 'auto_confirmed': 5731, 'failed': 76}
+  9850/10993 (묶음 밖) · 1750건/시간 · 남은 시간 0.7시간 · {'pending_review': 4028, 'auto_confirmed': 5746, 'failed': 76}
+  실패 218571912 (묶음 밖) output_truncated
+  9875/10993 (묶음 밖) · 1748건/시간 · 남은 시간 0.6시간 · {'pending_review': 4033, 'auto_confirmed': 5765, 'failed': 77}
+  9900/10993 (묶음 밖) · 1750건/시간 · 남은 시간 0.6시간 · {'pending_review': 4041, 'auto_confirmed': 5782, 'failed': 77}
+  9925/10993 (묶음 밖) · 1750건/시간 · 남은 시간 0.6시간 · {'pending_review': 4050, 'auto_confirmed': 5798, 'failed': 77}
+  9950/10993 (묶음 밖) · 1751건/시간 · 남은 시간 0.6시간 · {'pending_review': 4062, 'auto_confirmed': 5811, 'failed': 77}
+  9975/10993 (묶음 밖) · 1752건/시간 · 남은 시간 0.6시간 · {'pending_review': 4070, 'auto_confirmed': 5828, 'failed': 77}
+  10000/10993 (묶음 밖) · 1753건/시간 · 남은 시간 0.6시간 · {'pending_review': 4078, 'auto_confirmed': 5845, 'failed': 77}
+  10025/10993 (묶음 밖) · 1753건/시간 · 남은 시간 0.6시간 · {'pending_review': 4088, 'auto_confirmed': 5860, 'failed': 77}
+  10050/10993 (묶음 밖) · 1754건/시간 · 남은 시간 0.5시간 · {'pending_review': 4092, 'auto_confirmed': 5881, 'failed': 77}
+  10075/10993 (묶음 밖) · 1755건/시간 · 남은 시간 0.5시간 · {'pending_review': 4099, 'auto_confirmed': 5899, 'failed': 77}
+  10100/10993 (묶음 밖) · 1756건/시간 · 남은 시간 0.5시간 · {'pending_review': 4108, 'auto_confirmed': 5915, 'failed': 77}
+  10125/10993 (묶음 밖) · 1756건/시간 · 남은 시간 0.5시간 · {'pending_review': 4115, 'auto_confirmed': 5933, 'failed': 77}
+  실패 223226156 (묶음 밖) output_truncated
+  10150/10993 (묶음 밖) · 1754건/시간 · 남은 시간 0.5시간 · {'pending_review': 4127, 'auto_confirmed': 5945, 'failed': 78}
+  10175/10993 (묶음 밖) · 1755건/시간 · 남은 시간 0.5시간 · {'pending_review': 4138, 'auto_confirmed': 5959, 'failed': 78}
+  10200/10993 (묶음 밖) · 1756건/시간 · 남은 시간 0.5시간 · {'pending_review': 4148, 'auto_confirmed': 5974, 'failed': 78}
+  10225/10993 (묶음 밖) · 1757건/시간 · 남은 시간 0.4시간 · {'pending_review': 4157, 'auto_confirmed': 5990, 'failed': 78}
+  10250/10993 (묶음 밖) · 1758건/시간 · 남은 시간 0.4시간 · {'pending_review': 4168, 'auto_confirmed': 6004, 'failed': 78}
+  10275/10993 (묶음 밖) · 1758건/시간 · 남은 시간 0.4시간 · {'pending_review': 4176, 'auto_confirmed': 6021, 'failed': 78}
+  10300/10993 (묶음 밖) · 1759건/시간 · 남은 시간 0.4시간 · {'pending_review': 4182, 'auto_confirmed': 6040, 'failed': 78}
+  실패 226513106 (묶음 밖) output_truncated
+  10325/10993 (묶음 밖) · 1758건/시간 · 남은 시간 0.4시간 · {'pending_review': 4194, 'auto_confirmed': 6052, 'failed': 79}
+  10350/10993 (묶음 밖) · 1758건/시간 · 남은 시간 0.4시간 · {'pending_review': 4206, 'auto_confirmed': 6065, 'failed': 79}
+  10375/10993 (묶음 밖) · 1759건/시간 · 남은 시간 0.4시간 · {'pending_review': 4215, 'auto_confirmed': 6081, 'failed': 79}
+  10400/10993 (묶음 밖) · 1760건/시간 · 남은 시간 0.3시간 · {'pending_review': 4222, 'auto_confirmed': 6099, 'failed': 79}
+  10425/10993 (묶음 밖) · 1762건/시간 · 남은 시간 0.3시간 · {'pending_review': 4231, 'auto_confirmed': 6115, 'failed': 79}
+  10450/10993 (묶음 밖) · 1763건/시간 · 남은 시간 0.3시간 · {'pending_review': 4238, 'auto_confirmed': 6133, 'failed': 79}
+  10475/10993 (묶음 밖) · 1764건/시간 · 남은 시간 0.3시간 · {'pending_review': 4244, 'auto_confirmed': 6152, 'failed': 79}
+  10500/10993 (묶음 밖) · 1764건/시간 · 남은 시간 0.3시간 · {'pending_review': 4254, 'auto_confirmed': 6167, 'failed': 79}
+  10525/10993 (묶음 밖) · 1765건/시간 · 남은 시간 0.3시간 · {'pending_review': 4259, 'auto_confirmed': 6187, 'failed': 79}
+  10550/10993 (묶음 밖) · 1765건/시간 · 남은 시간 0.3시간 · {'pending_review': 4269, 'auto_confirmed': 6202, 'failed': 79}
+  실패 231425308 (묶음 밖) output_truncated
+  10575/10993 (묶음 밖) · 1764건/시간 · 남은 시간 0.2시간 · {'pending_review': 4279, 'auto_confirmed': 6216, 'failed': 80}
+  실패 231764748 (묶음 밖) output_truncated
+  10600/10993 (묶음 밖) · 1762건/시간 · 남은 시간 0.2시간 · {'pending_review': 4286, 'auto_confirmed': 6233, 'failed': 81}
+  10625/10993 (묶음 밖) · 1763건/시간 · 남은 시간 0.2시간 · {'pending_review': 4294, 'auto_confirmed': 6250, 'failed': 81}
+  10650/10993 (묶음 밖) · 1763건/시간 · 남은 시간 0.2시간 · {'pending_review': 4302, 'auto_confirmed': 6267, 'failed': 81}
+  10675/10993 (묶음 밖) · 1764건/시간 · 남은 시간 0.2시간 · {'pending_review': 4314, 'auto_confirmed': 6280, 'failed': 81}
+  10700/10993 (묶음 밖) · 1765건/시간 · 남은 시간 0.2시간 · {'pending_review': 4322, 'auto_confirmed': 6297, 'failed': 81}
+  10725/10993 (묶음 밖) · 1765건/시간 · 남은 시간 0.2시간 · {'pending_review': 4335, 'auto_confirmed': 6309, 'failed': 81}
+  10750/10993 (묶음 밖) · 1766건/시간 · 남은 시간 0.1시간 · {'pending_review': 4343, 'auto_confirmed': 6326, 'failed': 81}
+  10775/10993 (묶음 밖) · 1766건/시간 · 남은 시간 0.1시간 · {'pending_review': 4352, 'auto_confirmed': 6342, 'failed': 81}
+  10800/10993 (묶음 밖) · 1767건/시간 · 남은 시간 0.1시간 · {'pending_review': 4361, 'auto_confirmed': 6358, 'failed': 81}
+  10825/10993 (묶음 밖) · 1767건/시간 · 남은 시간 0.1시간 · {'pending_review': 4369, 'auto_confirmed': 6375, 'failed': 81}
+  10850/10993 (묶음 밖) · 1768건/시간 · 남은 시간 0.1시간 · {'pending_review': 4377, 'auto_confirmed': 6392, 'failed': 81}
+  10875/10993 (묶음 밖) · 1769건/시간 · 남은 시간 0.1시간 · {'pending_review': 4383, 'auto_confirmed': 6411, 'failed': 81}
+  10900/10993 (묶음 밖) · 1770건/시간 · 남은 시간 0.1시간 · {'pending_review': 4393, 'auto_confirmed': 6426, 'failed': 81}
+  10925/10993 (묶음 밖) · 1771건/시간 · 남은 시간 0.0시간 · {'pending_review': 4400, 'auto_confirmed': 6444, 'failed': 81}
+  10950/10993 (묶음 밖) · 1771건/시간 · 남은 시간 0.0시간 · {'pending_review': 4406, 'auto_confirmed': 6463, 'failed': 81}
+  10975/10993 (묶음 밖) · 1771건/시간 · 남은 시간 0.0시간 · {'pending_review': 4416, 'auto_confirmed': 6478, 'failed': 81}
+  10993/10993 (묶음 밖) · 1772건/시간 · 남은 시간 0.0시간 · {'pending_review': 4424, 'auto_confirmed': 6488, 'failed': 81}
+이번 세션 완료: 10993건, 6.20시간
+요약 완료: data\llm\batch_s10-20261130T034124Z, docs/batch_report_v1.md, docs/cost_report.md, config/aggregation_v1.json
+run_id=s10-20261130T034124Z · qwen2.5:7b-instruct cls-v2 기준 0.5 · 전체 10993건 · 기록됨 10993건 · 이번에 81건 · Langfuse 켜짐(표본 0.1)
+  실패 207264444 (A) output_truncated
+  실패 207853165 (A) output_truncated
+  실패 207940712 (A) output_truncated
+  실패 210105144 (B) output_truncated
+  실패 211114584 (B) schema_evidence_empty
+  실패 203536836 (묶음 밖) output_truncated
+  실패 203556684 (묶음 밖) output_truncated
+  실패 203565453 (묶음 밖) output_truncated
+  실패 203588383 (묶음 밖) output_truncated
+  실패 203588750 (묶음 밖) output_truncated
+  실패 203591988 (묶음 밖) output_truncated
+  실패 203597783 (묶음 밖) output_truncated
+  실패 203603831 (묶음 밖) schema_evidence_empty
+  실패 203606680 (묶음 밖) output_truncated
+  실패 203647158 (묶음 밖) provider_http_500
+  실패 203648224 (묶음 밖) output_truncated
+  실패 203652124 (묶음 밖) output_truncated
+  실패 203654332 (묶음 밖) output_truncated
+  실패 203672581 (묶음 밖) output_truncated
+  실패 203736131 (묶음 밖) output_truncated
+  실패 203739497 (묶음 밖) output_truncated
+  실패 203740390 (묶음 밖) output_truncated
+  실패 203745935 (묶음 밖) output_truncated
+  25/81 (묶음 밖) · 173건/시간 · 남은 시간 0.3시간 · {'failed': 23, 'auto_confirmed': 2}
+  실패 203747170 (묶음 밖) output_truncated
+  실패 203752293 (묶음 밖) output_truncated
+  실패 203753750 (묶음 밖) output_truncated
+  실패 203760673 (묶음 밖) output_truncated
+  실패 203854039 (묶음 밖) output_truncated
+  실패 203862788 (묶음 밖) output_truncated
+  실패 203865216 (묶음 밖) output_truncated
+  실패 203887906 (묶음 밖) output_truncated
+  실패 203902421 (묶음 밖) output_truncated
+  실패 203917968 (묶음 밖) output_truncated
+  실패 203925978 (묶음 밖) output_truncated
+  실패 203940526 (묶음 밖) output_truncated
+  실패 204011999 (묶음 밖) output_truncated
+  실패 204043399 (묶음 밖) schema_evidence_empty
+  실패 204043934 (묶음 밖) output_truncated
+  실패 204047527 (묶음 밖) output_truncated
+  실패 204056896 (묶음 밖) output_truncated
+  실패 204066861 (묶음 밖) output_truncated
+  실패 204072788 (묶음 밖) output_truncated
+  실패 204180638 (묶음 밖) output_truncated
+  실패 204198043 (묶음 밖) output_truncated
+  실패 204278514 (묶음 밖) output_truncated
+  실패 204297719 (묶음 밖) output_truncated
+  실패 204317369 (묶음 밖) output_truncated
+  50/81 (묶음 밖) · 168건/시간 · 남은 시간 0.2시간 · {'failed': 47, 'auto_confirmed': 2, 'pending_review': 1}
+  실패 204383573 (묶음 밖) output_truncated
+  실패 204397808 (묶음 밖) schema_note
+  실패 204409945 (묶음 밖) output_truncated
+  실패 204525021 (묶음 밖) schema_evidence_empty
+  실패 204576943 (묶음 밖) output_truncated
+  실패 204640807 (묶음 밖) output_truncated
+  실패 204679147 (묶음 밖) schema_evidence_empty
+  실패 204705381 (묶음 밖) schema_evidence_empty
+  실패 204748784 (묶음 밖) output_truncated
+  실패 204815065 (묶음 밖) output_truncated
+  실패 205146938 (묶음 밖) output_truncated
+  실패 205195380 (묶음 밖) output_truncated
+  실패 205374448 (묶음 밖) output_truncated
+  실패 205487730 (묶음 밖) output_truncated
+  실패 205559877 (묶음 밖) output_truncated
+  실패 205591403 (묶음 밖) output_truncated
+  실패 205612831 (묶음 밖) output_truncated
+  실패 205714615 (묶음 밖) output_truncated
+  실패 205855119 (묶음 밖) schema_note
+  실패 205964913 (묶음 밖) output_truncated
+  실패 206085022 (묶음 밖) output_truncated
+  실패 206160347 (묶음 밖) schema_note
+  실패 206523494 (묶음 밖) output_truncated
+  실패 213401617 (묶음 밖) schema_evidence_empty
+  75/81 (묶음 밖) · 184건/시간 · 남은 시간 0.0시간 · {'failed': 71, 'auto_confirmed': 2, 'pending_review': 2}
+  실패 214069958 (묶음 밖) output_truncated
+  실패 218571912 (묶음 밖) output_truncated
+  실패 223226156 (묶음 밖) output_truncated
+  실패 226513106 (묶음 밖) output_truncated
+  실패 231425308 (묶음 밖) output_truncated
+  실패 231764748 (묶음 밖) output_truncated
+  81/81 (묶음 밖) · 182건/시간 · 남은 시간 0.0시간 · {'failed': 77, 'auto_confirmed': 2, 'pending_review': 2}
+이번 세션 완료: 81건, 0.45시간
+요약 완료: data\llm\batch_s10-20261130T034124Z, docs/batch_report_v1.md, docs/cost_report.md, config/aggregation_v1.json

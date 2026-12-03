@@ -1,0 +1,107 @@
+{
+  "run_id": "s10-20261130T034124Z",
+  "step": 10,
+  "config": {
+    "frozen_at": "2026-11-29T16:24:41+00:00",
+    "from_run": "s09-20261129T154401Z",
+    "provider": "ollama",
+    "model": "qwen2.5:7b-instruct",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 8192,
+      "num_predict": 384
+    },
+    "prompt_version": "cls-v2",
+    "prompt_sha256": "b3a1fbeadba9908fc07da708d438ff251915271f22973249e43fee13a6edbcaf",
+    "guide_version": "v0.1",
+    "confidence_threshold": 0.5,
+    "queue_rule_met": false,
+    "max_input_chars": 6000,
+    "schema_retries": 2,
+    "candidates": {
+      "qwen2.5:7b-instruct": {
+        "prompt": "cls-v2",
+        "dev_macro_f1": 0.4562
+      },
+      "qwen3:8b": {
+        "prompt": "cls-v2",
+        "dev_macro_f1": 0.3875
+      }
+    }
+  },
+  "game": "Hollow Knight: Silksong",
+  "appid": 1030300,
+  "bundles": {
+    "A": [
+      "2025-10-14",
+      "2025-11-06"
+    ],
+    "B": [
+      "2025-11-07",
+      "2025-12-06"
+    ]
+  },
+  "order": "묶음 A → 묶음 B → 묶음 밖, 작성 시각 순",
+  "data_manifest_created_at": "2026-11-26T09:11:13+00:00",
+  "sessions": [
+    {
+      "started_at": "2026-11-30T03:41:24+00:00",
+      "ended_at": "2026-11-30T09:53:40+00:00",
+      "wall_seconds": 22333.5,
+      "processed": 10993,
+      "retry_failed": false,
+      "gpu_wh": 847.88,
+      "gpu_samples": 1482,
+      "gpu_mean_w": 136.6,
+      "stopped": null,
+      "langfuse": {
+        "enabled": true,
+        "error": null,
+        "sample": 0.1
+      },
+      "python": "3.11.18",
+      "ollama": {
+        "ollama_version": "0.40.19",
+        "model": "qwen2.5:7b-instruct",
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "capabilities": [
+          "completion",
+          "tools"
+        ],
+        "quantization": "Q4_K_M",
+        "parameter_size": "7.6B"
+      }
+    },
+    {
+      "started_at": "2026-11-30T10:08:59+00:00",
+      "ended_at": "2026-11-30T10:35:49+00:00",
+      "wall_seconds": 1606.2,
+      "processed": 81,
+      "retry_failed": true,
+      "gpu_wh": 59.94,
+      "gpu_samples": 107,
+      "gpu_mean_w": 134.1,
+      "stopped": null,
+      "langfuse": {
+        "enabled": true,
+        "error": null,
+        "sample": 0.1
+      },
+      "python": "3.11.18",
+      "ollama": {
+        "ollama_version": "0.40.19",
+        "model": "qwen2.5:7b-instruct",
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "capabilities": [
+          "completion",
+          "tools"
+        ],
+        "quantization": "Q4_K_M",
+        "parameter_size": "7.6B"
+      }
+    }
+  ],
+  "note": "시험셋 리뷰도 묶음 안에 있어 배치에 포함된다. 정답과 비교하지 않았다(평가는 14단계 1회)."
+}
