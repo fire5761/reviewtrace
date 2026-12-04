@@ -4,6 +4,7 @@
 결과: data/labels/relabel_kappa_v1.json, docs/relabel_report.md, logs/step11.log
 판정 규칙은 src/reviewtrace/agreement.py 머리말(재라벨 전에 정함).
 """
+import csv
 import json
 import sys
 from datetime import datetime, timezone
@@ -18,6 +19,37 @@ from reviewtrace.labeling import load_types, read_labels  # noqa: E402
 
 def f(x):
     return "—" if x is None else f"{x:.2f}"
+
+
+def recheck_section() -> list[str]:
+    """정의서 v0.2 개정 뒤 시험셋 재확인 회차(v0.2, v0.2b, …)의 변화와 소요 시간."""
+    logs = sorted((ROOT / "labels").glob("eval_v1_labels_recheck_v0.2*_log.csv"))
+    if not logs:
+        return []
+    L = ["## 6. 정의서 v0.2와 시험셋 재확인", "",
+         "κ 기준 미만 유형이 넷이라 정의서 v0.2(규칙 8–11)를 만들고 시험셋 200건을 첫 라벨을 띄운 채 다시 확인했다. "
+         "읽기 시간 기준은 1초에 50자다(200자 이상 리뷰).", "",
+         "| 회차 | 대상 | 바뀐 건수 | 합계 시간 | 200자 이상 중 읽기 시간 충족 |", "|---|---|---|---|---|"]
+    for p in logs:
+        with p.open(encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        long_ = [r for r in rows if int(r["chars"]) >= 200]
+        met = sum(float(r["recheck_seconds"]) >= int(r["chars"]) / 50 for r in long_)
+        tag = p.stem.replace("eval_v1_labels_recheck_", "").replace("_log", "")
+        L.append(f"| {tag} | {len(rows)}건 | {sum(r['changed'] == '1' for r in rows)} | "
+                 f"{sum(float(r['recheck_seconds']) for r in rows) / 60:.1f}분 | {met}/{len(long_)} |")
+    with (ROOT / "labels" / "eval_v1_labels.csv").open(encoding="utf-8") as f:
+        cur = list(csv.DictReader(f))
+    from collections import Counter
+    c = Counter(t for r in cur for t in r["labels"].split(";") if t)
+    L += ["", "현재 시험셋 유형별 건수: " + ", ".join(f"{t} {n}" for t, n in sorted(c.items()))
+          + f", 불만 없음 {sum(1 for r in cur if not r['labels'])}", ""]
+    rest = ROOT / "labels" / "recheck_v0.2c_ids.txt"
+    if rest.exists():
+        n = len([x for x in rest.read_text(encoding="utf-8").split() if x])
+        L += [f"읽기 시간을 채우지 못한 200자 이상 {n}건(`labels/recheck_v0.2c_ids.txt`)은 14단계 시험셋 평가 전에 다시 본다. "
+              "그 전까지 시험셋 정답은 확정이 아니다.", ""]
+    return L
 
 
 def main():
@@ -69,6 +101,7 @@ def main():
           "## 5. 한계", "",
           "- 같은 사람이 두 번 라벨한 자기 일치도다. 다른 사람과의 일치도(평가자 간 κ)는 1인 프로젝트라 재지 않았다.",
           "- 두 번 모두 영어 리뷰에 같은 AI 번역을 참고했다. 번역에서 온 해석 차이는 이 일치도에 드러나지 않는다.", ""]
+    L += recheck_section()
     (ROOT / "docs" / "relabel_report.md").write_text("\n".join(L), encoding="utf-8", newline="\n")
     log = (f"n={r['n']} gap={gap_days:.1f}d exact={r['exact_match']} pooled_kappa={r['pooled_kappa']} "
            f"below={below} not_judgeable={r['not_judgeable_types']}")
