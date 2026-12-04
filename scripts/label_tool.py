@@ -10,6 +10,8 @@
       # 바뀐 내역과 재확인 시간은 labels/eval_v1_labels_recheck_log.csv 에 남는다.
   python scripts/label_tool.py --set eval --recheck-min-chars 1 --recheck-tag v0.2
       # 11단계: 정의서 v0.2 로 시험셋 200건 재확인. 기록은 labels/eval_v1_labels_recheck_v0.2_log.csv
+  python scripts/label_tool.py --set eval --recheck-min-chars 1 --recheck-tag v0.2b --ids-file labels/recheck_v0.2b_ids.txt
+      # 11단계 보완: 목록에 있는 리뷰만 다시 본다. 긴 리뷰를 읽을 시간보다 빨리 저장하면 확인 창을 띄운다.
 
 - 한 건 저장할 때마다 파일에 바로 쓴다. 창을 닫았다가 다시 열면 이어서 한다.
 - 시간은 리뷰가 화면에 보인 순간부터 저장까지 잰다. 쉬는 동안은 '일시정지'를 누른다.
@@ -38,6 +40,7 @@ ap.add_argument("--set", choices=["dev", "eval"], required=True)
 ap.add_argument("--relabel", action="store_true")
 ap.add_argument("--recheck-min-chars", type=int, default=0)
 ap.add_argument("--recheck-tag", default="")
+ap.add_argument("--ids-file", default="", help="한 줄에 리뷰 ID 하나. 재확인을 이 목록으로 좁힌다")
 args = ap.parse_args()
 RECHECK = args.recheck_min_chars > 0
 if RECHECK and args.relabel:
@@ -56,6 +59,10 @@ rc_path = recheck_path(out_path, args.recheck_tag)
 rechecked = read_recheck(rc_path) if RECHECK else {}
 if RECHECK:
     items = [x for x in items if len(x["review"]) >= args.recheck_min_chars and x["review_id"] in saved]
+    if args.ids_file:
+        only = {ln.strip() for ln in (ROOT / args.ids_file).read_text(encoding="utf-8").splitlines() if ln.strip()}
+        items = [x for x in items if x["review_id"] in only]
+READ_CHARS_PER_SEC = 50  # 이보다 빨리 저장하면 끝까지 읽었는지 묻는다(재확인 회차에만)
 done_ids = rechecked if RECHECK else saved
 type_ids = [t["id"] for t in types["types"]]
 
@@ -193,6 +200,11 @@ class App:
             messagebox.showwarning("확인", err)
             return False
         it = items[self.idx]
+        need = len(it["review"]) / READ_CHARS_PER_SEC
+        if RECHECK and args.recheck_tag and len(it["review"]) >= 200 and self.elapsed() < need:
+            if not messagebox.askyesno("확인", f"{len(it['review'])}자 리뷰를 {self.elapsed():.0f}초 만에 저장하려 합니다. "
+                                               "끝까지 읽고 부수 불만(규칙 8)까지 확인했나요?"):
+                return False
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if RECHECK:
             before = saved[it["review_id"]]
