@@ -1,5 +1,5 @@
 {
-  "guide_version": "v0.1",
+  "guide_version": "v0.2",
   "types": [
     {"id": "T01", "name": "성능·최적화"},
     {"id": "T02", "name": "버그·크래시"},

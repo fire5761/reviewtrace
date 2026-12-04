@@ -8,6 +8,8 @@
       # 긴 리뷰 재확인: 1000자 이상만 첫 라벨을 띄운 채 다시 보고 고친다.
       # 라벨 파일의 labels·other_note·uncertain 만 바뀌고, seconds·labeled_at(직접 분류 시간)은 첫 라벨 값을 유지한다.
       # 바뀐 내역과 재확인 시간은 labels/eval_v1_labels_recheck_log.csv 에 남는다.
+  python scripts/label_tool.py --set eval --recheck-min-chars 1 --recheck-tag v0.2
+      # 11단계: 정의서 v0.2 로 시험셋 200건 재확인. 기록은 labels/eval_v1_labels_recheck_v0.2_log.csv
 
 - 한 건 저장할 때마다 파일에 바로 쓴다. 창을 닫았다가 다시 열면 이어서 한다.
 - 시간은 리뷰가 화면에 보인 순간부터 저장까지 잰다. 쉬는 동안은 '일시정지'를 누른다.
@@ -27,7 +29,7 @@ from tkinter import messagebox, ttk
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from reviewtrace.labeling import (label_path, load_items, load_types, make_row, parse_guide,  # noqa: E402
+from reviewtrace.labeling import (label_path, load_items, load_types, make_row, parse_guide, parse_rules,  # noqa: E402
                                   read_labels, read_recheck, recheck_entry, recheck_path, validate,
                                   write_labels, write_recheck, write_timing_log)
 
@@ -35,6 +37,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--set", choices=["dev", "eval"], required=True)
 ap.add_argument("--relabel", action="store_true")
 ap.add_argument("--recheck-min-chars", type=int, default=0)
+ap.add_argument("--recheck-tag", default="")
 args = ap.parse_args()
 RECHECK = args.recheck_min_chars > 0
 if RECHECK and args.relabel:
@@ -42,12 +45,14 @@ if RECHECK and args.relabel:
 
 types = load_types(ROOT)
 guide_version = types["guide_version"]
-guide = parse_guide((ROOT / "docs" / f"type_definition_{guide_version}.md").read_text(encoding="utf-8"))
+guide_md = (ROOT / "docs" / f"type_definition_{guide_version}.md").read_text(encoding="utf-8")
+guide = parse_guide(guide_md)
+new_rules = parse_rules(guide_md, f"({guide_version})")
 items = load_items(ROOT, args.set, args.relabel)
 order = [x["review_id"] for x in items]
 out_path = label_path(ROOT, args.set, args.relabel)
 saved = read_labels(out_path)
-rc_path = recheck_path(out_path)
+rc_path = recheck_path(out_path, args.recheck_tag)
 rechecked = read_recheck(rc_path) if RECHECK else {}
 if RECHECK:
     items = [x for x in items if len(x["review"]) >= args.recheck_min_chars and x["review_id"] in saved]
@@ -58,7 +63,7 @@ type_ids = [t["id"] for t in types["types"]]
 class App:
     def __init__(self, root):
         self.root = root
-        mode = (f"긴 리뷰 재확인({args.recheck_min_chars}자 이상, {len(items)}건)" if RECHECK
+        mode = (f"재확인 {args.recheck_tag or ''}({args.recheck_min_chars}자 이상, {len(items)}건)" if RECHECK
                 else "재라벨" if args.relabel else "첫 라벨")
         root.title(f"ReviewTrace 라벨링 — {args.set} {mode} (유형 정의서 {guide_version})")
         root.geometry("1280x900")
@@ -109,9 +114,11 @@ class App:
         self.pause_btn = ttk.Button(right, text="일시정지", command=self.toggle_pause)
         self.pause_btn.pack(fill="x", pady=2)
 
-        self.guide = tk.Text(root, wrap="word", height=11, font=("Malgun Gothic", 10), padx=8, pady=6,
+        self.guide = tk.Text(root, wrap="word", height=11 + 2 * len(new_rules), font=("Malgun Gothic", 10), padx=8, pady=6,
                              background="#f4f4f4")
         self.guide.pack(fill="x", padx=8, pady=8)
+        for rule in new_rules:
+            self.guide.insert("end", rule + "\n")
         for tid in type_ids:
             g = guide.get(tid, {})
             self.guide.insert("end", f"{tid} {g.get('name', '')}: {g.get('definition', '')} "

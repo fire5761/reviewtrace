@@ -70,11 +70,12 @@ def _tricky_cases(md: str, names: dict[str, str]) -> list[tuple[str, str, str]]:
     return rows
 
 
-def build_prompt(root: Path, version: str) -> dict:
+def build_prompt(root: Path, version: str, guide_version: str | None = None) -> dict:
+    """guide_version 을 주면 그 버전의 정의서로 만든다. 9단계 고정 프롬프트는 v0.1 이다(config/llm_v1.json)."""
     if version not in VERSIONS:
         raise ValueError(f"알 수 없는 프롬프트 버전: {version}")
     types = load_types(root)
-    gv = types["guide_version"]
+    gv = guide_version or types["guide_version"]
     md = (root / "docs" / f"type_definition_{gv}.md").read_text(encoding="utf-8")
     guide = parse_guide(md)
     names = {t["id"]: t["name"] for t in types["types"]}

@@ -34,6 +34,17 @@ def load_types(root: Path) -> dict:
     return json.loads((root / "config" / "types.json").read_text(encoding="utf-8"))
 
 
+def parse_rules(md_text: str, marker: str = "") -> list[str]:
+    """정의서 1절의 번호 붙은 규칙 문장. marker 가 있으면 그 표시가 든 규칙만."""
+    sec = md_text.split("## 1.", 1)[-1].split("## 2.", 1)[0]
+    out = []
+    for line in sec.splitlines():
+        m = re.match(r"^(\d+)\.\s+(.*)$", line.strip())
+        if m and marker in m.group(2):
+            out.append(f"{m.group(1)}. " + m.group(2).replace("**", ""))
+    return out
+
+
 def parse_guide(md_text: str) -> dict[str, dict]:
     """유형 정의서 표에서 유형별 정의·포함·경계 문장을 뽑는다 (화면 안내용)."""
     out = {}
@@ -145,8 +156,9 @@ RECHECK_FIELDS = ("review_id", "chars", "before_labels", "after_labels", "before
                   "changed", "recheck_seconds", "rechecked_at")
 
 
-def recheck_path(label_file: Path) -> Path:
-    return label_file.with_name(f"{label_file.stem}_recheck_log.csv")
+def recheck_path(label_file: Path, tag: str = "") -> Path:
+    """재확인 기록 파일. tag 가 있으면 회차별로 따로 둔다(예: v0.2 정의서 재확인)."""
+    return label_file.with_name(f"{label_file.stem}_recheck{'_' + tag if tag else ''}_log.csv")
 
 
 def read_recheck(path: Path) -> dict[str, dict]:
