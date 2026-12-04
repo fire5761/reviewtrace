@@ -26,3 +26,7 @@ labels/*.tmp
 
 # 실행별 trace (evidence_span 이 원문 인용이라 PC에만 둔다)
 runs/
+
+# DuckDB 집계 DB (사람 검토 이력 포함, PC 에만)
+data/agg/*.duckdb
+data/agg/*.duckdb.wal

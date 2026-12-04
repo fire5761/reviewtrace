@@ -15,8 +15,8 @@
 | 9 | 11주차 | 분류 프롬프트·모델 선택(개발셋), 신뢰도 기준 | 완료 (PR #10) | docs/llm_dev_report.md, config/llm_v1.json |
 | 10 | 11주차 | 주 게임 배치 + trace, 비용 첫 측정, 30건 기준 고정 | 완료 (PR #11) | docs/batch_report_v1.md, docs/cost_report.md, docs/injection_report.md, config/aggregation_v1.json |
 | 11 | 11주차 | 개발셋 재라벨(6단계 7일 뒤, 12.03 이후) → κ | 완료 (PR #12) | docs/relabel_report.md, docs/type_definition_v0.2.md |
-| 12 | 12주차 | 이중 집계·순위 안정성 | 다음 | |
-| 13 | 12주차 | 인용 요약·검증 | 예정 | |
+| 12 | 12주차 | 이중 집계·순위 안정성 | 완료 (PR #13) | docs/aggregation_report.md, data/agg/agg_v1.json |
+| 13 | 12주차 | 인용 요약·검증 | 다음 | |
 | 14 | 12주차 | 평가 자동화 → 시험셋 1회 → H1 판정 | 예정 | eval_report_v1.md |
 | 14-1 | 12주차 | **A/B 실험: 오프라인 비교 + 온라인 설계·배정 시뮬레이션** (추가) | 예정 | docs/ab_test_plan.md, ab_assign.py |
 
@@ -26,3 +26,4 @@
 LLM 선택(9단계, 개발셋): qwen2.5:7b-instruct(로컬 Ollama) + cls-v2 + 확신 기준 0.5. 개발셋 macro-F1 0.456, 검토 대기 40%(B3 20% 미달), API 비용 0원.
 주 게임 배치(10단계): 10,993건 6.65시간, 형식 통과 99.3%, 검토 대기 40.3%, 1천 건당 GPU 전기 약 19원(API 0원). 표본 부족 기준 30건 고정. R09 스키마 외 출력 0/20, 지시 따름 7/20.
 재라벨(11단계): 개발셋 κ 0.69, T03·T06·T07·T08 기준 0.6 미만 → 정의서 v0.2. 시험셋 정답은 82건 보완 뒤 14단계 전에 확정.
+이중 집계(12단계): 묶음 A·B 모두 순위 확정(A: T03·T07·T06, B: T03·T06·T07). 개발셋 기준 T06·T07 과다·T08 과소 예측이라 모델 편향 가능성을 함께 표시.
