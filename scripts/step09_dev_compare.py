@@ -39,6 +39,7 @@ from reviewtrace.tracing import Tracer, read_env  # noqa: E402
 
 THRESHOLDS = (0.5, 0.6, 0.7)
 QUEUE_MAX = 0.20
+GUIDE_VERSION = "v0.1"  # 9단계는 정의서 v0.1 로 비교·고정했다(11단계에서 v0.2 로 개정)
 TIE_MARGIN = 0.02
 OUT = ROOT / "data" / "llm"
 lines = []
@@ -142,7 +143,7 @@ def run_model(args) -> bool:
     ids = [x["review_id"] for x in items]
     log(f"개발셋 {len(ids)}건 · 정답 {gold_path.name}")
 
-    prompts = {v: build_prompt(ROOT, v) for v in VERSIONS}
+    prompts = {v: build_prompt(ROOT, v, GUIDE_VERSION) for v in VERSIONS}
     for v, p in prompts.items():
         (ROOT / "prompts").mkdir(exist_ok=True)
         (ROOT / "prompts" / f"{v}.txt").write_text(p["system"] + "\n", encoding="utf-8", newline="\n")

@@ -105,7 +105,7 @@ def keep_awake(on: bool) -> None:
 
 
 def check_frozen(cfg: dict, client: OllamaClient) -> tuple[dict, str | None]:
-    prompt = build_prompt(ROOT, cfg["prompt_version"])
+    prompt = build_prompt(ROOT, cfg["prompt_version"], cfg["guide_version"])
     if prompt["sha256"] != cfg["prompt_sha256"]:
         return prompt, f"프롬프트 해시가 고정값과 다르다 ({prompt['sha256'][:12]} ≠ {cfg['prompt_sha256'][:12]})"
     info = client.probe()

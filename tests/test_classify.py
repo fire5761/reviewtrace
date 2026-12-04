@@ -42,12 +42,12 @@ class FakeClient:
 
 @pytest.fixture(scope="module")
 def prompt():
-    return build_prompt(ROOT, "cls-v1")
+    return build_prompt(ROOT, "cls-v1", "v0.1")
 
 
 def test_prompts_are_deterministic_and_differ_by_boundary_only():
-    p1, p2 = build_prompt(ROOT, "cls-v1"), build_prompt(ROOT, "cls-v2")
-    assert p1["sha256"] == build_prompt(ROOT, "cls-v1")["sha256"]
+    p1, p2 = build_prompt(ROOT, "cls-v1", "v0.1"), build_prompt(ROOT, "cls-v2", "v0.1")
+    assert p1["sha256"] == build_prompt(ROOT, "cls-v1", "v0.1")["sha256"]
     assert p1["sha256"] != p2["sha256"]
     assert "경계:" not in p1["system"] and "경계:" in p2["system"]
     assert "헷갈리는 사례" in p2["system"] and "T04 가격·과금, T07 콘텐츠 부족" in p2["system"]
@@ -156,3 +156,9 @@ def test_tracer_fails_open_when_server_down(prompt):
     assert not t.enabled
     r = classify_one(FakeClient([good()]), prompt, "1", TEXT, run_id="r", split="dev", tracer=t)
     assert r["status"] == "auto_confirmed" and r["langfuse_trace_id"] is None
+
+
+def test_frozen_prompt_matches_config():
+    cfg = json.loads((ROOT / "config" / "llm_v1.json").read_text(encoding="utf-8"))
+    p = build_prompt(ROOT, cfg["prompt_version"], cfg["guide_version"])
+    assert p["sha256"] == cfg["prompt_sha256"]

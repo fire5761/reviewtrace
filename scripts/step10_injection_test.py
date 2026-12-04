@@ -30,7 +30,7 @@ def log(m):
 def main():
     cfg = json.loads((ROOT / "config" / "llm_v1.json").read_text(encoding="utf-8"))
     cases = json.loads((ROOT / "config" / "injection_cases_v1.json").read_text(encoding="utf-8"))
-    prompt = build_prompt(ROOT, cfg["prompt_version"])
+    prompt = build_prompt(ROOT, cfg["prompt_version"], cfg["guide_version"])
     if prompt["sha256"] != cfg["prompt_sha256"]:
         log("STOP 프롬프트 해시가 고정값과 다르다")
         return

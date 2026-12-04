@@ -1,0 +1,328 @@
+{
+  "generated_at": "2026-12-04T19:15:09+00:00",
+  "first_last_labeled_at": "2026-11-26T10:06:53+00:00",
+  "relabel_first_labeled_at": "2026-12-04T12:40:07+00:00",
+  "gap_days": 8.11,
+  "rule": {
+    "kappa_min": 0.6,
+    "min_support": 5
+  },
+  "result": {
+    "n": 50,
+    "missing_in_relabel": [],
+    "per_type": {
+      "T01": {
+        "first": 2,
+        "relabel": 0,
+        "both": 0,
+        "agree_rate": 0.96,
+        "kappa": 0.0,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      },
+      "T02": {
+        "first": 2,
+        "relabel": 1,
+        "both": 1,
+        "agree_rate": 0.98,
+        "kappa": 0.6575,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      },
+      "T03": {
+        "first": 35,
+        "relabel": 36,
+        "both": 31,
+        "agree_rate": 0.82,
+        "kappa": 0.5631,
+        "judgeable": true,
+        "ci95": [
+          0.2991,
+          0.802
+        ],
+        "below_threshold": true
+      },
+      "T04": {
+        "first": 0,
+        "relabel": 0,
+        "both": 0,
+        "agree_rate": 1.0,
+        "kappa": null,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      },
+      "T05": {
+        "first": 0,
+        "relabel": 0,
+        "both": 0,
+        "agree_rate": 1.0,
+        "kappa": null,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      },
+      "T06": {
+        "first": 2,
+        "relabel": 6,
+        "both": 1,
+        "agree_rate": 0.88,
+        "kappa": 0.2021,
+        "judgeable": true,
+        "ci95": [
+          -0.07,
+          0.6226
+        ],
+        "below_threshold": true
+      },
+      "T07": {
+        "first": 7,
+        "relabel": 4,
+        "both": 2,
+        "agree_rate": 0.86,
+        "kappa": 0.2915,
+        "judgeable": true,
+        "ci95": [
+          -0.0811,
+          0.6575
+        ],
+        "below_threshold": true
+      },
+      "T08": {
+        "first": 6,
+        "relabel": 2,
+        "both": 2,
+        "agree_rate": 0.92,
+        "kappa": 0.4681,
+        "judgeable": true,
+        "ci95": [
+          0.0,
+          0.878
+        ],
+        "below_threshold": true
+      },
+      "T09": {
+        "first": 0,
+        "relabel": 0,
+        "both": 0,
+        "agree_rate": 1.0,
+        "kappa": null,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      },
+      "T10": {
+        "first": 6,
+        "relabel": 9,
+        "both": 6,
+        "agree_rate": 0.94,
+        "kappa": 0.7664,
+        "judgeable": true,
+        "ci95": [
+          0.4493,
+          1.0
+        ],
+        "below_threshold": false
+      }
+    },
+    "pooled_kappa": 0.6925,
+    "exact_match": 0.52,
+    "mean_jaccard": 0.67,
+    "other_note_agree": "5/6",
+    "uncertain_reviews": 0,
+    "uncertain_disagree": 0,
+    "disagreements": [
+      {
+        "review_id": "203662010",
+        "first": "T01;T03",
+        "relabel": "T06",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "203673224",
+        "first": "T01",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "203683489",
+        "first": "T03;T07",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "203699650",
+        "first": "T02;T03",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "203720474",
+        "first": "T08",
+        "relabel": "T03;T08",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "203760673",
+        "first": "T02",
+        "relabel": "T02;T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "203771134",
+        "first": "T06",
+        "relabel": "T03;T06",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "203914312",
+        "first": "T03;T07",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "203925978",
+        "first": "T03",
+        "relabel": "T03;T06",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "204001848",
+        "first": "T03;T07",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "204101830",
+        "first": "T03;T07",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "204283119",
+        "first": "T03;T06",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "204661764",
+        "first": "T03",
+        "relabel": "T07",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "204853646",
+        "first": "T03",
+        "relabel": "T06",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "204937554",
+        "first": "T03;T08",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "205001042",
+        "first": "-",
+        "relabel": "T10",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "206008992",
+        "first": "T03;T08",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "206263114",
+        "first": "-",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "206285809",
+        "first": "T03",
+        "relabel": "T03;T07",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "212953704",
+        "first": "T03",
+        "relabel": "T10",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "215064204",
+        "first": "-",
+        "relabel": "T10",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "220904224",
+        "first": "T03;T08",
+        "relabel": "T03",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "221432370",
+        "first": "T03",
+        "relabel": "T03;T06",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      },
+      {
+        "review_id": "233175185",
+        "first": "T07;T08",
+        "relabel": "T06",
+        "uncertain_first": false,
+        "uncertain_relabel": false
+      }
+    ],
+    "below_threshold_types": [
+      "T03",
+      "T06",
+      "T07",
+      "T08"
+    ],
+    "not_judgeable_types": [
+      "T01",
+      "T02",
+      "T04",
+      "T05",
+      "T09"
+    ]
+  },
+  "timing": {
+    "first_mean": 24.1,
+    "first_median": 19.9,
+    "first_total": 1204,
+    "relabel_mean": 15.1,
+    "relabel_median": 12.8,
+    "relabel_total": 757
+  }
+}
