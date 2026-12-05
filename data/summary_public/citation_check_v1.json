@@ -1,0 +1,44 @@
+{
+  "checked": 34,
+  "faithful": 28,
+  "rate": 0.8235,
+  "target": 0.95,
+  "met": false,
+  "planned_sample": 50,
+  "fast_under_sec": 3.0,
+  "fast_n": 7,
+  "fast_faithful": 7,
+  "rate_excluding_fast": 0.7778,
+  "unfaithful": [
+    {
+      "sid": "ALL-T04-2",
+      "type": "T04",
+      "note": "과금방식이라는 말이 왜 들어가는지 모르겠음"
+    },
+    {
+      "sid": "A-T06-3",
+      "type": "T06",
+      "note": "UI가 어렵다는 말은 없음"
+    },
+    {
+      "sid": "A-T06-2",
+      "type": "T06",
+      "note": "조작, UI에 대한 언급이 없음"
+    },
+    {
+      "sid": "ALL-T02-3",
+      "type": "T02",
+      "note": "버그에 관한 내용은 언급없음"
+    },
+    {
+      "sid": "ALL-T08-1",
+      "type": "T08",
+      "note": "인용구절 이외의 문장에는 스토리가 들어가지만, 인용구절에는 스토리 언급이 없음"
+    },
+    {
+      "sid": "ALL-T02-1",
+      "type": "T02",
+      "note": "디자인에 관련된 언급은 없음"
+    }
+  ]
+}

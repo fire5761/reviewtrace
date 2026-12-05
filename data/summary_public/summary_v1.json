@@ -1,0 +1,895 @@
+{
+  "meta": {
+    "run_id": "s13-20261204T213441Z",
+    "model": {
+      "ollama_version": "0.40.19",
+      "model": "qwen2.5:7b-instruct",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "quantization": "Q4_K_M",
+      "parameter_size": "7.6B"
+    },
+    "prompt_version": "sum-v1",
+    "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 8192,
+      "num_predict": 1024
+    },
+    "k_evidence": 10,
+    "seed": 20261205,
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "started_at": "2026-12-04T21:34:41+00:00",
+    "finished_at": "2026-12-04T21:39:38+00:00",
+    "wall_seconds": 297.6,
+    "summaries": 14,
+    "schema_failed": 0,
+    "sentences_total": 42,
+    "sentences_kept": 34,
+    "sentences_removed": 8,
+    "removed_rate": 0.1905,
+    "input_tokens": 20731,
+    "output_tokens": 8619,
+    "latency_ms_sum": 179474.1,
+    "langfuse": {
+      "enabled": true,
+      "error": null
+    }
+  },
+  "results": [
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "206975170",
+        "206777589",
+        "207666734",
+        "207650759",
+        "207108677",
+        "207415308",
+        "207950798",
+        "207609914",
+        "207462890",
+        "208150090"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 16583.1,
+          "input_tokens": 1753,
+          "output_tokens": 463
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 16584.7,
+      "input_tokens": 1753,
+      "output_tokens": 463,
+      "scope": "A",
+      "scope_label": "묶음 A (2025-10-14–2025-11-06)",
+      "type": "T03",
+      "rank": 1,
+      "n": 244,
+      "candidates": 244,
+      "kept": [
+        {
+          "text": "게임의 난이도가 과도하게 높아 플레이어에게 스트레스를 주고 있습니다. \"1분간의 보스 뒤돌음은 지구상에서 가장 멍청한 것\"이라고 일부 리뷰에서는 비판합니다.",
+          "review_ids": [
+            "207609914",
+            "208150090"
+          ]
+        },
+        {
+          "text": "특히 보스 뒤돌음은 플레이어에게 많은 시간을 낭비시킵니다. \"보스 뒤돌음은 지루하고 시간 소비적\"이라는 의견이 있습니다.",
+          "review_ids": [
+            "207609914"
+          ]
+        },
+        {
+          "text": "게임의 난이도는 플랫폼 기술을 요구하며, 이는 특히 시간이 부족한 플레이어에게 과도합니다. \"컨트롤 능숙하고 체력과 집중력이 좋은 젊은 친구들은 할 수 있을지도 모르겠지만, 나는 할 수 없다\"는 의견이 있습니다.",
+          "review_ids": [
+            "207950798"
+          ]
+        }
+      ],
+      "removed": []
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "206975170",
+        "207538075",
+        "208352881",
+        "207349804",
+        "206810687",
+        "207590361",
+        "208133489",
+        "206904427",
+        "207616362",
+        "207738931"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 17795.4,
+          "input_tokens": 1422,
+          "output_tokens": 907
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 17796.3,
+      "input_tokens": 1422,
+      "output_tokens": 907,
+      "scope": "A",
+      "scope_label": "묶음 A (2025-10-14–2025-11-06)",
+      "type": "T07",
+      "rank": 2,
+      "n": 130,
+      "candidates": 130,
+      "kept": [],
+      "removed": [
+        {
+          "text": "게임의 콘텐츠가 부족하다는 불만이 다수의 리뷰에서 나타났다. 'Silksong'은 'Hollow Knight'와 비교해 콘텐츠가 부족하다는 의견이 반복된다. 'Atrociously tedious' (208352881), 'Is this a good game? Yes. Do I have fun playing it? A bit. However, for 90% of the time, it makes me feel annoyed with all the flying enemies and spike traps.' (207590361) 등이 이에 해당한다.",
+          "review_ids": [
+            "208352881",
+            "207590361"
+          ],
+          "reason": "quote_not_verbatim"
+        },
+        {
+          "text": "특히, 'Silksong'은 'Hollow Knight'와 비교해 콘텐츠가 부족하다는 의견이 반복된다. 'Atrociously tedious' (208352881), 'Is this a good game? Yes. Do I have fun playing it? A bit. However, for 90% of the time, it makes me feel annoyed with all the flying enemies and spike traps.' (207590361) 등이 이에 해당한다.",
+          "review_ids": [
+            "208352881",
+            "207590361"
+          ],
+          "reason": "quote_not_verbatim"
+        },
+        {
+          "text": "부족한 콘텐츠는 특히 'Silksong'의 경우 'Hollow Knight'와의 비교에서 더욱 두드러진다. 'Atrociously tedious' (208352881), 'Is this a good game? Yes. Do I have fun playing it? A bit. However, for 90% of the time, it makes me feel annoyed with all the flying enemies and spike traps.' (207590361) 등이 이에 해당한다.",
+          "review_ids": [
+            "208352881",
+            "207590361"
+          ],
+          "reason": "quote_not_verbatim"
+        }
+      ]
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "207613580",
+        "208181292",
+        "208436817",
+        "207535336",
+        "207768449",
+        "207950798",
+        "206687071",
+        "207587877",
+        "208412121",
+        "206754531"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 8793.7,
+          "input_tokens": 1417,
+          "output_tokens": 438
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 8794.7,
+      "input_tokens": 1417,
+      "output_tokens": 438,
+      "scope": "A",
+      "scope_label": "묶음 A (2025-10-14–2025-11-06)",
+      "type": "T06",
+      "rank": 3,
+      "n": 82,
+      "candidates": 82,
+      "kept": [
+        {
+          "text": "게임의 조작과 UI가 일부 사용자들에게 매우 어렵게 느껴진다는 불만이 있습니다. \"컨트롤 능숙하고 체력과 집중력이 좋은 젊은 친구들은 박치기해가며 어떻게든 할 수 있을지도 모르겠음. 나는 아님.\" (review_id=207950798)",
+          "review_ids": [
+            "207950798"
+          ]
+        },
+        {
+          "text": "게임의 조작과 UI가 너무 어렵고 스트레스를 주는 것으로 평가받습니다. \"Devs have zero respect for our time and nerves.\" (review_id=208412121)",
+          "review_ids": [
+            "208412121"
+          ]
+        },
+        {
+          "text": "게임의 조작과 UI가 너무 어렵고 스트레스를 주는 것으로 평가받습니다. \"Devs have zero respect for our time and nerves.\" (review_id=206754531)",
+          "review_ids": [
+            "206754531"
+          ]
+        }
+      ],
+      "removed": []
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "207347252",
+        "206825919",
+        "207712189",
+        "207712484",
+        "207768276",
+        "206812006",
+        "206683945",
+        "207061041",
+        "207155405",
+        "207113586"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 13423.6,
+          "input_tokens": 1039,
+          "output_tokens": 686
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 13425.2,
+      "input_tokens": 1039,
+      "output_tokens": 686,
+      "scope": "A",
+      "scope_label": "묶음 A (2025-10-14–2025-11-06)",
+      "type": "T02",
+      "rank": 4,
+      "n": 32,
+      "candidates": 32,
+      "kept": [
+        {
+          "text": "또한, 게임 내에서 발생하는 크래시와 불안정한 게임 플레이에 대한 불만도 제기되었습니다. \"Can't feed the bell-beast, Unplayable. Or Hug Sherma.\" (review_id=207061041)와 \"retarded hitboxes\" (review_id=207155405)처럼, 이러한 문제들은 게임을 즐기는데 방해를 초래합니다.",
+          "review_ids": [
+            "207061041",
+            "207155405"
+          ]
+        }
+      ],
+      "removed": [
+        {
+          "text": "여러 리뷰에서 게임에 많은 버그와 크래시가 있다는 불만을 제기했습니다. \"why is there so many bugs?????\" (review_id=207712484)와 \"회색황야에서 보스잡고 검은화면만 나오는데언제고치냐 ㅡㅡ\" (review_id=206683945)처럼, 게임 플레이 중 자주 발생하는 문제들이 언급되었습니다.",
+          "review_ids": [
+            "207712484",
+            "206683945"
+          ],
+          "reason": "quote_not_verbatim"
+        },
+        {
+          "text": "특히, 보스 전투 후 검은 화면만 나오는 문제와 같은 특정 버그에 대해 여러 리뷰에서 언급되었습니다. \"회색황야에서 보스잡고 검은화면만 나오는데언제고치냐 ㅡㅡ\" (review_id=206683945)와 \"i finished act 2 after all the quests and did needolin at the end and im just stuck on the fucking completion time screen, no buttons let me go past and ive litterally tried everything\" (review_id=207712484)처럼, 이 문제는 게임 진행을 방해하고 있습니다.",
+          "review_ids": [
+            "206683945",
+            "207712484"
+          ],
+          "reason": "quote_not_verbatim"
+        }
+      ]
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "212580382",
+        "209163772",
+        "210716874",
+        "209341332",
+        "209656266",
+        "212685877",
+        "210853502",
+        "212569339",
+        "209283621",
+        "212428691"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 12408.1,
+          "input_tokens": 1541,
+          "output_tokens": 610
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 12409.1,
+      "input_tokens": 1541,
+      "output_tokens": 610,
+      "scope": "B",
+      "scope_label": "묶음 B (2025-11-07–2025-12-06)",
+      "type": "T03",
+      "rank": 1,
+      "n": 206,
+      "candidates": 206,
+      "kept": [
+        {
+          "text": "불필요한 장거리를 이동해야 하는 장면이 많아 플레이 시간을 낭비하게 됩니다. 'forces you to walk miles between checkpoints, dying means that you must take a 1 hour hike to return to where you were especially before the third red boss guy where the check point is 4 areas before the actual boss and also the boss can 2 tap u so GL' (review_id=212428691)",
+          "review_ids": [
+            "212428691"
+          ]
+        }
+      ],
+      "removed": [
+        {
+          "text": "게임의 난이도가 과도하게 높아 플레이어에게 스트레스를 주고 있습니다. '게임이 너무 불쾌함 억지 플레이타임 늘리기도 심하고 깼을때 보상도 너무짜서 강해지는 느낌이 없어서 성장하는 맛도없음. 허구한날 길가다 죽어서 스트레스 받고 잡몹이 보스보다 더 어려운게임.' (review_id=212685877)",
+          "review_ids": [
+            "212685877"
+          ],
+          "reason": "quote_not_verbatim"
+        },
+        {
+          "text": "보스전이 너무 빠르고 어렵게 설계되어 운이 많이 작용합니다. 'Some of the boss battles are so fast and so hard that it often feels like pure luck beating them if you don’t have the reflexes of a 14-year-old.' (review_id=212580382)",
+          "review_ids": [
+            "212580382"
+          ],
+          "reason": "quote_not_verbatim"
+        }
+      ]
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "209355638",
+        "212580382",
+        "209086069",
+        "208773306",
+        "209882355",
+        "208752172",
+        "212512332",
+        "210453414",
+        "211240866",
+        "209198079"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 13012.5,
+          "input_tokens": 1210,
+          "output_tokens": 660
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 13013.4,
+      "input_tokens": 1210,
+      "output_tokens": 660,
+      "scope": "B",
+      "scope_label": "묶음 B (2025-11-07–2025-12-06)",
+      "type": "T06",
+      "rank": 2,
+      "n": 84,
+      "candidates": 84,
+      "kept": [
+        {
+          "text": "게임의 조작과 디자인이 원작보다 어렵게 조정되어 플레이어에게 스트레스만 주고 있습니다. \"I got to the first boss and died 4x I do not have the time or will to dick around with this style game at my age. \" (review_id=212512332) \"In an effort to make Silksong mysterious and difficult during the age of online gaming, Team Cherry has erroneously overtuned the game to the point that you are actively punished for trying to play it blind. \" (review_id=210453414)",
+          "review_ids": [
+            "212512332",
+            "210453414"
+          ]
+        },
+        {
+          "text": "게임의 디자인은 원작보다 덜 재미있게 느껴집니다. \"Hollow Knight 1 was a masterpiece through and through. Silksong feels like a chore to play and a downgrade. Waited so many years for nothing. \" (review_id=209086069)",
+          "review_ids": [
+            "209086069"
+          ]
+        }
+      ],
+      "removed": [
+        {
+          "text": "게임의 난이도는 너무 어렵게 설정되어 플레이어의 성취감을 떨어뜨리고 있습니다. \"I really want to like this game, but there is so much artificial difficulty that I find myself only angered by playing the game. Even beating hard bosses does not give me a sense of accomplishment, but more of a 'I'm glad that's over' mindset. If you don't want to bang your head against the wall to beat this game, this is not the game for you. \" (review_id=209355638)",
+          "review_ids": [
+            "209355638"
+          ],
+          "reason": "quote_not_verbatim"
+        }
+      ]
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "209081687",
+        "209523756",
+        "210557467",
+        "211552597",
+        "210400562",
+        "208807575",
+        "209120736",
+        "209426102",
+        "208721154",
+        "208694328"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 11599.9,
+          "input_tokens": 1600,
+          "output_tokens": 581
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 11600.7,
+      "input_tokens": 1600,
+      "output_tokens": 581,
+      "scope": "B",
+      "scope_label": "묶음 B (2025-11-07–2025-12-06)",
+      "type": "T07",
+      "rank": 3,
+      "n": 84,
+      "candidates": 84,
+      "kept": [
+        {
+          "text": "일부 리뷰에서 게임의 콘텐츠가 부족하다는 불만이 제기되었습니다. 'Silksong'은 'Hollow Knight'의 콘텐츠가 과도하게 어려워서 재미가 없었다는 의견이 있습니다. (review_id=209081687, review_id=209523756)",
+          "review_ids": [
+            "209081687",
+            "209523756"
+          ]
+        },
+        {
+          "text": "다수의 리뷰에서 게임의 QOL (Quality of Life) 문제가 많아 게임 플레이가 매우 곤란하다는 불만이 제기되었습니다. (review_id=211552597, review_id=208807575)",
+          "review_ids": [
+            "211552597",
+            "208807575"
+          ]
+        },
+        {
+          "text": "일부 리뷰에서 게임의 반복적인 요소와 지루함이 문제라고 지적되었습니다. (review_id=209426102, review_id=208721154)",
+          "review_ids": [
+            "209426102",
+            "208721154"
+          ]
+        }
+      ],
+      "removed": []
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "223060009",
+        "203554930",
+        "232012720",
+        "216842600",
+        "204104362",
+        "203770296",
+        "205947311",
+        "214463174",
+        "215914250",
+        "203621380"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 12971.9,
+          "input_tokens": 1452,
+          "output_tokens": 654
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 12972.8,
+      "input_tokens": 1452,
+      "output_tokens": 654,
+      "scope": "ALL",
+      "scope_label": "전체 수집 기간",
+      "type": "T03",
+      "rank": 1,
+      "n": 4684,
+      "candidates": 4684,
+      "kept": [
+        {
+          "text": "게임의 난이도가 너무 높아 재미가 없다는 불만이 많습니다. \"Every area after the first few feels tuned to punish the player for playing. (첫 번째 몇 지역 이후의 모든 지역은 플레이어가 게임을 즐기는 것에 대한 패널티를 주는 것처럼 느껴진다.)\" \"The difficulty is too punishing, the checkpoints are too scarcely and inconveniently placed, so backtracking (basically all you do in this game) is a nightmare, and even after getting to the second act, putting 14 hours into this game, i just did not feel like i was getting stronger at all. (난이도가 너무 과도하고 체크포인트가 너무 적고 불편하게 배치되어 있어 뒤로 돌아가게 하는 것이 꿈mares, 게임을 두 번째 액션에 도달했음에도 불구하고 14시간을 들였음에도 불구하고 나는 아무런 강화감도 느끼지 못했다.)\"",
+          "review_ids": [
+            "232012720",
+            "216842600"
+          ]
+        },
+        {
+          "text": "적과 보스의 위치와 행동 패턴이 불편하다는 불만도 많습니다. \"the obnoxious enemy positioning, the flagrant reading of inputs and the unnecessarily difficult boss arenas. (불쾌한 적과 보스의 위치, 명백한 입력 해석, 불필요하게 어려운 보스 영역.)\"",
+          "review_ids": [
+            "223060009"
+          ]
+        },
+        {
+          "text": "필드에서의 복귀가 너무 어렵다는 불만도 있습니다. \"Every area after the first few feels tuned to punish the player for playing. (첫 번째 몇 지역 이후의 모든 지역은 플레이어가 게임을 즐기는 것에 대한 패널티를 주는 것처럼 느껴진다.)\"",
+          "review_ids": [
+            "232012720"
+          ]
+        }
+      ],
+      "removed": []
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "203839566",
+        "206975170",
+        "204642755",
+        "223163540",
+        "203685325",
+        "234796894",
+        "203935018",
+        "206599160",
+        "206569484",
+        "203567181"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 10709.0,
+          "input_tokens": 1850,
+          "output_tokens": 529
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 10709.9,
+      "input_tokens": 1850,
+      "output_tokens": 529,
+      "scope": "ALL",
+      "scope_label": "전체 수집 기간",
+      "type": "T07",
+      "rank": 2,
+      "n": 2043,
+      "candidates": 2043,
+      "kept": [
+        {
+          "text": "게임이 불쾌하게 만들었음 전작은 그래도 피로해도 계속 도전하고 싶었는데 이번작은 블쾌하고 지치게 만듦",
+          "review_ids": [
+            "203685325"
+          ]
+        },
+        {
+          "text": "더 많은 QoL 터치가 필요해, 특히 보스 싸움 후의 긴 돌아가기와 불필요한 도구 리셋이 게임을 지루하게 만듭니다.",
+          "review_ids": [
+            "223163540",
+            "234796894"
+          ]
+        },
+        {
+          "text": "보스 싸움 후의 긴 돌아가기와 불필요한 도구 리셋이 게임을 지루하게 만듭니다.",
+          "review_ids": [
+            "203839566",
+            "204642755",
+            "203935018"
+          ]
+        }
+      ],
+      "removed": []
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "223060009",
+        "206455904",
+        "205200219",
+        "203852130",
+        "205740616",
+        "203706127",
+        "203823352",
+        "205153500",
+        "203555724",
+        "214569965"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 15522.1,
+          "input_tokens": 2088,
+          "output_tokens": 773
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 15523.0,
+      "input_tokens": 2088,
+      "output_tokens": 773,
+      "scope": "ALL",
+      "scope_label": "전체 수집 기간",
+      "type": "T06",
+      "rank": 3,
+      "n": 1718,
+      "candidates": 1718,
+      "kept": [
+        {
+          "text": "게임의 난이도가 너무 높아 플레이가 힘들다. 여러 리뷰에서 적과의 전투나 보스전에서 높은 데미지와 긴 런백이 언급된다. 예를 들어, \"적과의 전투나 보스전에서 높은 데미지와 긴 런백이 너무 힘들다.\" (review_id=203852130)",
+          "review_ids": [
+            "203852130",
+            "205200219",
+            "203823352"
+          ]
+        },
+        {
+          "text": "UI와 조작이 불편하다. 일부 리뷰에서는 키 배치와 다운스태킹 컨트롤의 일관성 부족을 지적한다. 예를 들어, \"controls for downthrusting are inconsistent which is terrible in sections that require pogo'ing and the movement/attack keys are horribly placed\" (review_id=203555724)",
+          "review_ids": [
+            "203555724"
+          ]
+        },
+        {
+          "text": "보스전과 전투에서의 런백이 지나치게 길다. 여러 리뷰에서 이 점이 플레이어의 불만을 증폭시킨다. 예를 들어, \"보스 잡으러 가는길이 너무 피곤하고 잡아도 성취감은 ㅈ도 없고\" (review_id=205740616)",
+          "review_ids": [
+            "205740616",
+            "203852130",
+            "205200219"
+          ]
+        }
+      ],
+      "removed": []
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "203554930",
+        "223060009",
+        "203515590",
+        "206718761",
+        "204414691",
+        "203627567",
+        "216098722",
+        "204184292",
+        "206519005",
+        "206812006"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 13894.5,
+          "input_tokens": 1257,
+          "output_tokens": 706
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 13897.9,
+      "input_tokens": 1257,
+      "output_tokens": 706,
+      "scope": "ALL",
+      "scope_label": "전체 수집 기간",
+      "type": "T02",
+      "rank": 4,
+      "n": 429,
+      "candidates": 429,
+      "kept": [
+        {
+          "text": "게임의 난이도와 버그가 문제로 지적되었습니다. 'Silksong'은 'Hollow Knight'보다 게임 디자인 측면에서 후퇴한 것으로 평가받았습니다. 또한, 일부 보스전은 불가피하게 실패하게 만드는 공격을 가지고 있어 플레이어의 반응속도가 요구됩니다.",
+          "review_ids": [
+            "206718761",
+            "204414691",
+            "203554930"
+          ]
+        },
+        {
+          "text": "게임의 버그는 플레이어의 경험을 크게 저해합니다. 'Silksong'은 컨트롤러 문제와 함께 게임 내에서 발생하는 여러 버그로 인해 플레이가 불편함을 느꼈습니다.",
+          "review_ids": [
+            "203515590",
+            "206519005",
+            "216098722"
+          ]
+        },
+        {
+          "text": "특히 보스전은 불가피하게 실패하게 만드는 공격을 가지고 있어 플레이어의 반응속도가 요구됩니다. 이는 게임의 재미를 크게 떨어뜨리는 요인으로 지적되었습니다.",
+          "review_ids": [
+            "206718761",
+            "204414691"
+          ]
+        }
+      ],
+      "removed": []
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "203737683",
+        "219036112",
+        "203825903",
+        "206347796",
+        "204633900",
+        "213976425",
+        "236952100",
+        "229268733",
+        "203526502",
+        "203680922"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 11146.4,
+          "input_tokens": 1146,
+          "output_tokens": 561
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 11147.6,
+      "input_tokens": 1146,
+      "output_tokens": 561,
+      "scope": "ALL",
+      "scope_label": "전체 수집 기간",
+      "type": "T04",
+      "rank": 5,
+      "n": 418,
+      "candidates": 418,
+      "kept": [
+        {
+          "text": "게임의 가격과 과금 방식에 대한 불만이 다수의 리뷰에서 나타났다. 특히, 게임 내에서 필요한 품질 향상 기능들이 비용을 많이 요구하며, 죽을 때마다 돈이 차감되는 점이 문제로 지적되었다.",
+          "review_ids": [
+            "203825903",
+            "203737683"
+          ]
+        },
+        {
+          "text": "게임의 과도한 난이도와 이를 통한 과금 방식이 일부 리뷰에서 비판받았다. 특히, 보스 전투와 중간 탐험의 난이도 차이가 크다는 점이 문제로 지적되었다.",
+          "review_ids": [
+            "203737683",
+            "206347796"
+          ]
+        },
+        {
+          "text": "게임의 가격 대비 가치가 낮다는 의견이 다수의 리뷰에서 제기되었다. 일부 리뷰에서는 게임을 플레이하는 것조차 즐거움을 찾기 어렵다는 점이 지적되었다.",
+          "review_ids": [
+            "219036112",
+            "203737683"
+          ]
+        }
+      ],
+      "removed": []
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "213760925",
+        "216166936",
+        "203826867",
+        "204681060",
+        "205172867",
+        "208716402",
+        "224916065",
+        "221524318",
+        "204178444",
+        "204360937"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 10899.7,
+          "input_tokens": 1528,
+          "output_tokens": 520
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 10901.4,
+      "input_tokens": 1528,
+      "output_tokens": 520,
+      "scope": "ALL",
+      "scope_label": "전체 수집 기간",
+      "type": "T01",
+      "rank": 6,
+      "n": 269,
+      "candidates": 269,
+      "kept": [
+        {
+          "text": "게임은 매우 어렵고 재미가 없으며, 이는 특히 초보자에게 더 심각한 문제를 초래합니다. \"Dying 50 times to a boss isn't fun and the issue is also they don't place respawn points right by the boss so you often have to run for a while to get to your destination. Just not rewarding and way too punishing. \" (review_id=213760925)",
+          "review_ids": [
+            "213760925"
+          ]
+        },
+        {
+          "text": "게임은 기술적으로 미숙하여 컨트롤러 문제와 렉이 자주 발생하여 게임을 즐기는데 방해가 됩니다. \"The game feels very raw technically. Constant controller issues and lag are very annoying and prevent you from concentrating and enjoying the game. \" (review_id=208716402)",
+          "review_ids": [
+            "208716402"
+          ]
+        },
+        {
+          "text": "게임은 반복적인 플레이가 지루하게 만들며, 보스와의 전투는 허무하게 느껴집니다. \"spend 30 seconds fighting to the boss, take 2 damage per hit, die, die three more times running back to the boss because it's just as hard to get back from the nearest bench\" (review_id=204360937)",
+          "review_ids": [
+            "204360937"
+          ]
+        }
+      ],
+      "removed": []
+    },
+    {
+      "prompt_version": "sum-v1",
+      "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+      "model": "qwen2.5:7b-instruct",
+      "evidence_ids": [
+        "203632061",
+        "203735998",
+        "204015877",
+        "203644758",
+        "214548043",
+        "205113685",
+        "205581658",
+        "205196049",
+        "203593456",
+        "203889597"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "error_code": null,
+          "latency_ms": 10695.5,
+          "input_tokens": 1428,
+          "output_tokens": 531
+        }
+      ],
+      "schema_ok": true,
+      "error_code": null,
+      "latency_ms": 10697.4,
+      "input_tokens": 1428,
+      "output_tokens": 531,
+      "scope": "ALL",
+      "scope_label": "전체 수집 기간",
+      "type": "T08",
+      "rank": 7,
+      "n": 79,
+      "candidates": 79,
+      "kept": [
+        {
+          "text": "스토리나 설정이 흥미롭지 않아 게임을 즐기지 못했습니다. \"was excited for a while because i absolutely love hollow knight. then upon playing i immediately realized i did not need more hollow knight because just hollow knight is enough\" (review_id=203632061)",
+          "review_ids": [
+            "203632061"
+          ]
+        },
+        {
+          "text": "스토리가 명확하지 않아 게임을 즐기지 못했습니다. \"Not compelling enough to struggle through the difficulty for a poorly executed and unnecessarily vague story line. If I’m going to rage, make a game worth raging for not an over bloated DLC of the first game. \" (review_id=205581658)",
+          "review_ids": [
+            "205581658"
+          ]
+        },
+        {
+          "text": "스토리와 설정이 기존 게임과 차별화되지 않았다고 불만을 제기했습니다. \"I don't like this game. I've loved HK but from the time I played it I never felt the desire to engage with anything related to this sequel until it's release because I've always felt (and still do) that it didn't need to exist. And now that I've played it I still think the same. \" (review_id=204015877)",
+          "review_ids": [
+            "204015877"
+          ]
+        }
+      ],
+      "removed": []
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_version": "sum-v1",
+  "prompt_sha256": "d394d11d4697aac4ae3809ba43c5296f105a98ef45ebc90bced2a1edbdccd907",
+  "options_override": {"num_predict": 1024, "num_ctx": 8192},
+  "k_evidence": 10,
+  "seed": 20261205,
+  "check_sample": 50,
+  "note": "모델·temperature·seed 는 9단계 고정값(config/llm_v1.json)을 그대로 쓰고 요약용 출력 길이만 늘린다"
+}

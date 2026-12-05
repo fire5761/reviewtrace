@@ -30,3 +30,6 @@ runs/
 # DuckDB 집계 DB (사람 검토 이력 포함, PC 에만)
 data/agg/*.duckdb
 data/agg/*.duckdb.wal
+
+# 인용 요약 원본(원문 구절 포함, PC 에만). 저장소에는 data/summary_public 만 올린다
+data/summary/
