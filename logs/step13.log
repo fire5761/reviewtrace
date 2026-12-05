@@ -1,0 +1,18 @@
+run_id=s13-20261204T213441Z · qwen2.5:7b-instruct · sum-v1 · Langfuse 켜짐
+요약 14개 · 후보 리뷰 5,430건 임베딩
+임베딩 91초 (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)
+    A T03 (n=244) 근거 10 · 남김 3 · 지움 0 [] · 16.6s
+    A T07 (n=130) 근거 10 · 남김 0 · 지움 3 ['quote_not_verbatim', 'quote_not_verbatim', 'quote_not_verbatim'] · 17.8s
+    A T06 (n=82) 근거 10 · 남김 3 · 지움 0 [] · 8.8s
+    A T02 (n=32) 근거 10 · 남김 1 · 지움 2 ['quote_not_verbatim', 'quote_not_verbatim'] · 13.4s
+    B T03 (n=206) 근거 10 · 남김 1 · 지움 2 ['quote_not_verbatim', 'quote_not_verbatim'] · 12.4s
+    B T06 (n=84) 근거 10 · 남김 2 · 지움 1 ['quote_not_verbatim'] · 13.0s
+    B T07 (n=84) 근거 10 · 남김 3 · 지움 0 [] · 11.6s
+  ALL T03 (n=4684) 근거 10 · 남김 3 · 지움 0 [] · 13.0s
+  ALL T07 (n=2043) 근거 10 · 남김 3 · 지움 0 [] · 10.7s
+  ALL T06 (n=1718) 근거 10 · 남김 3 · 지움 0 [] · 15.5s
+  ALL T02 (n=429) 근거 10 · 남김 3 · 지움 0 [] · 13.9s
+  ALL T04 (n=418) 근거 10 · 남김 3 · 지움 0 [] · 11.1s
+  ALL T01 (n=269) 근거 10 · 남김 3 · 지움 0 [] · 10.9s
+  ALL T08 (n=79) 근거 10 · 남김 3 · 지움 0 [] · 10.7s
+완료: 문장 42 · 남김 34 · 지움 8 (19.1%) · 검사 표본 34
