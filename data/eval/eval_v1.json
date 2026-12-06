@@ -1,0 +1,598 @@
+{
+  "generated_at": "2026-12-06T13:43:22+00:00",
+  "gold_sha256": "6065d41c8e7e674ce7715a378b3241b053ff681298bc4cee499da64dec598d2f",
+  "batch_run": "batch_s10-20261130T034124Z",
+  "n": 200,
+  "missing_predictions": [],
+  "judgeable_types": [
+    "T02",
+    "T03",
+    "T06",
+    "T07",
+    "T08"
+  ],
+  "verdict": {
+    "code": "stop",
+    "text": "H1 중단 기준 해당 → 축소·전환(유형 축소 또는 기준선 + 사람 검토)",
+    "llm": 0.3543,
+    "base_b": 0.3211,
+    "success_line": 0.75,
+    "stop_line": 0.3711
+  },
+  "eval": {
+    "A 키워드": {
+      "n": 200,
+      "judgeable_types": [
+        "T02",
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "not_judgeable": [
+        "T01",
+        "T04",
+        "T05",
+        "T09"
+      ],
+      "macro_f1": 0.38,
+      "macro_f1_all9": 0.2255,
+      "exact_match": 0.355,
+      "per_type": {
+        "T01": {
+          "support": 2,
+          "predicted": 4,
+          "tp": 0,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T02": {
+          "support": 6,
+          "predicted": 13,
+          "tp": 4,
+          "fp": 9,
+          "fn": 2,
+          "precision": 0.3077,
+          "recall": 0.6667,
+          "f1": 0.4211
+        },
+        "T03": {
+          "support": 131,
+          "predicted": 103,
+          "tp": 96,
+          "fp": 7,
+          "fn": 35,
+          "precision": 0.932,
+          "recall": 0.7328,
+          "f1": 0.8205
+        },
+        "T04": {
+          "support": 0,
+          "predicted": 12,
+          "tp": 0,
+          "fp": 12,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T05": {
+          "support": 0,
+          "predicted": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T06": {
+          "support": 12,
+          "predicted": 23,
+          "tp": 4,
+          "fp": 19,
+          "fn": 8,
+          "precision": 0.1739,
+          "recall": 0.3333,
+          "f1": 0.2286
+        },
+        "T07": {
+          "support": 21,
+          "predicted": 41,
+          "tp": 5,
+          "fp": 36,
+          "fn": 16,
+          "precision": 0.122,
+          "recall": 0.2381,
+          "f1": 0.1613
+        },
+        "T08": {
+          "support": 24,
+          "predicted": 43,
+          "tp": 9,
+          "fp": 34,
+          "fn": 15,
+          "precision": 0.2093,
+          "recall": 0.375,
+          "f1": 0.2687
+        },
+        "T09": {
+          "support": 3,
+          "predicted": 28,
+          "tp": 2,
+          "fp": 26,
+          "fn": 1,
+          "precision": 0.0714,
+          "recall": 0.6667,
+          "f1": 0.129
+        },
+        "T10": {
+          "support": 0,
+          "predicted": 3,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "B BERTopic": {
+      "n": 200,
+      "judgeable_types": [
+        "T02",
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "not_judgeable": [
+        "T01",
+        "T04",
+        "T05",
+        "T09"
+      ],
+      "macro_f1": 0.3211,
+      "macro_f1_all9": 0.1949,
+      "exact_match": 0.435,
+      "per_type": {
+        "T01": {
+          "support": 2,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T02": {
+          "support": 6,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T03": {
+          "support": 131,
+          "predicted": 158,
+          "tp": 117,
+          "fp": 41,
+          "fn": 14,
+          "precision": 0.7405,
+          "recall": 0.8931,
+          "f1": 0.8097
+        },
+        "T04": {
+          "support": 0,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T05": {
+          "support": 0,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T06": {
+          "support": 12,
+          "predicted": 8,
+          "tp": 1,
+          "fp": 7,
+          "fn": 11,
+          "precision": 0.125,
+          "recall": 0.0833,
+          "f1": 0.1
+        },
+        "T07": {
+          "support": 21,
+          "predicted": 14,
+          "tp": 5,
+          "fp": 9,
+          "fn": 16,
+          "precision": 0.3571,
+          "recall": 0.2381,
+          "f1": 0.2857
+        },
+        "T08": {
+          "support": 24,
+          "predicted": 15,
+          "tp": 8,
+          "fp": 7,
+          "fn": 16,
+          "precision": 0.5333,
+          "recall": 0.3333,
+          "f1": 0.4103
+        },
+        "T09": {
+          "support": 3,
+          "predicted": 24,
+          "tp": 2,
+          "fp": 22,
+          "fn": 1,
+          "precision": 0.0833,
+          "recall": 0.6667,
+          "f1": 0.1481
+        },
+        "T10": {
+          "support": 0,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "LLM": {
+      "n": 200,
+      "judgeable_types": [
+        "T02",
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "not_judgeable": [
+        "T01",
+        "T04",
+        "T05",
+        "T09"
+      ],
+      "macro_f1": 0.3543,
+      "macro_f1_all9": 0.2127,
+      "exact_match": 0.26,
+      "per_type": {
+        "T01": {
+          "support": 2,
+          "predicted": 12,
+          "tp": 1,
+          "fp": 11,
+          "fn": 1,
+          "precision": 0.0833,
+          "recall": 0.5,
+          "f1": 0.1429
+        },
+        "T02": {
+          "support": 6,
+          "predicted": 17,
+          "tp": 5,
+          "fp": 12,
+          "fn": 1,
+          "precision": 0.2941,
+          "recall": 0.8333,
+          "f1": 0.4348
+        },
+        "T03": {
+          "support": 131,
+          "predicted": 134,
+          "tp": 119,
+          "fp": 15,
+          "fn": 12,
+          "precision": 0.8881,
+          "recall": 0.9084,
+          "f1": 0.8981
+        },
+        "T04": {
+          "support": 0,
+          "predicted": 13,
+          "tp": 0,
+          "fp": 13,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T05": {
+          "support": 0,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T06": {
+          "support": 12,
+          "predicted": 47,
+          "tp": 1,
+          "fp": 46,
+          "fn": 11,
+          "precision": 0.0213,
+          "recall": 0.0833,
+          "f1": 0.0339
+        },
+        "T07": {
+          "support": 21,
+          "predicted": 63,
+          "tp": 11,
+          "fp": 52,
+          "fn": 10,
+          "precision": 0.1746,
+          "recall": 0.5238,
+          "f1": 0.2619
+        },
+        "T08": {
+          "support": 24,
+          "predicted": 4,
+          "tp": 2,
+          "fp": 2,
+          "fn": 22,
+          "precision": 0.5,
+          "recall": 0.0833,
+          "f1": 0.1429
+        },
+        "T09": {
+          "support": 3,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T10": {
+          "support": 0,
+          "predicted": 5,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    }
+  },
+  "diffs": {
+    "LLM − B": {
+      "diff": 0.0332,
+      "ci95": [
+        -0.0722,
+        0.1458
+      ],
+      "n_boot": 2000,
+      "seed": 0
+    },
+    "LLM − A": {
+      "diff": -0.0257,
+      "ci95": [
+        -0.1104,
+        0.067
+      ],
+      "n_boot": 2000,
+      "seed": 0
+    },
+    "A − B": {
+      "diff": 0.0589,
+      "ci95": [
+        -0.0352,
+        0.1498
+      ],
+      "n_boot": 2000,
+      "seed": 0
+    }
+  },
+  "by_status": {
+    "auto_confirmed": {
+      "n": 125,
+      "exact_match": 0.272,
+      "macro_f1": 0.3333
+    },
+    "pending_review": {
+      "n": 73,
+      "exact_match": 0.2466,
+      "macro_f1": 0.3697
+    },
+    "failed": {
+      "n": 2,
+      "exact_match": 0.0,
+      "macro_f1": 0.0
+    }
+  },
+  "status_counts": {
+    "pending_review": 73,
+    "auto_confirmed": 125,
+    "failed": 2
+  },
+  "top3": {
+    "A": {
+      "n": 100,
+      "gold": [
+        "T03",
+        "T08",
+        "T07"
+      ],
+      "llm_all": [
+        "T03",
+        "T07",
+        "T06"
+      ],
+      "llm_confirmed": [
+        "T03",
+        "T07",
+        "T06"
+      ],
+      "gold_counts": {
+        "T01": 2,
+        "T02": 3,
+        "T03": 66,
+        "T06": 4,
+        "T07": 12,
+        "T08": 15
+      },
+      "llm_all_counts": {
+        "T01": 4,
+        "T02": 9,
+        "T03": 65,
+        "T04": 7,
+        "T06": 20,
+        "T07": 35,
+        "T10": 3
+      },
+      "llm_confirmed_counts": {
+        "T01": 3,
+        "T02": 7,
+        "T03": 44,
+        "T04": 5,
+        "T06": 10,
+        "T07": 27
+      }
+    },
+    "B": {
+      "n": 100,
+      "gold": [
+        "T03",
+        "T07",
+        "T08"
+      ],
+      "llm_all": [
+        "T03",
+        "T07",
+        "T06"
+      ],
+      "llm_confirmed": [
+        "T03",
+        "T07",
+        "T06"
+      ],
+      "gold_counts": {
+        "T02": 3,
+        "T03": 65,
+        "T06": 8,
+        "T07": 9,
+        "T08": 9,
+        "T09": 3
+      },
+      "llm_all_counts": {
+        "T01": 8,
+        "T02": 8,
+        "T03": 69,
+        "T04": 6,
+        "T06": 27,
+        "T07": 28,
+        "T08": 4,
+        "T10": 2
+      },
+      "llm_confirmed_counts": {
+        "T01": 4,
+        "T02": 3,
+        "T03": 45,
+        "T04": 3,
+        "T06": 17,
+        "T07": 18,
+        "T10": 1
+      }
+    }
+  },
+  "reference_gold": {
+    "v0.1 첫 라벨": {
+      "judgeable": [
+        "T02",
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "A 키워드": 0.3729,
+      "B BERTopic": 0.2771,
+      "LLM": 0.309
+    },
+    "v0.1 긴 리뷰 재확인 반영": {
+      "judgeable": [
+        "T02",
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "A 키워드": 0.3821,
+      "B BERTopic": 0.3092,
+      "LLM": 0.3182
+    }
+  },
+  "citation_check": {
+    "checked": 34,
+    "faithful": 28,
+    "rate": 0.8235,
+    "target": 0.95,
+    "met": false,
+    "planned_sample": 50,
+    "fast_under_sec": 3.0,
+    "fast_n": 7,
+    "fast_faithful": 7,
+    "rate_excluding_fast": 0.7778,
+    "unfaithful": [
+      {
+        "sid": "ALL-T04-2",
+        "type": "T04",
+        "note": "과금방식이라는 말이 왜 들어가는지 모르겠음"
+      },
+      {
+        "sid": "A-T06-3",
+        "type": "T06",
+        "note": "UI가 어렵다는 말은 없음"
+      },
+      {
+        "sid": "A-T06-2",
+        "type": "T06",
+        "note": "조작, UI에 대한 언급이 없음"
+      },
+      {
+        "sid": "ALL-T02-3",
+        "type": "T02",
+        "note": "버그에 관한 내용은 언급없음"
+      },
+      {
+        "sid": "ALL-T08-1",
+        "type": "T08",
+        "note": "인용구절 이외의 문장에는 스토리가 들어가지만, 인용구절에는 스토리 언급이 없음"
+      },
+      {
+        "sid": "ALL-T02-1",
+        "type": "T02",
+        "note": "디자인에 관련된 언급은 없음"
+      }
+    ]
+  }
+}

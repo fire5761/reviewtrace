@@ -1,0 +1,2 @@
+H1: H1 중단 기준 해당 → 축소·전환(유형 축소 또는 기준선 + 사람 검토) · LLM 0.354 · A 0.380 · B 0.321 · 판정 유형 T02,T03,T06,T07,T08
+완료: data/eval/eval_v1.json, docs/eval_report_v1.md
