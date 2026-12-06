@@ -188,7 +188,7 @@ def write_report(o):
     c = o["citation_check"]
     if c:
         L += ["## 6. 인용 충실도 (13단계 사람 검사)", "",
-              f"화면 문장 {c['checked']}개 중 {c['faithful']}개 충실({c['rate']:.1%}), 목표 95% {'달성' if c['met'] else '미달'}. "
+              f"화면 문장 {c['checked']}개 중 {c['faithful']}개 충실({c['faithful'] / c['checked']:.1%}), 목표 95% {'달성' if c['met'] else '미달'}. "
               f"{c['fast_under_sec']:.0f}초 안에 판정한 {c['fast_n']}개를 빼면 {c['rate_excluding_fast']:.1%}. 계획 표본 {c['planned_sample']}개보다 적다.", ""]
     L += ["## 7. 한계", "",
           "- 정답은 1인 라벨이고, 개발셋 자기 일치도(κ)가 4개 유형에서 0.6 미만이었다(11단계). 정의서 v0.2로 고쳐 재확인했다.",
