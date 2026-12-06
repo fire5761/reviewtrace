@@ -1,0 +1,127 @@
+{
+  "experiment": "ab-confirmed-view-v1",
+  "offline": [
+    {
+      "bundle": "A",
+      "gold_top3_test": [
+        "T03",
+        "T08",
+        "T07"
+      ],
+      "screen_A": {
+        "top3": [
+          "T03",
+          "T06",
+          "T07"
+        ],
+        "shows_conclusion": true,
+        "correct": false
+      },
+      "screen_B": {
+        "top3": [
+          "T03",
+          "T06",
+          "T07"
+        ],
+        "badge": "순위 확정",
+        "shows_conclusion": true,
+        "correct": false,
+        "pending_to_confirm": 216,
+        "review_hours": 1.4
+      },
+      "llm_test_all": [
+        "T03",
+        "T07",
+        "T06"
+      ],
+      "llm_test_confirmed": [
+        "T03",
+        "T07",
+        "T06"
+      ],
+      "keyword_test": [
+        "T03",
+        "T07",
+        "T08"
+      ],
+      "keyword_correct": true
+    },
+    {
+      "bundle": "B",
+      "gold_top3_test": [
+        "T03",
+        "T07",
+        "T08"
+      ],
+      "screen_A": {
+        "top3": [
+          "T03",
+          "T06",
+          "T07"
+        ],
+        "shows_conclusion": true,
+        "correct": false
+      },
+      "screen_B": {
+        "top3": [
+          "T03",
+          "T06",
+          "T07"
+        ],
+        "badge": "순위 확정",
+        "shows_conclusion": true,
+        "correct": false,
+        "pending_to_confirm": 159,
+        "review_hours": 1.1
+      },
+      "llm_test_all": [
+        "T03",
+        "T07",
+        "T06"
+      ],
+      "llm_test_confirmed": [
+        "T03",
+        "T07",
+        "T06"
+      ],
+      "keyword_test": [
+        "T03",
+        "T08",
+        "T07"
+      ],
+      "keyword_correct": true
+    }
+  ],
+  "wrong_conclusion_shown": {
+    "A": 2,
+    "B": 2
+  },
+  "held_by_badge_B": 0,
+  "online_sim": {
+    "sample_size_per_arm": 388,
+    "accounts": 776,
+    "arms": {
+      "A": 380,
+      "B": 396
+    },
+    "sticky": true,
+    "srm": {
+      "n_a": 380,
+      "n_b": 396,
+      "chi2": 0.3299,
+      "p": 0.56572,
+      "srm": false
+    },
+    "srm_example_56_44": {
+      "n_a": 434,
+      "n_b": 342,
+      "chi2": 10.9072,
+      "p": 0.000958,
+      "srm": true
+    },
+    "small_20": {
+      "A": 10,
+      "B": 10
+    }
+  }
+}
