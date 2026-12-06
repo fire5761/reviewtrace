@@ -155,7 +155,11 @@ def write_report(o):
          f"- 시험셋 {o['n']}건(묶음 A·B 각 100) · 정답: 정의서 v0.2 로 확정(sha256 {o['gold_sha256'][:12]}) · 시험셋 LLM 평가 1회",
          f"- 판정 가능 유형(지지도 ≥5): {', '.join(f'{t} {names[t]}' for t in o['judgeable_types'])}. 기타(T10)는 평균에서 뺀다.",
          f"- LLM 예측: 10단계 배치 {o['batch_run'].replace('batch_', '')}(9단계 고정 qwen2.5:7b-instruct · cls-v2 · 정의서 v0.1 프롬프트)의 시험셋 리뷰 예측. 분류실패는 빈 예측.",
-         "- 기준선 A·B: 8단계에 고정한 예측을 새 정답으로 다시 채점했다(예측은 그대로).", "",
+         "- 기준선 A·B: 8단계에 고정한 예측을 새 정답으로 다시 채점했다(예측은 그대로).", ""]
+    dec = ROOT / "docs" / "eval_decision_v1.md"
+    if dec.exists():
+        L += [dec.read_text(encoding="utf-8").strip(), ""]
+    L += [
          "## 1. 세 방법 비교", "", "| 방법 | macro-F1 | 9개 평균(참고) | 완전 일치 |", "|---|---|---|---|"]
     for k, e in ev.items():
         L.append(f"| {k} | **{e['macro_f1']:.3f}** | {e['macro_f1_all9']:.3f} | {e['exact_match']:.3f} |")
