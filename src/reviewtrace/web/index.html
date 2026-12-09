@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReviewTrace</title>
+<style>
+:root{
+  --navy:#102747; --ink:#1b2430; --muted:#536174; --line:#dde2ea; --bg:#f6f7f9; --card:#fff;
+  --blue:#2f6fde; --blue-soft:#e7effd; --red:#c8423b; --red-soft:#fbeaea; --amber:#a86a00; --amber-soft:#fdf3df;
+  --green:#1f8a5b; --green-soft:#e3f4ec; --grey:#c9d1dc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header .logo{font-weight:700;font-size:20px}
+header .logo span{font-weight:400;opacity:.75;font-size:14px;margin-left:10px}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 14px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:#fff;color:var(--navy);font-weight:700}
+.filters{display:flex;gap:12px;flex-wrap:wrap;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line);align-items:center}
+.filters label{font-size:13.5px;color:var(--muted)}
+select,input[type=date]{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--navy);color:#fff;font-weight:600}
+.batch{margin-left:auto;font-size:13.5px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px}
+.dot.wait{background:var(--amber)} .dot.bad{background:var(--red)} .dot.none{background:var(--grey)}
+main{max-width:1240px;margin:0 auto;padding:18px 24px 48px}
+.screen{display:none}.screen.on{display:block}
+h2{font-size:20px;margin:0 0 4px;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.grid{display:grid;gap:14px}.k4{grid-template-columns:repeat(4,1fr)}.c2{grid-template-columns:1.6fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 10px;font-size:15.5px;color:var(--navy)}
+.kpi .v{font-size:26px;font-weight:700;color:var(--navy)} .kpi .l{color:var(--muted);font-size:13.5px}
+.alert{border-radius:8px;padding:11px 14px;margin-bottom:12px;font-size:14.5px}
+.alert.warn{background:var(--red-soft);border:1px solid #f1c9c6}
+.alert.info{background:var(--blue-soft);border:1px solid #cddcf8}
+.alert.amb{background:var(--amber-soft);border:1px solid #f0dcb0}
+.badge{display:inline-block;font-weight:700;border-radius:6px;padding:3px 10px;font-size:15px}
+.badge.ok{background:var(--green-soft);color:var(--green)} .badge.no{background:var(--amber-soft);color:var(--amber)}
+.pill{display:inline-block;border-radius:12px;padding:1px 9px;font-size:13px;margin:1px 3px 1px 0;border:1px solid var(--line);background:#fff}
+.pill.kw{background:#eef1f5} .pill.llm{background:var(--blue-soft);border-color:#cddcf8} .pill.hum{background:var(--green-soft);border-color:#bfe3d0}
+.st{font-size:12.5px;font-weight:600;border-radius:5px;padding:1px 7px}
+.st.pending_review{background:var(--amber-soft);color:var(--amber)} .st.human_confirmed,.st.human_corrected{background:var(--green-soft);color:var(--green)} .st.on_hold{background:#eceff3;color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.bar{height:16px;border-radius:3px;background:var(--navy);min-width:2px}
+.bar.prov{background:var(--grey)}
+.bar.short{background:repeating-linear-gradient(45deg,#8fa3bf 0 5px,#dfe6ef 5px 10px)}
+.barcell{width:30%}
+.muted{color:var(--muted)} .small{font-size:13px}
+a.link,button.link{color:var(--blue);background:none;border:0;padding:0;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline}
+.rv{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px;margin-bottom:10px}
+.rv .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:6px}
+.rv .text{white-space:pre-wrap;word-break:break-word;font-size:15px;max-height:7.8em;overflow:hidden;position:relative}
+.rv .text.open{max-height:none}
+.rv .text.clamped:not(.open){cursor:pointer}
+.rv .text.clamped:not(.open)::after{content:"… 눌러서 펼치기";position:absolute;right:0;bottom:0;padding-left:60px;color:var(--blue);font-size:13px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 45%)}
+.rv .row{margin-top:8px;font-size:14px}
+.quote{background:#f4f7fc;border-left:3px solid var(--blue);padding:4px 8px;margin-top:4px;font-size:14px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:14px;border-radius:7px;padding:6px 13px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.ok{background:var(--green);color:#fff;border-color:var(--green)}
+.types{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.types label{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:13.5px;cursor:pointer;background:#fafbfc}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 12px;cursor:pointer}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.log li{font-size:13.5px;margin-bottom:4px}
+textarea{width:100%;min-height:130px;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:8px}
+details summary{cursor:pointer;color:var(--navy);font-weight:600}
+.delta{background:var(--green-soft);border:1px solid #bfe3d0;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:14.5px}
+.err{color:var(--red)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ReviewTrace<span>Steam 비추천 리뷰 불만 유형 분석 · 기준선 + 사람 검토</span></div>
+  <nav>
+    <button data-s="dash" class="on">① 불만 현황</button>
+    <button data-s="evi">② 근거 상세</button>
+    <button data-s="queue">③ 검토 큐</button>
+    <button data-s="try">새 리뷰 넣어 보기</button>
+  </nav>
+</header>
+<div class="filters">
+  <label>게임 <select id="game"></select></label>
+  <span class="seg" id="periodSeg"></span>
+  <label id="rangeBox">직접 입력 <input type="date" id="start"> – <input type="date" id="end"></label>
+  <span class="batch" id="batchLine"><span class="dot none"></span>배치 상태 확인 중</span>
+</div>
+<main>
+  <div id="banner"></div>
+
+  <section class="screen on" id="s-dash">
+    <h2>① 불만 현황</h2>
+    <p class="sub" id="basis"></p>
+    <div class="grid k4" id="kpis"></div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card">
+        <h3>불만 유형별 리뷰 수</h3>
+        <p class="small muted" style="margin:0 0 8px">짙은 막대 = 사람이 검토한 리뷰(순위 근거) · 회색 막대 = 키워드 잠정 라벨(사람 검토 전) · 줄무늬 = 표본 부족(n&lt;30, 순위 제외)</p>
+        <table><thead><tr><th>유형</th><th class="barcell">사람 검토 기준</th><th>잠정(키워드)</th><th>검토대기</th><th></th></tr></thead><tbody id="typeRows"></tbody></table>
+        <p class="small" id="otherWarn"></p>
+      </div>
+      <div class="card">
+        <h3>순위 안정성</h3>
+        <div id="badgeBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-evi">
+    <h2>② 근거 상세</h2>
+    <p class="sub">고른 유형의 근거 리뷰 목록입니다. 사람이 검토한 리뷰를 먼저 보여 주고, LLM 라벨과 근거 구절은 참고로만 표시합니다.</p>
+    <div class="chips" id="typeChips"></div>
+    <div id="eviHead" class="small muted"></div>
+    <div id="eviList"></div>
+    <button class="btn" id="eviMore" style="display:none">더 보기</button>
+    <div class="card" style="margin-top:16px">
+      <details id="sumBox"><summary>참고: LLM 인용 요약 (보조 자료)</summary><div id="sumBody" style="margin-top:10px"></div></details>
+    </div>
+  </section>
+
+  <section class="screen" id="s-queue">
+    <h2>③ 검토 큐</h2>
+    <p class="sub" id="queueHead"></p>
+    <div id="deltaBox"></div>
+    <div class="grid c2">
+      <div><div id="queueList"></div><button class="btn" id="queueMore" style="display:none">더 보기</button></div>
+      <div class="card"><h3>변경 기록</h3><ul class="log" id="events"></ul></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-try">
+    <h2>새 리뷰 넣어 보기</h2>
+    <p class="sub">리뷰 한 건을 넣으면 키워드 잠정 라벨과 LLM 참고 라벨을 함께 보여 줍니다. 집계에는 넣지 않습니다.</p>
+    <div class="card">
+      <textarea id="tryText" placeholder="비추천 리뷰 본문 (10–6000자)"></textarea>
+      <div class="btns"><label class="small"><input type="checkbox" id="tryLlm" checked> LLM 참고 라벨도 받기 (로컬 Ollama)</label>
+        <button class="btn pri" id="tryBtn">분류해 보기</button><span class="small muted" id="tryWait"></span></div>
+    </div>
+    <div id="tryOut" style="margin-top:14px"></div>
+  </section>
+</main>
+
+<script>
+const S = {game: null, period: "A", start: "", end: "", types: {}, games: [], minN: 30, eviType: "T03",
+           eviOffset: 0, qOffset: 0, screen: "dash", llm: false};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n) => Number(n).toLocaleString("ko-KR");
+const pct = (x) => (x * 100).toFixed(1) + "%";
+const tname = (t) => `${t} ${S.types[t] || ""}`;
+const when = (iso) => iso ? new Date(iso).toLocaleString("ko-KR", {month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit"}) : "—";
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(body?.error?.message || r.statusText), {body, status: r.status});
+  return body;
+}
+function scopeQS() {
+  const q = new URLSearchParams({game: S.game});
+  if (S.period === "RANGE") { if (S.start) q.set("start", S.start); if (S.end) q.set("end", S.end); }
+  else q.set("period", S.period);
+  return q;
+}
+function scopeBody() {
+  const b = {game: S.game};
+  if (S.period === "RANGE") { if (S.start) b.start = S.start; if (S.end) b.end = S.end; } else b.period = S.period;
+  return b;
+}
+
+async function init() {
+  const g = await api("/api/games");
+  S.games = g.games; S.types = g.types; S.minN = g.min_n; S.llm = g.llm;
+  $("game").innerHTML = S.games.map((x) => `<option value="${esc(x.key)}">${esc(x.name)}</option>`).join("");
+  S.game = S.games[0].key;
+  $("game").onchange = () => { S.game = $("game").value; buildPeriods(); refresh(); };
+  $("start").onchange = () => { S.start = $("start").value; S.period = "RANGE"; buildPeriods(); refresh(); };
+  $("end").onchange = () => { S.end = $("end").value; S.period = "RANGE"; buildPeriods(); refresh(); };
+  document.querySelectorAll("nav button").forEach((b) => b.onclick = () => show(b.dataset.s));
+  $("tryLlm").checked = S.llm; $("tryLlm").disabled = !S.llm;
+  $("tryBtn").onclick = doTry;
+  $("eviMore").onclick = () => { S.eviOffset += 10; loadEvidence(true); };
+  $("queueMore").onclick = () => { S.qOffset += 10; loadQueue(true); };
+  buildPeriods(); refresh();
+  setInterval(pollBatch, 3000);
+}
+function buildPeriods() {
+  const g = S.games.find((x) => x.key === S.game);
+  const ps = Object.entries(g.periods || {});
+  if (!ps.length && ["A", "B"].includes(S.period)) S.period = "ALL";
+  const opts = ps.map(([k, [a, b]]) => [k, `묶음 ${k} (${a.slice(5)}–${b.slice(5)})`]).concat([["ALL", "전체"]]);
+  $("periodSeg").innerHTML = opts.map(([k, l]) => `<button data-p="${k}" class="${S.period === k ? "on" : ""}">${esc(l)}</button>`).join("");
+  $("periodSeg").querySelectorAll("button").forEach((b) => b.onclick = () => { S.period = b.dataset.p; S.start = S.end = ""; $("start").value = $("end").value = ""; buildPeriods(); refresh(); });
+}
+function markClamped() {
+  document.querySelectorAll(".rv .text").forEach((el) => el.classList.toggle("clamped", el.scrollHeight > el.clientHeight + 2));
+}
+function show(s) {
+  S.screen = s;
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.s === s));
+  document.querySelectorAll(".screen").forEach((x) => x.classList.toggle("on", x.id === "s-" + s));
+  refresh();
+}
+function refresh() {
+  if (S.screen === "dash") loadDash();
+  if (S.screen === "evi") { S.eviOffset = 0; loadEvidence(false); loadSummary(); }
+  if (S.screen === "queue") { S.qOffset = 0; loadQueue(false); loadEvents(); }
+  if (S.screen === "try") $("banner").innerHTML = "";
+}
+
+function renderBatch(b) {
+  const last = b.last_success ? `마지막 성공 배치 ${when(b.last_success.finished_at)} · ${fmt(b.last_success.rows)}건` : "성공한 배치 없음";
+  const cls = {"정상": "", "대기": "wait", "장애": "bad", "결과 없음": "none"}[b.state] ?? "none";
+  $("batchLine").innerHTML = `<span class="dot ${cls}"></span>${esc(b.state)} · ${esc(last)}`;
+  let html = "";
+  const prev = b.last_success ? "아래 수치는 직전 성공 결과입니다." : "아직 성공한 결과가 없어 표시할 수치가 없습니다.";
+  if (b.state === "대기") html = `<div class="alert amb"><b>대기 · 배치 진행 중 ${b.progress}% (${fmt(b.done)}/${fmt(b.total)})</b> — ${prev} 배치가 끝나면 수치와 배치 시각이 바뀝니다.</div>`;
+  if (b.state === "장애") html = `<div class="alert warn"><b>장애 · 배치 실패 ${esc(b.error_code)} (${when(b.failed_at)})</b> — ${fmt(b.done)}/${fmt(b.total)}건까지 저장했습니다. ${prev}<br><span class="small">다음 행동: ${esc(b.next_action)}</span></div>`;
+  if (b.state === "결과 없음") html = `<div class="alert info"><b>아직 성공한 배치 결과가 없습니다.</b> 배치를 실행하면 결과가 나타납니다.</div>`;
+  $("banner").innerHTML = S.screen === "try" ? "" : html;
+}
+let lastBatchKey = "";
+async function pollBatch() {
+  try {
+    const h = await api("/health");
+    const key = JSON.stringify(h.games[S.game]);
+    if (key !== lastBatchKey) {
+      const first = lastBatchKey === ""; lastBatchKey = key;
+      if (!first && S.screen === "dash") loadDash(); else if (S.screen !== "try") renderBatch(h.games[S.game].batch);
+    }
+  } catch (e) {}
+}
+
+async function loadDash() {
+  let d;
+  try { d = await api("/api/dashboard?" + scopeQS()); }
+  catch (e) {
+    if (e.body?.error?.code === "no_result_yet") {
+      const h = await api("/health").catch(() => null);
+      renderBatch(h ? h.games[S.game].batch : {state: "결과 없음"});
+      $("kpis").innerHTML = ""; $("typeRows").innerHTML = ""; $("badgeBox").innerHTML = ""; return;
+    }
+    throw e;
+  }
+  renderBatch(d.batch);
+  $("basis").textContent = d.basis;
+  const st = d.status, un = d.badge.unresolved;
+  $("kpis").innerHTML = [
+    ["분석 대상 비추천", fmt(d.total), "이 기간 전체"],
+    ["사람 검토 완료", fmt(d.human_reviewed), "사람확정 + 사람수정 (순위 근거)"],
+    ["검토대기 (잠정)", fmt(st.pending_review || 0), d.total ? pct((st.pending_review || 0) / d.total) + " · 키워드 라벨" : ""],
+    ["보류 · 분류실패", `${fmt(st.on_hold || 0)} · ${fmt(st.failed || 0)}`, "확정 기준에서 제외"],
+  ].map(([l, v, s]) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="small muted">${esc(s)}</div></div>`).join("");
+  const max = Math.max(1, ...d.types.map((t) => t.confirmed)), pmax = Math.max(1, ...d.types.map((t) => t.provisional));
+  $("typeRows").innerHTML = d.types.map((t) => {
+    const short = t.type !== "T10" && t.confirmed > 0 && t.confirmed < d.min_n;
+    const bar = t.confirmed ? `<div class="bar ${short ? "short" : ""}" style="width:${Math.max(3, 100 * t.confirmed / max)}%"></div>` : "";
+    const lab = t.type === "T10" ? "기타 · 순위 제외" : short ? `표본 부족 n=${t.confirmed}` : t.confirmed ? `${fmt(t.confirmed)}건 (${pct(t.confirmed_rate)})` : "사람 검토 없음";
+    return `<tr><td>${esc(tname(t.type))}</td><td class="barcell">${bar}<span class="small ${short ? "muted" : ""}">${lab}</span></td>
+      <td><div class="bar prov" style="width:${Math.max(2, 90 * t.provisional / pmax)}px;display:inline-block;vertical-align:middle"></div> <span class="small muted">${fmt(t.provisional)} (${pct(t.provisional_rate)})</span></td>
+      <td class="small">${fmt(t.pending)}</td>
+      <td><button class="link" onclick="S.eviType='${t.type}';show('evi')">근거 보기</button></td></tr>`;
+  }).join("");
+  $("otherWarn").innerHTML = d.other_warning ? `<span class="err">⚠ ${esc(d.other_warning)}</span>` : "";
+  const b = d.badge;
+  const cr = d.confirmed_ranked.slice(0, 3).map(([t, n]) => `${tname(t)} ${fmt(n)}`).join(", ") || "없음 (30건 이상 유형 없음)";
+  const pr = d.provisional_ranked.map(([t, n]) => `${tname(t)} ${fmt(n)}`).join(", ") || "없음";
+  $("badgeBox").innerHTML = `<span class="badge ${b.stable ? "ok" : "no"}">${esc(b.label)}</span>
+    <p style="margin:10px 0 6px"><b>${esc(d.conclusion)}</b></p>
+    <p class="small muted" style="margin:0 0 10px">미반영(검토대기·보류·분류실패) ${fmt(un.n)}건, 분석 대상의 ${un.share == null ? "—" : pct(un.share)}</p>
+    <table><tr><th>사람 검토 기준 상위 3</th></tr><tr><td>${cr}</td></tr><tr><th>잠정(키워드, 사람 검토 전) 상위 3</th></tr><tr><td class="muted">${pr}</td></tr></table>
+    <p class="small muted">각 집계에서 n≥${d.min_n} 유형만 순위에 올리고, 두 집계의 상위 3 구성이 같고 3·4위 동률이 아닐 때만 "순위 확정"입니다. 잠정 라벨은 검토 우선순위를 정하는 데만 씁니다.</p>`;
+}
+
+function reviewCard(it, withActions) {
+  const kw = it.keyword_labels.length ? it.keyword_labels.map((t) => {
+    const terms = it.keyword_terms[t] ? ` <span class="muted">(${esc(it.keyword_terms[t].join(", "))})</span>` : "";
+    return `<span class="pill kw">${esc(tname(t))}${terms}</span>`; }).join("") : `<span class="muted">걸린 낱말 없음 (빈 라벨)</span>`;
+  const llm = it.llm_labels.length || it.llm_status ? `${it.llm_labels.map((t) => `<span class="pill llm">${esc(tname(t))}</span>`).join("") || '<span class="muted">불만 유형 없음</span>'}
+     ${it.llm_evidence ? `<div class="quote">“${esc(it.llm_evidence)}” <span class="small ${it.llm_evidence_ok ? "" : "err"}">${it.llm_evidence_ok ? "원문 일치" : "원문 불일치"}</span></div>` : ""}` : `<span class="muted">참고 라벨 없음</span>`;
+  const hum = ["human_confirmed", "human_corrected"].includes(it.status)
+    ? `<div class="row"><b>사람 검토 라벨</b> ${it.labels.map((t) => `<span class="pill hum">${esc(tname(t))}</span>`).join("") || '<span class="muted">불만 유형 없음</span>'}</div>` : "";
+  const acts = withActions ? `<div class="btns" id="act-${it.review_id}">
+      <button class="btn ok" onclick="act('${it.review_id}','human_confirmed')">사람확정</button>
+      <button class="btn" onclick="openFix('${it.review_id}')">사람수정…</button>
+      <button class="btn" onclick="act('${it.review_id}','on_hold')">보류</button></div>
+      <div id="fix-${it.review_id}" style="display:none"><div class="types">${Object.keys(S.types).map((t) =>
+        `<label><input type="checkbox" value="${t}" ${it.keyword_labels.includes(t) ? "checked" : ""}> ${esc(tname(t))}</label>`).join("")}</div>
+        <div class="btns"><button class="btn pri" onclick="saveFix('${it.review_id}')">수정 저장</button><span class="small muted">아무것도 고르지 않으면 '불만 유형 없음'으로 저장합니다</span></div></div>` : "";
+  return `<div class="rv" id="rv-${it.review_id}"><div class="meta"><span class="st ${it.status}">${esc(it.status_ko)}</span><span>#${esc(it.review_id)}</span><span>${esc(it.day)}</span><span>${it.language === "koreana" ? "한국어" : "영어"}</span></div>
+    <div class="text" onclick="this.classList.toggle('open')" title="눌러서 펼치기">${esc(it.text) || '<span class="muted">원문 없음</span>'}</div>
+    ${hum}<div class="row"><b>키워드 잠정</b> ${kw}</div><div class="row"><b>LLM 참고</b> ${llm}</div>${acts}</div>`;
+}
+
+async function loadEvidence(append) {
+  $("typeChips").innerHTML = Object.keys(S.types).map((t) => `<button class="${t === S.eviType ? "on" : ""}" data-t="${t}">${esc(tname(t))}</button>`).join("");
+  $("typeChips").querySelectorAll("button").forEach((b) => b.onclick = () => { S.eviType = b.dataset.t; S.eviOffset = 0; loadEvidence(false); loadSummary(); });
+  const q = scopeQS(); q.set("type", S.eviType); q.set("limit", 10); q.set("offset", S.eviOffset);
+  try {
+    const d = await api("/api/evidence?" + q);
+    $("eviHead").textContent = `${tname(S.eviType)} 라벨이 붙은 리뷰 ${fmt(d.total)}건 (사람 검토 라벨이 있으면 그것을, 없으면 키워드 잠정 라벨 기준)`;
+    $("eviList").innerHTML = (append ? $("eviList").innerHTML : "") + d.items.map((it) => reviewCard(it, false)).join("");
+    $("eviMore").style.display = S.eviOffset + 10 < d.total ? "" : "none";
+    markClamped();
+  } catch (e) { $("eviList").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+async function loadSummary() {
+  const per = S.period === "RANGE" ? "ALL" : S.period;
+  const d = await api(`/api/summary?game=${S.game}&period=${per}&type=${S.eviType}`);
+  if (!d.available) { $("sumBody").innerHTML = `<p class="muted small">${esc(d.reason)}</p>`; return; }
+  const c = d.check;
+  const head = `<div class="alert amb small"><b>사람 검사 충실도 ${pct(c.rate)} (${c.faithful}/${c.checked}) · 목표 ${pct(c.target)} 미달</b> — 자동 인용 검증에서 ${c.removed}/${c.generated}문장을 지웠습니다. ${esc(d.note)}</div>`;
+  $("sumBody").innerHTML = head + (d.items.length ? d.items.map((s) => `<p class="small"><b>${esc(tname(s.type))}</b> · 근거 후보 ${fmt(s.basis_n)}건 · 제거된 문장 ${s.removed_n}개</p><ul>${s.kept.map((k) =>
+    `<li>${esc(k.text)} <span class="muted small">[${k.review_ids.map((r) => "#" + esc(r)).join(" ")}]</span></li>`).join("")}</ul>`).join("") : `<p class="muted small">이 기간·유형의 요약이 없습니다.</p>`);
+}
+
+async function loadQueue(append) {
+  const q = scopeQS(); q.set("limit", 10); q.set("offset", S.qOffset);
+  try {
+    const d = await api("/api/queue?" + q);
+    $("queueHead").textContent = `고른 기간의 검토대기 ${fmt(d.total)}건입니다. 키워드가 하나도 안 걸린 리뷰를 먼저 보여 줍니다. 사람확정·사람수정은 순위 근거(확정 기준)에 들어가고, 보류는 확정 기준에서 빠집니다.`;
+    $("queueList").innerHTML = (append ? $("queueList").innerHTML : "") + d.items.map((it) => reviewCard(it, true)).join("");
+    $("queueMore").style.display = S.qOffset + 10 < d.total ? "" : "none";
+    markClamped();
+  } catch (e) { $("queueList").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+async function loadEvents() {
+  const ev = await api(`/api/events?game=${S.game}&limit=8`).catch(() => []);
+  const ko = {human_confirmed: "사람확정", human_corrected: "사람수정", on_hold: "보류"};
+  $("events").innerHTML = ev.map((e) => `<li><b>${ko[e.action] || esc(e.action)}</b> #${esc(e.review_id)} · ${esc(e.worker)} · ${when(e.at)}<br>
+    <span class="muted">이전 ${esc(e.prev_status)} [${esc(e.prev_labels || "없음")}]${e.labels != null ? " → [" + esc(e.labels || "없음") + "]" : ""}</span></li>`).join("") || '<li class="muted">기록 없음</li>';
+}
+function openFix(id) { const f = $("fix-" + id); f.style.display = f.style.display === "none" ? "" : "none"; }
+async function saveFix(id) {
+  const labels = [...$("fix-" + id).querySelectorAll("input:checked")].map((x) => x.value);
+  await act(id, "human_corrected", labels);
+}
+async function act(id, action, labels) {
+  const body = {...scopeBody(), review_id: id, action};
+  if (labels) body.labels = labels;
+  try {
+    const r = await api("/api/review", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const ko = {pending_review: "검토대기", human_confirmed: "사람확정", human_corrected: "사람수정", on_hold: "보류"};
+    const ds = Object.entries(r.delta_status).map(([k, v]) => `${ko[k] || k} ${v > 0 ? "+" : ""}${v}`).join(", ");
+    const dt = r.delta_types.map((x) => `${tname(x.type)}: 확정 기준 ${x.confirmed >= 0 ? "+" : ""}${x.confirmed}, 잠정 ${x.provisional >= 0 ? "+" : ""}${x.provisional}, 검토대기 ${x.pending >= 0 ? "+" : ""}${x.pending}`).join("<br>");
+    $("deltaBox").innerHTML = `<div class="delta"><b>#${esc(id)} ${ko[action]} 저장 → 집계 갱신</b><br>${esc(ds)}<br>${dt || "유형별 건수 변화 없음"}<br>배지: ${esc(r.badge_before)} → <b>${esc(r.badge_after)}</b></div>`;
+    const card = $("rv-" + id); if (card) card.remove();
+    loadEvents();
+  } catch (e) { alertBox(e); }
+}
+function alertBox(e) {
+  $("deltaBox").innerHTML = `<div class="alert warn">${esc(e.message)} <span class="small muted">(요청 ID ${esc(e.body?.request_id || "")})</span></div>`;
+}
+
+async function doTry() {
+  $("tryWait").textContent = $("tryLlm").checked ? "분류 중… (LLM 참고 라벨은 몇 초 걸립니다)" : "분류 중…";
+  $("tryOut").innerHTML = "";
+  try {
+    const r = await api("/api/try", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({text: $("tryText").value, use_llm: $("tryLlm").checked})});
+    const kw = r.keyword_labels.length ? r.keyword_labels.map((t) => `<span class="pill kw">${esc(tname(t))} <span class="muted">(${esc(r.keyword_terms[t].join(", "))})</span></span>`).join("") : '<span class="muted">걸린 낱말 없음 (빈 라벨)</span>';
+    let llm = '<span class="muted">요청하지 않음</span>';
+    if (r.llm) {
+      const L = r.llm;
+      llm = L.error_code && !L.labels?.length && L.status === "failed" ? `<span class="err">호출 실패: ${esc(L.error_code)}</span> <span class="small muted">— 키워드 잠정 라벨은 그대로 씁니다</span>`
+        : `${(L.labels || []).map((t) => `<span class="pill llm">${esc(tname(t))}</span>`).join("") || '<span class="muted">불만 유형 없음</span>'}
+           <span class="small muted">모델 판정 상태 ${esc(L.status)} · ${L.latency_ms ? (L.latency_ms / 1000).toFixed(1) + "초" : ""} · ${esc(L.model || "")} ${esc(L.prompt_version || "")}</span>
+           ${L.evidence_span ? `<div class="quote">“${esc(L.evidence_span)}” <span class="small ${L.evidence_ok ? "" : "err"}">${L.evidence_ok ? "원문 일치" : "원문 불일치"}</span></div>` : ""}
+           <div class="small muted">trace ${esc(L.trace_id || "")}${L.langfuse_trace_id ? " · Langfuse " + esc(L.langfuse_trace_id) : ""}</div>`;
+    }
+    $("tryOut").innerHTML = `<div class="rv"><div class="meta"><span class="st pending_review">${esc(r.status_ko)}</span><span>집계에 넣지 않음</span></div>
+      <div class="row"><b>키워드 잠정</b> ${kw}</div><div class="row"><b>LLM 참고</b> ${llm}</div>
+      <p class="small muted">화면 집계와 순위는 사람이 확인한 라벨로만 바뀝니다. LLM 라벨은 시험셋 macro-F1 0.354로 기준선보다 낮아 참고로만 씁니다.</p></div>`;
+  } catch (e) {
+    const d = e.body?.error?.details?.map((x) => x.msg).join(", ") || "";
+    $("tryOut").innerHTML = `<div class="alert warn"><b>${esc(e.body?.error?.code || "error")}</b> ${esc(e.message)} ${esc(d)} <span class="small muted">(요청 ID ${esc(e.body?.request_id || "")})</span></div>`;
+  }
+  $("tryWait").textContent = "";
+}
+init();
+</script>
+</body>
+</html>

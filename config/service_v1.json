@@ -1,0 +1,24 @@
+{
+  "version": "svc-v1",
+  "min_sample": 30,
+  "worker": "장민수",
+  "host": "127.0.0.1",
+  "port": 8000,
+  "summary_game": "silksong",
+  "games": {
+    "silksong": {
+      "role": "main",
+      "db": "data/agg/reviewtrace_v2.duckdb",
+      "state": "data/agg/batch_state_silksong.json",
+      "pred_csv": "data/agg/pred_kw_v1.csv",
+      "agg_json": "data/agg/agg_v2.json",
+      "llm_run": "s10-20261130T034124Z"
+    },
+    "sengoku": {
+      "role": "sub",
+      "db": "data/agg/reviewtrace_sub_v1.duckdb",
+      "state": "data/agg/batch_state_sengoku.json",
+      "run": "kw-sengoku-v1"
+    }
+  }
+}
