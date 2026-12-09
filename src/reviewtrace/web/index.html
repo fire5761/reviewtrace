@@ -4,114 +4,155 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReviewTrace</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("rt-theme")||"light"}catch(e){}</script>
 <style>
 :root{
-  --navy:#102747; --ink:#1b2430; --muted:#536174; --line:#dde2ea; --bg:#f6f7f9; --card:#fff;
-  --blue:#2f6fde; --blue-soft:#e7effd; --red:#c8423b; --red-soft:#fbeaea; --amber:#a86a00; --amber-soft:#fdf3df;
-  --green:#1f8a5b; --green-soft:#e3f4ec; --grey:#c9d1dc;
+  --bg:#f4f4f5; --tile:#fff; --tile2:#fafafa; --ink:#18181b; --muted:#71717a; --faint:#a1a1aa; --line:#e4e4e7; --line2:#f1f1f3;
+  --acc:#4f46e5; --acc-ink:#fff; --acc-soft:#eef2ff; --acc-stripe:#a5b4fc; --acc-stripe2:#e0e7ff;
+  --track:#e4e4e7; --track-bg:#f4f4f5;
+  --warn:#c2410c; --warn-bg:#fff7ed; --warn-line:#fed7aa; --warn-badge:#f97316;
+  --ok:#15803d; --ok-bg:#f0fdf4; --ok-line:#bbf7d0; --ok-badge:#16a34a;
+  --bad:#b91c1c; --bad-bg:#fef2f2; --bad-line:#fecaca;
+  --info-bg:#eff6ff; --info-line:#bfdbfe;
+  --quote:#f5f7ff; --shadow:0 1px 2px rgba(0,0,0,.04);
+  --nav:#18181b; --nav-ink:#fff;
+}
+html[data-theme="dark"]{
+  --bg:#09090b; --tile:#111114; --tile2:#16161a; --ink:#ececf0; --muted:#9a9aa5; --faint:#6b6b76; --line:#26262c; --line2:#1d1d22;
+  --acc:#818cf8; --acc-ink:#0b0b10; --acc-soft:#1e1b4b; --acc-stripe:#6366f1; --acc-stripe2:#26245a;
+  --track:#2c2c33; --track-bg:#1a1a1f;
+  --warn:#fdba74; --warn-bg:#1f140b; --warn-line:#5a3413; --warn-badge:#f97316;
+  --ok:#86efac; --ok-bg:#0b1f13; --ok-line:#14532d; --ok-badge:#22c55e;
+  --bad:#fca5a5; --bad-bg:#220c0c; --bad-line:#5b1a1a;
+  --info-bg:#0c1526; --info-line:#1e3a5f;
+  --quote:#15172a; --shadow:none;
+  --nav:#ececf0; --nav-ink:#09090b;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.55}
-header{background:var(--navy);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-header .logo{font-weight:700;font-size:20px}
-header .logo span{font-weight:400;opacity:.75;font-size:14px;margin-left:10px}
-nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-nav button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 14px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
-nav button.on{background:#fff;color:var(--navy);font-weight:700}
-.filters{display:flex;gap:12px;flex-wrap:wrap;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line);align-items:center}
-.filters label{font-size:13.5px;color:var(--muted)}
-select,input[type=date]{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
-.seg button{border:0;background:#fff;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
-.seg button.on{background:var(--navy);color:#fff;font-weight:600}
-.batch{margin-left:auto;font-size:13.5px;color:var(--muted)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px}
-.dot.wait{background:var(--amber)} .dot.bad{background:var(--red)} .dot.none{background:var(--grey)}
-main{max-width:1240px;margin:0 auto;padding:18px 24px 48px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;padding:12px 28px;background:var(--tile);border-bottom:1px solid var(--line)}
+header .logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+header .logo span{font-weight:500;font-size:13px;color:var(--muted);margin-left:8px;letter-spacing:0}
+nav{display:flex;gap:4px;margin-left:12px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:var(--muted);padding:7px 14px;border-radius:999px;font:inherit;font-size:14.5px;cursor:pointer}
+nav button:hover{color:var(--ink)}
+nav button.on{background:var(--nav);color:var(--nav-ink);font-weight:600}
+.batch{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.theme{border:1px solid var(--line);background:var(--tile);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok-badge);margin-right:6px;vertical-align:1px}
+.dot.wait{background:var(--warn-badge)} .dot.bad{background:#ef4444} .dot.none{background:var(--faint)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:16px 28px 0;max-width:1320px;margin:0 auto}
+.filters select,.filters input[type=date]{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--tile);color:var(--ink)}
+.seg{display:inline-flex;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--tile);padding:6px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+.filters .range{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+main{max-width:1320px;margin:0 auto;padding:16px 28px 48px}
 .screen{display:none}.screen.on{display:block}
-h2{font-size:20px;margin:0 0 4px;color:var(--navy)}
+h2{font-size:21px;margin:4px 0 4px;letter-spacing:-.3px}
 .sub{color:var(--muted);margin:0 0 14px;font-size:14px}
-.grid{display:grid;gap:14px}.k4{grid-template-columns:repeat(4,1fr)}.c2{grid-template-columns:1.6fr 1fr}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.card h3{margin:0 0 10px;font-size:15.5px;color:var(--navy)}
-.kpi .v{font-size:26px;font-weight:700;color:var(--navy)} .kpi .l{color:var(--muted);font-size:13.5px}
-.alert{border-radius:8px;padding:11px 14px;margin-bottom:12px;font-size:14.5px}
-.alert.warn{background:var(--red-soft);border:1px solid #f1c9c6}
-.alert.info{background:var(--blue-soft);border:1px solid #cddcf8}
-.alert.amb{background:var(--amber-soft);border:1px solid #f0dcb0}
-.badge{display:inline-block;font-weight:700;border-radius:6px;padding:3px 10px;font-size:15px}
-.badge.ok{background:var(--green-soft);color:var(--green)} .badge.no{background:var(--amber-soft);color:var(--amber)}
-.pill{display:inline-block;border-radius:12px;padding:1px 9px;font-size:13px;margin:1px 3px 1px 0;border:1px solid var(--line);background:#fff}
-.pill.kw{background:#eef1f5} .pill.llm{background:var(--blue-soft);border-color:#cddcf8} .pill.hum{background:var(--green-soft);border-color:#bfe3d0}
-.st{font-size:12.5px;font-weight:600;border-radius:5px;padding:1px 7px}
-.st.pending_review{background:var(--amber-soft);color:var(--amber)} .st.human_confirmed,.st.human_corrected{background:var(--green-soft);color:var(--green)} .st.on_hold{background:#eceff3;color:var(--muted)}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
-th{color:var(--muted);font-weight:600;font-size:13px}
-.bar{height:16px;border-radius:3px;background:var(--navy);min-width:2px}
-.bar.prov{background:var(--grey)}
-.bar.short{background:repeating-linear-gradient(45deg,#8fa3bf 0 5px,#dfe6ef 5px 10px)}
-.barcell{width:30%}
+.t{background:var(--tile);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow)}
+.t h3{margin:0 0 12px;font-size:15px;letter-spacing:-.2px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.hero{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column;justify-content:center}
+.hero.no{background:linear-gradient(135deg,var(--warn-bg),var(--tile) 70%);border-color:var(--warn-line)}
+.hero.ok{background:linear-gradient(135deg,var(--ok-bg),var(--tile) 70%);border-color:var(--ok-line)}
+.hero .kicker{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+.hero h1{font-size:27px;line-height:1.3;margin:10px 0 10px;letter-spacing:-.6px}
+.hero p{margin:0;font-size:15px;color:var(--muted)}
+.badge{display:inline-block;align-self:flex-start;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;color:#fff}
+.badge.ok{background:var(--ok-badge)} .badge.no{background:var(--warn-badge)}
+.k{grid-column:span 1}
+.k .l{font-size:13px;color:var(--muted)} .k .v{font-size:30px;font-weight:800;letter-spacing:-.6px;margin-top:4px;font-variant-numeric:tabular-nums} .k .s{font-size:12.5px;color:var(--faint)}
+.wide{grid-column:span 3}
+.wide .tops{font-size:17px;font-weight:700;margin-top:6px}
+.chart{grid-column:span 4}
+.side{grid-column:span 2}
+.legend{font-size:12.5px;color:var(--muted);margin:-6px 0 10px;display:flex;gap:14px;flex-wrap:wrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.r{display:grid;grid-template-columns:138px 1fr 150px 64px;align-items:center;gap:10px;padding:5px 0;font-size:14px;border-bottom:1px solid var(--line2)}
+.r:last-child{border-bottom:0}
+.track{background:var(--track-bg);border-radius:6px;height:20px;position:relative;overflow:hidden}
+.prov{position:absolute;inset:0 auto 0 0;background:var(--track);border-radius:6px}
+.hbar{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:6px}
+.hbar.short{background:repeating-linear-gradient(45deg,var(--acc-stripe) 0 5px,var(--acc-stripe2) 5px 10px)}
+.r .num{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.r .state{font-size:12px;color:var(--warn);margin-left:4px}
+.r .state.muted{color:var(--faint)}
+.rank{list-style:none;padding:0;margin:0}
+.rank li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line2);font-size:15px}
+.rank li b{font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)} .small{font-size:13px}
-a.link,button.link{color:var(--blue);background:none;border:0;padding:0;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline}
-.rv{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px;margin-bottom:10px}
-.rv .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:6px}
+.alert{border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px;border:1px solid}
+.alert.warn{background:var(--bad-bg);border-color:var(--bad-line)}
+.alert.info{background:var(--info-bg);border-color:var(--info-line)}
+.alert.amb{background:var(--warn-bg);border-color:var(--warn-line)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0;border:1px solid var(--line);background:var(--tile)}
+.pill.kw{background:var(--tile2)} .pill.llm{background:var(--acc-soft);border-color:transparent} .pill.hum{background:var(--ok-bg);border-color:var(--ok-line)}
+.st{font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 9px}
+.st.pending_review{background:var(--warn-bg);color:var(--warn)} .st.human_confirmed,.st.human_corrected{background:var(--ok-bg);color:var(--ok)} .st.on_hold{background:var(--tile2);color:var(--muted)}
+a.link,button.link{color:var(--acc);background:none;border:0;padding:0;font:inherit;font-size:13px;cursor:pointer}
+button.link:hover{text-decoration:underline}
+.rv{border:1px solid var(--line);border-radius:16px;background:var(--tile);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.rv .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}
 .rv .text{white-space:pre-wrap;word-break:break-word;font-size:15px;max-height:7.8em;overflow:hidden;position:relative}
 .rv .text.open{max-height:none}
 .rv .text.clamped:not(.open){cursor:pointer}
-.rv .text.clamped:not(.open)::after{content:"… 눌러서 펼치기";position:absolute;right:0;bottom:0;padding-left:60px;color:var(--blue);font-size:13px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 45%)}
+.rv .text.clamped:not(.open)::after{content:"… 눌러서 펼치기";position:absolute;right:0;bottom:0;padding-left:60px;color:var(--acc);font-size:13px;background:linear-gradient(90deg,transparent,var(--tile) 45%)}
 .rv .row{margin-top:8px;font-size:14px}
-.quote{background:#f4f7fc;border-left:3px solid var(--blue);padding:4px 8px;margin-top:4px;font-size:14px}
-.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
-.btn{font:inherit;font-size:14px;border-radius:7px;padding:6px 13px;cursor:pointer;border:1px solid var(--line);background:#fff}
-.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
-.btn.ok{background:var(--green);color:#fff;border-color:var(--green)}
-.types{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.types label{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:13.5px;cursor:pointer;background:#fafbfc}
+.quote{background:var(--quote);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:6px 10px;margin-top:6px;font-size:14px}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:14px;border-radius:999px;padding:7px 16px;cursor:pointer;border:1px solid var(--line);background:var(--tile);color:var(--ink)}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+.btn.ok{background:var(--ok-badge);color:#fff;border-color:var(--ok-badge);font-weight:600}
+.types{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.types label{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13.5px;cursor:pointer;background:var(--tile2)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.chips button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 12px;cursor:pointer}
-.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.log li{font-size:13.5px;margin-bottom:4px}
-textarea{width:100%;min-height:130px;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:8px}
-details summary{cursor:pointer;color:var(--navy);font-weight:600}
-.delta{background:var(--green-soft);border:1px solid #bfe3d0;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:14.5px}
-.err{color:var(--red)}
+.chips button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--tile);color:var(--ink);border-radius:999px;padding:5px 13px;cursor:pointer}
+.chips button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:start}
+.log{padding-left:18px;margin:0}
+.log li{font-size:13.5px;margin-bottom:6px}
+textarea{width:100%;min-height:140px;font:inherit;font-size:15px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--tile2);color:var(--ink)}
+details summary{cursor:pointer;font-weight:600}
+.delta{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px}
+.err{color:var(--bad)}
+@media (max-width:1100px){.bento{grid-template-columns:repeat(3,1fr)}.hero,.wide,.chart,.side{grid-column:span 3}.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">ReviewTrace<span>Steam 비추천 리뷰 불만 유형 분석 · 기준선 + 사람 검토</span></div>
+  <div class="logo">ReviewTrace<span>기준선 + 사람 검토</span></div>
   <nav>
     <button data-s="dash" class="on">① 불만 현황</button>
     <button data-s="evi">② 근거 상세</button>
     <button data-s="queue">③ 검토 큐</button>
     <button data-s="try">새 리뷰 넣어 보기</button>
   </nav>
+  <span class="batch" id="batchLine"><span class="dot none"></span>배치 상태 확인 중</span>
+  <button class="theme" id="themeBtn" title="밝은/어두운 화면 전환">어두운 화면</button>
 </header>
 <div class="filters">
-  <label>게임 <select id="game"></select></label>
+  <select id="game" aria-label="게임"></select>
   <span class="seg" id="periodSeg"></span>
-  <label id="rangeBox">직접 입력 <input type="date" id="start"> – <input type="date" id="end"></label>
-  <span class="batch" id="batchLine"><span class="dot none"></span>배치 상태 확인 중</span>
+  <span class="range" id="rangeBox">직접 입력 <input type="date" id="start" aria-label="시작일"> – <input type="date" id="end" aria-label="종료일"></span>
 </div>
 <main>
   <div id="banner"></div>
 
   <section class="screen on" id="s-dash">
-    <h2>① 불만 현황</h2>
-    <p class="sub" id="basis"></p>
-    <div class="grid k4" id="kpis"></div>
-    <div class="grid c2" style="margin-top:14px">
-      <div class="card">
-        <h3>불만 유형별 리뷰 수</h3>
-        <p class="small muted" style="margin:0 0 8px">짙은 막대 = 사람이 검토한 리뷰(순위 근거) · 회색 막대 = 키워드 잠정 라벨(사람 검토 전) · 줄무늬 = 표본 부족(n&lt;30, 순위 제외)</p>
-        <table><thead><tr><th>유형</th><th class="barcell">사람 검토 기준</th><th>잠정(키워드)</th><th>검토대기</th><th></th></tr></thead><tbody id="typeRows"></tbody></table>
+    <div class="bento">
+      <div class="t hero" id="hero"></div>
+      <div class="t k" id="k1"></div><div class="t k" id="k2"></div><div class="t k" id="k3"></div>
+      <div class="t wide" id="provTop"></div>
+      <div class="t chart">
+        <h3>유형별 리뷰 수</h3>
+        <div class="legend"><span><i class="sw" style="background:var(--acc)"></i>사람 검토 (순위 근거)</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--acc-stripe) 0 3px,var(--acc-stripe2) 3px 6px)"></i>표본 부족 (n&lt;30, 순위 제외)</span><span><i class="sw" style="background:var(--track)"></i>키워드 잠정 (사람 검토 전)</span></div>
+        <div id="typeRows"></div>
         <p class="small" id="otherWarn"></p>
       </div>
-      <div class="card">
-        <h3>순위 안정성</h3>
-        <div id="badgeBox"></div>
-      </div>
+      <div class="t side" id="badgeBox"></div>
     </div>
   </section>
 
@@ -122,7 +163,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600}
     <div id="eviHead" class="small muted"></div>
     <div id="eviList"></div>
     <button class="btn" id="eviMore" style="display:none">더 보기</button>
-    <div class="card" style="margin-top:16px">
+    <div class="t" style="margin-top:16px">
       <details id="sumBox"><summary>참고: LLM 인용 요약 (보조 자료)</summary><div id="sumBody" style="margin-top:10px"></div></details>
     </div>
   </section>
@@ -131,16 +172,16 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600}
     <h2>③ 검토 큐</h2>
     <p class="sub" id="queueHead"></p>
     <div id="deltaBox"></div>
-    <div class="grid c2">
+    <div class="two">
       <div><div id="queueList"></div><button class="btn" id="queueMore" style="display:none">더 보기</button></div>
-      <div class="card"><h3>변경 기록</h3><ul class="log" id="events"></ul></div>
+      <div class="t" style="position:sticky;top:76px"><h3>변경 기록</h3><ul class="log" id="events"></ul></div>
     </div>
   </section>
 
   <section class="screen" id="s-try">
     <h2>새 리뷰 넣어 보기</h2>
     <p class="sub">리뷰 한 건을 넣으면 키워드 잠정 라벨과 LLM 참고 라벨을 함께 보여 줍니다. 집계에는 넣지 않습니다.</p>
-    <div class="card">
+    <div class="t">
       <textarea id="tryText" placeholder="비추천 리뷰 본문 (10–6000자)"></textarea>
       <div class="btns"><label class="small"><input type="checkbox" id="tryLlm" checked> LLM 참고 라벨도 받기 (로컬 Ollama)</label>
         <button class="btn pri" id="tryBtn">분류해 보기</button><span class="small muted" id="tryWait"></span></div>
@@ -188,6 +229,9 @@ async function init() {
   document.querySelectorAll("nav button").forEach((b) => b.onclick = () => show(b.dataset.s));
   $("tryLlm").checked = S.llm; $("tryLlm").disabled = !S.llm;
   $("tryBtn").onclick = doTry;
+  const setTheme = (t) => { document.documentElement.dataset.theme = t; $("themeBtn").textContent = t === "dark" ? "밝은 화면" : "어두운 화면"; try { localStorage.setItem("rt-theme", t); } catch (e) {} };
+  setTheme(document.documentElement.dataset.theme || "light");
+  $("themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   $("eviMore").onclick = () => { S.eviOffset += 10; loadEvidence(true); };
   $("queueMore").onclick = () => { S.qOffset += 10; loadQueue(true); };
   buildPeriods(); refresh();
@@ -240,6 +284,24 @@ async function pollBatch() {
   } catch (e) {}
 }
 
+function headline(d) {
+  const ranked = d.confirmed_ranked, nm = (t) => S.types[t] || t;
+  const human = d.human_reviewed, un = d.badge.unresolved;
+  if (d.badge.stable) {
+    const [a, b, c] = ranked.map(([t]) => nm(t));
+    return {h: `${a} 불만이 가장 많고,<br>${b}·${c}가 뒤를 잇습니다`,
+            p: `사람이 확인한 ${fmt(human)}건 기준이며, 검토대기를 모두 넣어도 상위 3 구성이 같습니다.`};
+  }
+  const pend = `검토대기 ${fmt(un.n)}건(${un.share == null ? "—" : pct(un.share)})이 아직 순위에 반영되지 않았습니다.`;
+  if (human === 0) return {h: "사람 검토가 아직 없어<br>순위를 낼 수 없습니다", p: `키워드 잠정 라벨만 있습니다. ${pend}`};
+  if (!ranked.length) return {h: `30건을 넘는 유형이 아직 없어<br>순위를 낼 수 없습니다`, p: `사람이 확인한 ${fmt(human)}건으로는 표본이 부족합니다. ${pend}`};
+  const first = nm(ranked[0][0]);
+  const tail = ranked.length === 1 ? "2·3위는" : ranked.length === 2 ? "3위는" : "순위는";
+  const why = ranked.length >= 3 ? (d.badge.reasons.includes("3·4위 동률") ? "3·4위가 동률이라 " : "검토대기를 넣으면 구성이 바뀌어 ") : "";
+  const only = ranked.length === 1 ? `30건을 넘는 유형은 ${ranked[0][0]}(${fmt(ranked[0][1])}건) 하나뿐입니다.` : `30건을 넘는 유형은 ${ranked.map(([t]) => t).join("·")}입니다.`;
+  return {h: `${first} 불만이 가장 많지만,<br>${tail} 아직 결론을 낼 수 없습니다`, p: `사람이 확인한 ${fmt(human)}건 중 ${only} ${why}${pend}`};
+}
+
 async function loadDash() {
   let d;
   try { d = await api("/api/dashboard?" + scopeQS()); }
@@ -247,38 +309,46 @@ async function loadDash() {
     if (e.body?.error?.code === "no_result_yet") {
       const h = await api("/health").catch(() => null);
       renderBatch(h ? h.games[S.game].batch : {state: "결과 없음"});
-      $("kpis").innerHTML = ""; $("typeRows").innerHTML = ""; $("badgeBox").innerHTML = ""; return;
+      ["hero", "k1", "k2", "k3", "provTop", "typeRows", "badgeBox"].forEach((id) => $(id).innerHTML = "");
+      return;
     }
     throw e;
   }
   renderBatch(d.batch);
-  $("basis").textContent = d.basis;
-  const st = d.status, un = d.badge.unresolved;
-  $("kpis").innerHTML = [
-    ["분석 대상 비추천", fmt(d.total), "이 기간 전체"],
-    ["사람 검토 완료", fmt(d.human_reviewed), "사람확정 + 사람수정 (순위 근거)"],
-    ["검토대기 (잠정)", fmt(st.pending_review || 0), d.total ? pct((st.pending_review || 0) / d.total) + " · 키워드 라벨" : ""],
-    ["보류 · 분류실패", `${fmt(st.on_hold || 0)} · ${fmt(st.failed || 0)}`, "확정 기준에서 제외"],
-  ].map(([l, v, s]) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="small muted">${esc(s)}</div></div>`).join("");
-  const max = Math.max(1, ...d.types.map((t) => t.confirmed)), pmax = Math.max(1, ...d.types.map((t) => t.provisional));
+  const st = d.status, b = d.badge, hl = headline(d);
+  const g = S.games.find((x) => x.key === S.game);
+  const scope = S.period === "RANGE" ? `${S.start || "처음"} – ${S.end || "끝"}` : S.period === "ALL" ? "전체 기간"
+    : `묶음 ${S.period} · ${(g.periods[S.period] || []).join(" – ")}`;
+  $("hero").className = "t hero " + (b.stable ? "ok" : "no");
+  $("hero").innerHTML = `<div class="kicker">${esc(g.name)} · ${esc(scope)} · 비추천 ${fmt(d.total)}건</div>
+    <span class="badge ${b.stable ? "ok" : "no"}">${esc(b.label)}</span><h1>${hl.h}</h1><p>${esc(hl.p)}</p>`;
+  const kpi = (l, v, s) => `<div class="l">${l}</div><div class="v">${v}</div><div class="s">${esc(s)}</div>`;
+  $("k1").innerHTML = kpi("분석 대상", fmt(d.total), "이 기간 비추천");
+  $("k2").innerHTML = kpi("사람 검토", fmt(d.human_reviewed), "사람확정 + 사람수정");
+  $("k3").innerHTML = kpi("검토대기", fmt(st.pending_review || 0), d.total ? `${pct((st.pending_review || 0) / d.total)} · 보류 ${fmt(st.on_hold || 0)}` : "");
+  const pr = d.provisional_ranked.map(([t, n]) => `${t} ${fmt(n)}`).join(" · ") || "없음";
+  $("provTop").innerHTML = `<div class="small muted">키워드 잠정 상위 3 · 사람 검토 전이라 순위 근거로 쓰지 않음</div><div class="tops">${pr}</div>`;
+  const scale = Math.max(1, ...d.types.map((t) => t.provisional));
   $("typeRows").innerHTML = d.types.map((t) => {
     const short = t.type !== "T10" && t.confirmed > 0 && t.confirmed < d.min_n;
-    const bar = t.confirmed ? `<div class="bar ${short ? "short" : ""}" style="width:${Math.max(3, 100 * t.confirmed / max)}%"></div>` : "";
-    const lab = t.type === "T10" ? "기타 · 순위 제외" : short ? `표본 부족 n=${t.confirmed}` : t.confirmed ? `${fmt(t.confirmed)}건 (${pct(t.confirmed_rate)})` : "사람 검토 없음";
-    return `<tr><td>${esc(tname(t.type))}</td><td class="barcell">${bar}<span class="small ${short ? "muted" : ""}">${lab}</span></td>
-      <td><div class="bar prov" style="width:${Math.max(2, 90 * t.provisional / pmax)}px;display:inline-block;vertical-align:middle"></div> <span class="small muted">${fmt(t.provisional)} (${pct(t.provisional_rate)})</span></td>
-      <td class="small">${fmt(t.pending)}</td>
-      <td><button class="link" onclick="S.eviType='${t.type}';show('evi')">근거 보기</button></td></tr>`;
+    const state = t.type === "T10" ? '<span class="state muted">순위 제외</span>' : short ? `<span class="state">표본 부족</span>` : "";
+    return `<div class="r"><span>${esc(tname(t.type))}</span>
+      <div class="track"><div class="prov" style="width:${100 * t.provisional / scale}%"></div><div class="hbar ${short ? "short" : ""}" style="width:${100 * t.confirmed / scale}%"></div></div>
+      <span class="num">${fmt(t.confirmed)} / ${fmt(t.provisional)} ${state}</span>
+      <button class="link" onclick="S.eviType='${t.type}';show('evi')">근거 보기</button></div>`;
   }).join("");
   $("otherWarn").innerHTML = d.other_warning ? `<span class="err">⚠ ${esc(d.other_warning)}</span>` : "";
-  const b = d.badge;
-  const cr = d.confirmed_ranked.slice(0, 3).map(([t, n]) => `${tname(t)} ${fmt(n)}`).join(", ") || "없음 (30건 이상 유형 없음)";
-  const pr = d.provisional_ranked.map(([t, n]) => `${tname(t)} ${fmt(n)}`).join(", ") || "없음";
-  $("badgeBox").innerHTML = `<span class="badge ${b.stable ? "ok" : "no"}">${esc(b.label)}</span>
-    <p style="margin:10px 0 6px"><b>${esc(d.conclusion)}</b></p>
-    <p class="small muted" style="margin:0 0 10px">미반영(검토대기·보류·분류실패) ${fmt(un.n)}건, 분석 대상의 ${un.share == null ? "—" : pct(un.share)}</p>
-    <table><tr><th>사람 검토 기준 상위 3</th></tr><tr><td>${cr}</td></tr><tr><th>잠정(키워드, 사람 검토 전) 상위 3</th></tr><tr><td class="muted">${pr}</td></tr></table>
-    <p class="small muted">각 집계에서 n≥${d.min_n} 유형만 순위에 올리고, 두 집계의 상위 3 구성이 같고 3·4위 동률이 아닐 때만 "순위 확정"입니다. 잠정 라벨은 검토 우선순위를 정하는 데만 씁니다.</p>`;
+  const ranked = d.confirmed_ranked;
+  const short = d.types.filter((t) => t.type !== "T10" && t.confirmed > 0 && t.confirmed < d.min_n).sort((a, b) => b.confirmed - a.confirmed);
+  const want = d.provisional_ranked.map(([t]) => t).filter((t) => !ranked.slice(0, 3).some(([r]) => r === t));
+  const next = b.stable ? "근거 상세에서 상위 유형의 근거 리뷰를 확인하세요."
+    : !ranked.length ? `순위를 내려면 유형마다 사람 검토가 ${d.min_n}건 이상 필요합니다. 검토 큐에서 ${want.join("·") || "검토대기"} 리뷰부터 확인하세요.`
+    : want.length ? `검토 큐에서 ${want.join("·")} 리뷰를 확인하면 순위를 확정할 수 있습니다.` : "검토 큐에서 검토대기를 확인하세요.";
+  $("badgeBox").innerHTML = `<h3>사람 검토 기준 순위</h3>
+    <ol class="rank">${ranked.slice(0, 3).map(([t, n], i) => `<li><span>${i + 1}. ${esc(tname(t))}</span><b>${fmt(n)}</b></li>`).join("") || '<li class="muted">30건 이상인 유형 없음</li>'}</ol>
+    ${short.length ? `<p class="small muted">${short.map((t) => `${t.type} ${t.confirmed}`).join(" · ")} — 표본 부족(n&lt;${d.min_n})으로 순위 제외</p>` : ""}
+    <h3 style="margin-top:18px">다음 행동</h3><p class="small" style="margin:0">${esc(next)}</p>
+    <p class="small muted" style="margin-top:14px">사유: ${esc(b.reasons.join(", ") || "없음")}. 각 집계에서 n≥${d.min_n} 유형만 순위에 올리고, 사람 검토 기준과 잠정 포함 집계의 상위 3 구성이 같고 3·4위 동률이 아닐 때만 "순위 확정"입니다.</p>`;
 }
 
 function reviewCard(it, withActions) {
