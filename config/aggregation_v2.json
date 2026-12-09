@@ -1,0 +1,12 @@
+{
+  "fixed_at": "2026-12-09T15:00:00+00:00",
+  "decided_by": "docs/eval_decision_v1.md (14단계, 기준선 + 사람 검토)",
+  "label_source": "기준선 A 키워드 (config/keywords_v1.json, data/baseline/baseline_params.json 의 min_hits)",
+  "status_rule": "키워드 라벨은 모두 pending_review(사람 검토 전 잠정). auto_confirmed 는 만들지 않는다",
+  "confirmed_basis": "human_confirmed + human_corrected",
+  "all_inclusive": "confirmed_basis + pending_review(키워드 라벨) + on_hold",
+  "llm_role": "참고 라벨과 근거 인용만. 집계에 쓰지 않는다",
+  "min_sample": 30,
+  "rank_types": "T01–T09 (T10 기타는 따로 보고)",
+  "review_queue": "사용자가 고른 기간의 pending_review 만 (A7)"
+}

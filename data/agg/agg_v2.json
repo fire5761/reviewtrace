@@ -1,0 +1,455 @@
+{
+  "generated_at": "2026-12-09T14:46:07+00:00",
+  "run_id": "kw-a-v1",
+  "label_source": {
+    "name": "기준선 A (키워드)",
+    "dictionary": "keywords_v1.json",
+    "sha256_16": "76a3955ace5acffd",
+    "min_hits": 1
+  },
+  "review_set_from": "batch_s10-20261130T034124Z",
+  "pred_rows": 10993,
+  "pred_csv_sha256_16": "93fc007c4d02cc97",
+  "empty_labels": 3392,
+  "seed": {
+    "worker": "장민수(시험셋 직접 라벨 v0.2)",
+    "source": "labels/eval_v1_labels.csv",
+    "gold_sha256_12": "6065d41c8e7e",
+    "skipped": false,
+    "human_confirmed": 71,
+    "human_corrected": 129,
+    "not_found": 0
+  },
+  "review_events": 200,
+  "min_n": 30,
+  "input_hash": "51e9213605080112299fd3fbc41d836f0f6f80056e8c4ff20c9810709ce58a79",
+  "result_hash": "f4a188d9761e8e1cfa6763a015ef190d60aecc859cc7afb5f98bcdd62aef2663",
+  "r02_same_result": true,
+  "label_counts_all_reviews": {
+    "keyword": {
+      "T01": 232,
+      "T02": 955,
+      "T03": 6341,
+      "T04": 896,
+      "T05": 120,
+      "T06": 1900,
+      "T07": 2327,
+      "T08": 2120,
+      "T09": 1636,
+      "T10": 112
+    },
+    "llm_reference": {
+      "T01": 547,
+      "T02": 868,
+      "T03": 7980,
+      "T04": 771,
+      "T05": 7,
+      "T06": 3284,
+      "T07": 3318,
+      "T08": 174,
+      "T09": 52,
+      "T10": 463
+    }
+  },
+  "results": {
+    "묶음 A": {
+      "filter": {
+        "period": "A",
+        "start": null,
+        "end": null
+      },
+      "min_n": 30,
+      "total": 568,
+      "status": {
+        "human_confirmed": 34,
+        "human_corrected": 66,
+        "pending_review": 468
+      },
+      "confirmed": {
+        "denominator": 100,
+        "counts": {
+          "T01": 2,
+          "T02": 3,
+          "T03": 66,
+          "T06": 4,
+          "T07": 12,
+          "T08": 15
+        },
+        "rates": {
+          "T01": 0.02,
+          "T02": 0.03,
+          "T03": 0.66,
+          "T06": 0.04,
+          "T07": 0.12,
+          "T08": 0.15
+        },
+        "ranked": [
+          [
+            "T03",
+            66
+          ]
+        ],
+        "top3": [
+          "T03"
+        ],
+        "tie_3_4": false,
+        "insufficient": [
+          "T01",
+          "T02",
+          "T06",
+          "T07",
+          "T08"
+        ]
+      },
+      "all_inclusive": {
+        "denominator": 568,
+        "counts": {
+          "T01": 10,
+          "T02": 46,
+          "T03": 330,
+          "T04": 31,
+          "T05": 6,
+          "T06": 72,
+          "T07": 116,
+          "T08": 101,
+          "T09": 68,
+          "T10": 3
+        },
+        "rates": {
+          "T01": 0.0176,
+          "T02": 0.081,
+          "T03": 0.581,
+          "T04": 0.0546,
+          "T05": 0.0106,
+          "T06": 0.1268,
+          "T07": 0.2042,
+          "T08": 0.1778,
+          "T09": 0.1197,
+          "T10": 0.0053
+        },
+        "ranked": [
+          [
+            "T03",
+            330
+          ],
+          [
+            "T07",
+            116
+          ],
+          [
+            "T08",
+            101
+          ],
+          [
+            "T06",
+            72
+          ],
+          [
+            "T09",
+            68
+          ],
+          [
+            "T02",
+            46
+          ],
+          [
+            "T04",
+            31
+          ]
+        ],
+        "top3": [
+          "T03",
+          "T07",
+          "T08"
+        ],
+        "tie_3_4": false,
+        "insufficient": [
+          "T01",
+          "T05"
+        ]
+      },
+      "badge": {
+        "stable": false,
+        "label": "순위 미확정",
+        "reasons": [
+          "순위 대상 3개 미만",
+          "구성 다름"
+        ],
+        "unresolved": {
+          "pending_review": 468,
+          "on_hold": 0,
+          "failed": 0,
+          "n": 468,
+          "share": 0.8239
+        }
+      },
+      "other_warning": null
+    },
+    "묶음 B": {
+      "filter": {
+        "period": "B",
+        "start": null,
+        "end": null
+      },
+      "min_n": 30,
+      "total": 456,
+      "status": {
+        "human_confirmed": 37,
+        "human_corrected": 63,
+        "pending_review": 356
+      },
+      "confirmed": {
+        "denominator": 100,
+        "counts": {
+          "T02": 3,
+          "T03": 65,
+          "T06": 8,
+          "T07": 9,
+          "T08": 9,
+          "T09": 3
+        },
+        "rates": {
+          "T02": 0.03,
+          "T03": 0.65,
+          "T06": 0.08,
+          "T07": 0.09,
+          "T08": 0.09,
+          "T09": 0.03
+        },
+        "ranked": [
+          [
+            "T03",
+            65
+          ]
+        ],
+        "top3": [
+          "T03"
+        ],
+        "tie_3_4": false,
+        "insufficient": [
+          "T02",
+          "T06",
+          "T07",
+          "T08",
+          "T09"
+        ]
+      },
+      "all_inclusive": {
+        "denominator": 456,
+        "counts": {
+          "T01": 8,
+          "T02": 24,
+          "T03": 257,
+          "T04": 22,
+          "T05": 7,
+          "T06": 54,
+          "T07": 90,
+          "T08": 72,
+          "T09": 48
+        },
+        "rates": {
+          "T01": 0.0175,
+          "T02": 0.0526,
+          "T03": 0.5636,
+          "T04": 0.0482,
+          "T05": 0.0154,
+          "T06": 0.1184,
+          "T07": 0.1974,
+          "T08": 0.1579,
+          "T09": 0.1053
+        },
+        "ranked": [
+          [
+            "T03",
+            257
+          ],
+          [
+            "T07",
+            90
+          ],
+          [
+            "T08",
+            72
+          ],
+          [
+            "T06",
+            54
+          ],
+          [
+            "T09",
+            48
+          ]
+        ],
+        "top3": [
+          "T03",
+          "T07",
+          "T08"
+        ],
+        "tie_3_4": false,
+        "insufficient": [
+          "T01",
+          "T02",
+          "T04",
+          "T05"
+        ]
+      },
+      "badge": {
+        "stable": false,
+        "label": "순위 미확정",
+        "reasons": [
+          "순위 대상 3개 미만",
+          "구성 다름"
+        ],
+        "unresolved": {
+          "pending_review": 356,
+          "on_hold": 0,
+          "failed": 0,
+          "n": 356,
+          "share": 0.7807
+        }
+      },
+      "other_warning": null
+    },
+    "전체": {
+      "filter": {
+        "period": null,
+        "start": null,
+        "end": null
+      },
+      "min_n": 30,
+      "total": 10993,
+      "status": {
+        "human_confirmed": 71,
+        "human_corrected": 129,
+        "pending_review": 10793
+      },
+      "confirmed": {
+        "denominator": 200,
+        "counts": {
+          "T01": 2,
+          "T02": 6,
+          "T03": 131,
+          "T06": 12,
+          "T07": 21,
+          "T08": 24,
+          "T09": 3
+        },
+        "rates": {
+          "T01": 0.01,
+          "T02": 0.03,
+          "T03": 0.655,
+          "T06": 0.06,
+          "T07": 0.105,
+          "T08": 0.12,
+          "T09": 0.015
+        },
+        "ranked": [
+          [
+            "T03",
+            131
+          ]
+        ],
+        "top3": [
+          "T03"
+        ],
+        "tie_3_4": false,
+        "insufficient": [
+          "T01",
+          "T02",
+          "T06",
+          "T07",
+          "T08",
+          "T09"
+        ]
+      },
+      "all_inclusive": {
+        "denominator": 10993,
+        "counts": {
+          "T01": 230,
+          "T02": 948,
+          "T03": 6369,
+          "T04": 884,
+          "T05": 119,
+          "T06": 1889,
+          "T07": 2307,
+          "T08": 2101,
+          "T09": 1611,
+          "T10": 109
+        },
+        "rates": {
+          "T01": 0.0209,
+          "T02": 0.0862,
+          "T03": 0.5794,
+          "T04": 0.0804,
+          "T05": 0.0108,
+          "T06": 0.1718,
+          "T07": 0.2099,
+          "T08": 0.1911,
+          "T09": 0.1465,
+          "T10": 0.0099
+        },
+        "ranked": [
+          [
+            "T03",
+            6369
+          ],
+          [
+            "T07",
+            2307
+          ],
+          [
+            "T08",
+            2101
+          ],
+          [
+            "T06",
+            1889
+          ],
+          [
+            "T09",
+            1611
+          ],
+          [
+            "T02",
+            948
+          ],
+          [
+            "T04",
+            884
+          ],
+          [
+            "T01",
+            230
+          ],
+          [
+            "T05",
+            119
+          ]
+        ],
+        "top3": [
+          "T03",
+          "T07",
+          "T08"
+        ],
+        "tie_3_4": false,
+        "insufficient": []
+      },
+      "badge": {
+        "stable": false,
+        "label": "순위 미확정",
+        "reasons": [
+          "순위 대상 3개 미만",
+          "구성 다름"
+        ],
+        "unresolved": {
+          "pending_review": 10793,
+          "on_hold": 0,
+          "failed": 0,
+          "n": 10793,
+          "share": 0.9818
+        }
+      },
+      "other_warning": null
+    }
+  }
+}
