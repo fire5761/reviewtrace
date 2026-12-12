@@ -9,3 +9,6 @@ bertopic==0.17.3
 sentence-transformers>=3.0
 langfuse==5.2.0
 httpx==0.28.1
+# 13주차 화면·최소 API (수업 9주차 api.txt 와 같은 버전)
+fastapi==0.115.14
+uvicorn==0.35.0

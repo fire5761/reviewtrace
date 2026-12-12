@@ -33,3 +33,8 @@ data/agg/*.duckdb.wal
 
 # 인용 요약 원본(원문 구절 포함, PC 에만). 저장소에는 data/summary_public 만 올린다
 data/summary/
+
+# 화면 서버·배치 실행 중 상태 (원문 없음, 실행할 때마다 바뀜)
+data/agg/batch_state_*.json
+data/agg/*.tmp
+logs/serve_access.log
