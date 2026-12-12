@@ -2,6 +2,16 @@
 
 Steam 비추천 리뷰 근거 기반 불만 분석 (LLMOps 2026-2 기말 프로젝트, 장민수)
 
+게임 운영자가 비추천 리뷰에서 불만 유형 순위를 근거 리뷰와 함께 확인하도록 돕는다. 시험셋 200건 비교에서 LLM 자동 분류(macro-F1 0.354)가 키워드 기준선(0.380)보다 낮아, **라벨은 키워드 기준선(사람 검토 전 잠정), 순위는 사람이 확인한 리뷰로만** 정하고 LLM 은 참고 라벨과 근거 구절만 보여 준다.
+
+| 보고서 | 내용 |
+|---|---|
+| `docs/eval_report_v1.md`, `docs/eval_decision_v1.md` | 시험셋 비교와 운영 결정 |
+| `docs/screens_v1.md`, `logs/at_results.log` | 화면·API, 인수 테스트 AT-01~07 |
+| `docs/risk_controls.md` | 위험·통제·증거 표 |
+| `docs/ops_plan_v1.md` | 운영 계획 한 장(비용·지연·용량·복구) |
+| `docs/decision_log.md` | 단계별 결정 기록 |
+
 - 기획서: LLMOps_ReviewTrace_기획서_장민수_v0.2 (부록 B 로드맵 9–16주차)
 - 원문 리뷰·API 키·.env는 저장소에 올리지 않는다 (기획서 A8).
 
@@ -25,3 +35,19 @@ Steam 비추천 리뷰 근거 기반 불만 분석 (LLMOps 2026-2 기말 프로�
 ```
 
 맥에서는 `conda create -n reviewtrace -c conda-forge python=3.11` 후 같은 requirements를 설치한다.
+
+## 실행 (Windows PowerShell, 원문이 있는 PC 에서)
+
+```powershell
+cd $HOME\Documents\reviewtrace
+$py = "$HOME\miniconda3\envs\reviewtrace\python.exe"
+& $py -m pytest -q                       # 테스트 (원문 없이도 돈다)
+& $py scripts\w13_keyword_switch.py      # 주 게임 키워드 잠정 라벨 + 시험셋 사람 검토 이력 → 집계
+& $py scripts\w13_batch.py               # 보조 게임 키워드 배치 (--fail-at N 은 장애 주입 시험)
+& $py scripts\w13_at_check.py            # 인수 테스트 AT-01~07 → logs/at_results.log
+& $py scripts\serve.py                   # 화면 http://127.0.0.1:8000 (Ollama 가 꺼져 있으면 --no-llm)
+```
+
+- LLM 참고 라벨은 로컬 Ollama `qwen2.5:7b-instruct`, trace 는 로컬 Langfuse(localhost:3011)에만 보낸다. 키는 `.env` 에 직접 넣는다(`.env.example` 참고).
+- 버전 확인: `GET http://127.0.0.1:8000/health` 의 `versions`.
+
