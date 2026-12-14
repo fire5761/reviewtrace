@@ -1,0 +1,459 @@
+{
+  "generated_at": "2026-12-14T16:04:03+00:00",
+  "plan": "docs/prompt_v3_plan.md",
+  "gold_freeze": {
+    "frozen_at": "2026-12-14T15:59:50+00:00",
+    "sha256": "b62428617387a5008eace956cea6733062b069879e658d143d6f558892506989",
+    "n": 100,
+    "guide_version": "v0.2",
+    "note": "LLM v3 예측 전에 고정. 이후 정답을 바꾸면 이 실험은 무효로 기록한다"
+  },
+  "v3_started_at": "2026-12-14T15:59:50+00:00",
+  "n": 100,
+  "by_period": {
+    "A": 50,
+    "B": 50
+  },
+  "judgeable_types": [
+    "T03",
+    "T06",
+    "T07",
+    "T08"
+  ],
+  "prompt_v3_sha256": "487d1b53f92ab44ad25bd972f2c214e073088144952246ca3b744efa399b552d",
+  "model": "qwen2.5:7b-instruct",
+  "options": {
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "num_predict": 384
+  },
+  "batch_run_for_v1": "batch_s10-20261130T034124Z",
+  "results": {
+    "A 키워드": {
+      "n": 100,
+      "judgeable_types": [
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "not_judgeable": [
+        "T01",
+        "T02",
+        "T04",
+        "T05",
+        "T09"
+      ],
+      "macro_f1": 0.494,
+      "macro_f1_all9": 0.2418,
+      "exact_match": 0.38,
+      "per_type": {
+        "T01": {
+          "support": 2,
+          "predicted": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T02": {
+          "support": 1,
+          "predicted": 9,
+          "tp": 1,
+          "fp": 8,
+          "fn": 0,
+          "precision": 0.1111,
+          "recall": 1.0,
+          "f1": 0.2
+        },
+        "T03": {
+          "support": 55,
+          "predicted": 55,
+          "tp": 46,
+          "fp": 9,
+          "fn": 9,
+          "precision": 0.8364,
+          "recall": 0.8364,
+          "f1": 0.8364
+        },
+        "T04": {
+          "support": 0,
+          "predicted": 9,
+          "tp": 0,
+          "fp": 9,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T05": {
+          "support": 0,
+          "predicted": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T06": {
+          "support": 8,
+          "predicted": 13,
+          "tp": 5,
+          "fp": 8,
+          "fn": 3,
+          "precision": 0.3846,
+          "recall": 0.625,
+          "f1": 0.4762
+        },
+        "T07": {
+          "support": 24,
+          "predicted": 25,
+          "tp": 11,
+          "fp": 14,
+          "fn": 13,
+          "precision": 0.44,
+          "recall": 0.4583,
+          "f1": 0.449
+        },
+        "T08": {
+          "support": 6,
+          "predicted": 22,
+          "tp": 3,
+          "fp": 19,
+          "fn": 3,
+          "precision": 0.1364,
+          "recall": 0.5,
+          "f1": 0.2143
+        },
+        "T09": {
+          "support": 0,
+          "predicted": 14,
+          "tp": 0,
+          "fp": 14,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T10": {
+          "support": 0,
+          "predicted": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "LLM v1 (cls-v2·v0.1)": {
+      "n": 100,
+      "judgeable_types": [
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "not_judgeable": [
+        "T01",
+        "T02",
+        "T04",
+        "T05",
+        "T09"
+      ],
+      "macro_f1": 0.3503,
+      "macro_f1_all9": 0.1759,
+      "exact_match": 0.29,
+      "per_type": {
+        "T01": {
+          "support": 2,
+          "predicted": 6,
+          "tp": 0,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T02": {
+          "support": 1,
+          "predicted": 10,
+          "tp": 1,
+          "fp": 9,
+          "fn": 0,
+          "precision": 0.1,
+          "recall": 1.0,
+          "f1": 0.1818
+        },
+        "T03": {
+          "support": 55,
+          "predicted": 70,
+          "tp": 52,
+          "fp": 18,
+          "fn": 3,
+          "precision": 0.7429,
+          "recall": 0.9455,
+          "f1": 0.832
+        },
+        "T04": {
+          "support": 0,
+          "predicted": 8,
+          "tp": 0,
+          "fp": 8,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T05": {
+          "support": 0,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T06": {
+          "support": 8,
+          "predicted": 33,
+          "tp": 3,
+          "fp": 30,
+          "fn": 5,
+          "precision": 0.0909,
+          "recall": 0.375,
+          "f1": 0.1463
+        },
+        "T07": {
+          "support": 24,
+          "predicted": 28,
+          "tp": 11,
+          "fp": 17,
+          "fn": 13,
+          "precision": 0.3929,
+          "recall": 0.4583,
+          "f1": 0.4231
+        },
+        "T08": {
+          "support": 6,
+          "predicted": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T09": {
+          "support": 0,
+          "predicted": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T10": {
+          "support": 0,
+          "predicted": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "LLM v3 (cls-v3·v0.2)": {
+      "n": 100,
+      "judgeable_types": [
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "not_judgeable": [
+        "T01",
+        "T02",
+        "T04",
+        "T05",
+        "T09"
+      ],
+      "macro_f1": 0.4113,
+      "macro_f1_all9": 0.2198,
+      "exact_match": 0.38,
+      "per_type": {
+        "T01": {
+          "support": 2,
+          "predicted": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T02": {
+          "support": 1,
+          "predicted": 5,
+          "tp": 1,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1": 0.3333
+        },
+        "T03": {
+          "support": 55,
+          "predicted": 69,
+          "tp": 53,
+          "fp": 16,
+          "fn": 2,
+          "precision": 0.7681,
+          "recall": 0.9636,
+          "f1": 0.8548
+        },
+        "T04": {
+          "support": 0,
+          "predicted": 5,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T05": {
+          "support": 0,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T06": {
+          "support": 8,
+          "predicted": 18,
+          "tp": 4,
+          "fp": 14,
+          "fn": 4,
+          "precision": 0.2222,
+          "recall": 0.5,
+          "f1": 0.3077
+        },
+        "T07": {
+          "support": 24,
+          "predicted": 34,
+          "tp": 14,
+          "fp": 20,
+          "fn": 10,
+          "precision": 0.4118,
+          "recall": 0.5833,
+          "f1": 0.4828
+        },
+        "T08": {
+          "support": 6,
+          "predicted": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T09": {
+          "support": 0,
+          "predicted": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "T10": {
+          "support": 0,
+          "predicted": 3,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    }
+  },
+  "diffs": {
+    "v3 − A": {
+      "diff": -0.0827,
+      "ci95": [
+        -0.1727,
+        0.0091
+      ],
+      "n_boot": 2000,
+      "seed": 0
+    },
+    "v3 − v1": {
+      "diff": 0.061,
+      "ci95": [
+        -0.0068,
+        0.1271
+      ],
+      "n_boot": 2000,
+      "seed": 0
+    },
+    "v1 − A": {
+      "diff": -0.1437,
+      "ci95": [
+        -0.2349,
+        -0.0469
+      ],
+      "n_boot": 2000,
+      "seed": 0
+    }
+  },
+  "verdict": {
+    "label": "보류 유지",
+    "checks": {
+      "v3_minus_keyword_ge_0.05": false,
+      "v3_minus_v1_ge_0.05": true,
+      "t06_over_prediction_ok": false,
+      "schema_pass_ge_0.99": true
+    },
+    "note": "어느 쪽이든 이번 학기 운영 구조(키워드 잠정 + 사람 검토)는 바꾸지 않는다"
+  },
+  "v3_run": {
+    "schema_pass_rate": 1.0,
+    "evidence_verbatim_rate": 0.84,
+    "failed": 0,
+    "error_codes": {},
+    "latency_ms_p50": 1748.0,
+    "latency_ms_p95": 6345.8,
+    "input_tokens": 261440,
+    "output_tokens": 8951
+  },
+  "gold_counts": {
+    "T01": 2,
+    "T02": 1,
+    "T03": 55,
+    "T04": 0,
+    "T05": 0,
+    "T06": 8,
+    "T07": 24,
+    "T08": 6,
+    "T09": 0,
+    "T10": 0
+  },
+  "gold_empty": 26
+}

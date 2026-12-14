@@ -10,6 +10,7 @@ Steam 비추천 리뷰 근거 기반 불만 분석 (LLMOps 2026-2 기말 프로�
 | `docs/screens_v1.md`, `logs/at_results.log` | 화면·API, 인수 테스트 AT-01~07 |
 | `docs/risk_controls.md` | 위험·통제·증거 표 |
 | `docs/ops_plan_v1.md` | 운영 계획 한 장(비용·지연·용량·복구) |
+| `docs/prompt_v3_plan.md`, `docs/prompt_v3_report.md` | 정의서 v0.2 프롬프트 실험(새 확인셋 100건, 기준 사전 고정) |
 | `docs/decision_log.md` | 단계별 결정 기록 |
 
 - 기획서: LLMOps_ReviewTrace_기획서_장민수_v0.2 (부록 B 로드맵 9–16주차)
