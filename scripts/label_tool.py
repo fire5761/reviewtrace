@@ -5,6 +5,7 @@
   python scripts/label_tool.py --set eval             # 시험셋 200건 → labels/eval_v1_labels.csv
   python scripts/label_tool.py --set holdout          # 14주차 새 확인셋 100건 → labels/eval_v2_labels.csv (정의서 v0.2)
   python scripts/label_tool.py --set dev --relabel    # 7일 뒤 재라벨 → labels/dev_v1_relabel.csv (첫 라벨은 보여 주지 않음)
+  python scripts/label_tool.py --set holdout --relabel  # 14주차-2 사람 자기 일치도 → labels/eval_v2_relabel.csv
   python scripts/label_tool.py --set eval --recheck-min-chars 1000
       # 긴 리뷰 재확인: 1000자 이상만 첫 라벨을 띄운 채 다시 보고 고친다.
       # 라벨 파일의 labels·other_note·uncertain 만 바뀌고, seconds·labeled_at(직접 분류 시간)은 첫 라벨 값을 유지한다.

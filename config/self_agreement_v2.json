@@ -1,0 +1,22 @@
+{
+  "plan": "docs/self_agreement_v2_plan.md",
+  "plan_fixed_at": "2026-12-14T16:18:06+00:00",
+  "first_labels": "labels/eval_v2_labels.csv",
+  "first_freeze": "data/eval/holdout_v2_freeze.json",
+  "relabel": "labels/eval_v2_relabel.csv",
+  "guide_version": "v0.2",
+  "judge_types": [
+    "T03",
+    "T06",
+    "T07",
+    "T08"
+  ],
+  "target": 0.75,
+  "unstable": 0.6,
+  "n_boot": 2000,
+  "seed": 0,
+  "reference_dev_v01": {
+    "first": "labels/dev_v1_labels.csv",
+    "relabel": "labels/dev_v1_relabel.csv"
+  }
+}
