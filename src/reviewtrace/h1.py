@@ -31,3 +31,16 @@ def verdict(llm: float, base_b: float) -> dict:
 def top3(counts: dict, types: list[str]) -> list[str]:
     ranked = sorted(((t, counts.get(t, 0)) for t in types if counts.get(t, 0) > 0), key=lambda x: (-x[1], x[0]))
     return [t for t, _ in ranked[:3]]
+
+
+def holdout_v3_verdict(v3: float, kw: float, v1: float, t06_pred: int, t06_gold: int, schema_rate: float) -> dict:
+    """14주차 프롬프트 v3 실험 판정 (docs/prompt_v3_plan.md 에 실행 전에 고정)."""
+    checks = {
+        "v3_minus_keyword_ge_0.05": round(v3 - kw, 4) >= 0.05,
+        "v3_minus_v1_ge_0.05": round(v3 - v1, 4) >= 0.05,
+        "t06_over_prediction_ok": t06_pred <= (2 * t06_gold if t06_gold else 3),
+        "schema_pass_ge_0.99": schema_rate >= 0.99,
+    }
+    ok = all(checks.values())
+    return {"label": "추가 측정(유망)" if ok else "보류 유지", "checks": checks,
+            "note": "어느 쪽이든 이번 학기 운영 구조(키워드 잠정 + 사람 검토)는 바꾸지 않는다"}

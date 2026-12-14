@@ -3,6 +3,7 @@
 실행:
   python scripts/label_tool.py --set dev              # 개발셋 50건 → labels/dev_v1_labels.csv
   python scripts/label_tool.py --set eval             # 시험셋 200건 → labels/eval_v1_labels.csv
+  python scripts/label_tool.py --set holdout          # 14주차 새 확인셋 100건 → labels/eval_v2_labels.csv (정의서 v0.2)
   python scripts/label_tool.py --set dev --relabel    # 7일 뒤 재라벨 → labels/dev_v1_relabel.csv (첫 라벨은 보여 주지 않음)
   python scripts/label_tool.py --set eval --recheck-min-chars 1000
       # 긴 리뷰 재확인: 1000자 이상만 첫 라벨을 띄운 채 다시 보고 고친다.
@@ -36,7 +37,7 @@ from reviewtrace.labeling import (label_path, load_items, load_types, make_row, 
                                   write_labels, write_recheck, write_timing_log)
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--set", choices=["dev", "eval"], required=True)
+ap.add_argument("--set", choices=["dev", "eval", "holdout"], required=True)
 ap.add_argument("--relabel", action="store_true")
 ap.add_argument("--recheck-min-chars", type=int, default=0)
 ap.add_argument("--recheck-tag", default="")

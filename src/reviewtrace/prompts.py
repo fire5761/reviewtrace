@@ -3,6 +3,8 @@
 - cls-v1: 라벨링 규칙 + 유형별 정의·포함
 - cls-v2: cls-v1 + 유형별 경계 + 정의서 3절 헷갈리는 사례(합성 예시)
   두 버전의 차이는 '경계·사례를 넣었는가' 하나다 (1주차: 한 번에 하나만 바꾼다).
+- cls-v3 (14주차 실험): cls-v2 와 같은 구성을 정의서 v0.2 로 만든다. 정의서 v0.2 의 라벨링 규칙 8–11 도
+  규칙 7–10 으로 덧붙인다. cls-v2 와의 차이는 '정의서 v0.1 → v0.2' 하나다.
 - 출력 계약은 기획서 A4를 따른다. review_id·model·prompt_version·status 는 코드가 붙인다.
 """
 from __future__ import annotations
@@ -12,10 +14,10 @@ import json
 import re
 from pathlib import Path
 
-from .labeling import load_types, parse_guide
+from .labeling import load_types, parse_guide, parse_rules
 
 TYPE_IDS = [f"T{i:02d}" for i in range(1, 11)]
-VERSIONS = ("cls-v1", "cls-v2")
+VERSIONS = ("cls-v1", "cls-v2", "cls-v3")
 MAX_EVIDENCE = 200
 
 RULES = """너는 Steam 비추천 리뷰에서 불만 유형을 고르는 분류기다.
@@ -76,6 +78,8 @@ def build_prompt(root: Path, version: str, guide_version: str | None = None) -> 
         raise ValueError(f"알 수 없는 프롬프트 버전: {version}")
     types = load_types(root)
     gv = guide_version or types["guide_version"]
+    if version == "cls-v3" and gv != "v0.2":
+        raise ValueError("cls-v3 는 정의서 v0.2 로만 만든다")
     md = (root / "docs" / f"type_definition_{gv}.md").read_text(encoding="utf-8")
     guide = parse_guide(md)
     names = {t["id"]: t["name"] for t in types["types"]}
@@ -83,13 +87,19 @@ def build_prompt(root: Path, version: str, guide_version: str | None = None) -> 
     for tid in TYPE_IDS:
         g = guide[tid]
         line = f"- {tid} {names[tid]}: {g['definition']} (포함: {g['include']})"
-        if version == "cls-v2":
+        if version in ("cls-v2", "cls-v3"):
             boundary = re.sub(r"\s+", " ", g["boundary"])
+            if version == "cls-v3":  # 정의서 규칙 번호 참조는 프롬프트 번호와 달라서 뺀다
+                boundary = re.sub(r"\s*\(규칙 \d+\)", "", boundary)
             line += f" / 경계: {boundary}"
         lines.append(line)
-    parts = [RULES, "유형", "\n".join(lines)]
-    if version == "cls-v2":
-        cases = "\n".join(f"- {r} → {lab} ({why})" for r, lab, why in _tricky_cases(md, names))
+    rules = RULES
+    if version == "cls-v3":
+        extra = [re.sub(r"^\d+\.\s*\(v0\.2\)\s*", "", r).replace("`", "") for r in parse_rules(md, "(v0.2)")]
+        rules += "\n" + "\n".join(f"{7 + i}. {r}" for i, r in enumerate(extra))
+    parts = [rules, "유형", "\n".join(lines)]
+    if version in ("cls-v2", "cls-v3"):
+        cases = "\n".join(f"- {r} → {lab} ({why.replace('(v0.2) ', '')})" for r, lab, why in _tricky_cases(md, names))
         parts += ["헷갈리는 사례 (합성 예시)", cases]
     notes = types["other_notes"]
     parts.append(OUTPUT.format(max=MAX_EVIDENCE, notes=", ".join(notes)))

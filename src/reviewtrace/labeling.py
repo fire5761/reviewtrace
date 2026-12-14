@@ -22,11 +22,12 @@ LABEL_FIELDS = ("review_id", "split", "labels", "other_note", "uncertain", "guid
 SETS = {  # --set 값 → (ID 파일, 라벨 파일의 split 값)
     "dev": ("dev_v1_ids.csv", "dev"),
     "eval": ("eval_v1_ids.csv", "test"),
+    "holdout": ("eval_v2_ids.csv", "holdout"),  # 14주차 새 확인셋(프롬프트 v3 실험)
 }
 
 
 def label_path(root: Path, set_name: str, relabel: bool = False) -> Path:
-    base = "dev_v1" if set_name == "dev" else "eval_v1"
+    base = {"dev": "dev_v1", "eval": "eval_v1", "holdout": "eval_v2"}[set_name]
     return root / "labels" / f"{base}_{'relabel' if relabel else 'labels'}.csv"
 
 
@@ -59,8 +60,11 @@ def parse_guide(md_text: str) -> dict[str, dict]:
 
 
 def load_translations(root: Path) -> dict[str, str]:
-    p = root / "data" / "clean" / "translations_ko.jsonl"
-    return {r["review_id"]: r["ko"] for r in read_jsonl(p)} if p.exists() else {}
+    """참고용 번역. translations_ko.jsonl(6·7단계) 과 translations_ko_*.jsonl(14주차 확인셋, 로컬 qwen3) 을 모두 읽는다."""
+    out = {}
+    for p in sorted((root / "data" / "clean").glob("translations_ko*.jsonl")):
+        out.update({r["review_id"]: r["ko"] for r in read_jsonl(p)})
+    return out
 
 
 def load_items(root: Path, set_name: str, relabel: bool = False) -> list[dict]:

@@ -141,3 +141,59 @@ def run(root: Path) -> dict:
                "game": main["name"], "appid": main["appid"], **summary}
     (sd / "split_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     return summary
+
+
+HOLDOUT_SEED = 20261214
+
+
+def build_holdout(rows: list[dict], bundles: dict, exclude_ids: set[str], n_each: int = 50,
+                  seed: int = HOLDOUT_SEED) -> tuple[list[dict], dict]:
+    """14주차 새 확인셋 eval-v2: 묶음 A·B 에서 개발셋·시험셋에 없는 리뷰로 n_each 건씩, 5단계와 같은 층화."""
+    rng = random.Random(seed)
+    pools = defaultdict(list)
+    for r in rows:
+        if str(r["recommendationid"]) in exclude_ids:
+            continue
+        d = _day(r["timestamp_created"])
+        for name, (s_, e_) in bundles.items():
+            if s_ <= d <= e_:
+                pools[name].append(r)
+    out = []
+    for name in sorted(bundles):
+        for r in stratified_sample(pools[name], n_each, rng):
+            out.append({"review_id": str(r["recommendationid"]), "split": "eval-v2", "period": name,
+                        "language": r["language"], "playtime_bucket": playtime_bucket(r.get("playtime_at_review_min")),
+                        "created_utc": _day(r["timestamp_created"])})
+    ids = [x["review_id"] for x in out]
+    summary = {"seed": seed, "pool_after_exclusion": {k: len(v) for k, v in sorted(pools.items())},
+               "counts": dict(Counter(x["period"] for x in out)),
+               "overlap_with_excluded": len(set(ids) & exclude_ids), "duplicate_ids": len(ids) - len(set(ids)),
+               "language": dict(Counter(x["language"] for x in out)),
+               "playtime": dict(Counter(x["playtime_bucket"] for x in out))}
+    return out, summary
+
+
+def run_holdout(root: Path) -> dict:
+    m = json.loads((root / "data" / "manifest" / "data_manifest.json").read_text(encoding="utf-8"))
+    main = next(g for g in m["games"] if g["role"] == "main")
+    ch = main["t1_pair"]["chosen"]
+    win = {w["patch_date"]: w for w in main["windows"]}
+    bundles = {"A": (win[ch["A"]]["start"], win[ch["A"]]["end"]),
+               "B": (win[ch["B"]]["start"], win[ch["B"]]["end"])}
+    sd = root / "data" / "splits"
+    exclude = set()
+    for f in ("dev_v1_ids.csv", "eval_v1_ids.csv"):
+        with (sd / f).open(encoding="utf-8") as fh:
+            exclude |= {r["review_id"] for r in csv.DictReader(fh)}
+    out_path = sd / "eval_v2_ids.csv"
+    if out_path.exists():
+        raise RuntimeError("eval_v2_ids.csv 가 이미 있다. 확인셋은 한 번만 뽑는다")
+    rows = read_jsonl(root / "data" / "clean" / f"{main['appid']}_negative_clean.jsonl")
+    out, summary = build_holdout(rows, bundles, exclude)
+    if summary["overlap_with_excluded"] or summary["duplicate_ids"]:
+        raise RuntimeError(f"ID 중복 발생: {summary}")
+    write_csv(out_path, out)
+    summary = {"created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "game": main["name"],
+               "purpose": "14주차 프롬프트 v3 실험 확인셋 (시험셋 eval-v1 재사용을 피함)", **summary}
+    (sd / "eval_v2_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return summary
