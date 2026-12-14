@@ -1,0 +1,25 @@
+{
+ "created_at": "2026-12-14T13:24:09+00:00",
+ "game": "Hollow Knight: Silksong",
+ "purpose": "14주차 프롬프트 v3 실험 확인셋 (시험셋 eval-v1 재사용을 피함)",
+ "seed": 20261214,
+ "pool_after_exclusion": {
+  "A": 468,
+  "B": 356
+ },
+ "counts": {
+  "A": 50,
+  "B": 50
+ },
+ "overlap_with_excluded": 0,
+ "duplicate_ids": 0,
+ "language": {
+  "english": 95,
+  "koreana": 5
+ },
+ "playtime": {
+  "2-20h": 30,
+  "20h이상": 67,
+  "2h미만": 3
+ }
+}
