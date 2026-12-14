@@ -30,6 +30,7 @@ CFG = json.loads((ROOT / "config" / "self_agreement_v2.json").read_text(encoding
 OUT_JSON = ROOT / "data" / "eval" / "self_agreement_v2.json"
 OUT_MD = ROOT / "docs" / "self_agreement_v2_report.md"
 LOG = ROOT / "logs" / "w14_self_agreement.log"
+PLANNED_GAP_H = 36  # 계획: 12.16 오전 재라벨, 첫 라벨(12.14 밤) 뒤 약 36시간 (docs/self_agreement_v2_plan.md 2절)
 
 
 def rows(p: Path) -> dict[str, dict]:
@@ -170,6 +171,10 @@ def write_report(o: dict) -> str:
               f"- 0.75 이상 → 목표 유지 / 0.60 이상 0.75 미만 → 목표 재설정 / 0.60 미만 → 정의서 정리 먼저. 이번 값 {o['self_macro_f1']:.3f} → **{v['label']}**.",
               "- 이 값은 상한으로 읽는다. 0.75 이상이어도 '도달 가능'이 아니라 '목표를 낮출 근거가 없다'는 뜻이다.",
               "- 개발셋 v0.1 값(11단계)과의 차이에는 정의서 버전(v0.1→v0.2)과 간격(8.1일→이번 간격)이 섞여 있어, 정의서 개정 효과만으로 읽지 않는다.",
+              *(["", f"**계획과 다른 점.** 재라벨을 계획(12.16 오전, 첫 라벨 뒤 약 {PLANNED_GAP_H}시간)보다 이르게 했다"
+                  f"(간격 중앙값 {o['gap_hours_median']}시간). 기억 효과가 더 클 수 있어 이번 값은 더 느슨한 상한이다. "
+                  "그래서 0.75 미만이면 목표가 라벨 일관성보다 높게 잡혔다는 근거가 오히려 강해지고, 0.75 이상이면 목표를 낮출 근거가 없다는 뜻일 뿐이다. "
+                  "판정 기준과 경계값은 바꾸지 않았다.", ""] if o["gap_hours_median"] < PLANNED_GAP_H - 12 else []),
               "- 이번 학기 운영 구조(키워드 잠정 + 사람 검토, LLM은 참고)는 이 결과로 바꾸지 않는다.",
               "- 한계: 같은 사람의 일치도이고 간격이 짧아 기억 효과로 높게 나올 수 있다(상한으로 읽는다). "
               "다른 사람과의 일치도는 보통 더 낮다. 100건이라 작은 유형(T06·T08)은 몇 건에 크게 흔들린다.", "",

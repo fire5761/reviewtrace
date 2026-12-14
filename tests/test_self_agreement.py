@@ -84,3 +84,14 @@ def test_score_and_report_render():
     assert o["gap_hours_median"] == 36.0
     md = w14sa.write_report(o)
     assert "판정:" in md and "A 키워드" in md and "T08 스토리·연출" in md
+    assert "계획과 다른 점" not in md  # 36시간 간격이면 계획대로
+
+
+def test_report_notes_early_relabel():
+    first = {str(i): _row(i, "T03", "2026-12-14T14:30:00+00:00") for i in range(1, 5)}
+    relabel = {str(i): _row(i, "T03", "2026-12-14T23:30:00+00:00") for i in range(1, 5)}
+    cfg = {"judge_types": JT, "n_boot": 50, "seed": 0, "plan": "p.md", "plan_fixed_at": "x",
+           "target": 0.75, "unstable": 0.60}
+    o = w14sa.score(first, relabel, cfg, {"results": {}}, None)
+    assert o["gap_hours_median"] == 9.0
+    assert "계획과 다른 점" in w14sa.write_report(o)
