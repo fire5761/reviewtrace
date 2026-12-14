@@ -159,6 +159,13 @@ def write_report(o: dict) -> str:
               f"| 사람 자기 일치 | {o['self_macro_f1']:.3f} | 100% |"]
     for x in keys:
         lines.append(f"| {x} | {m[x]['macro_f1']:.3f} | {m[x]['ratio_to_self']:.0%} |")
+    kw = next((x for x in keys if "키워드" in x), None)
+    if kw:
+        S = o["self_macro_f1"]
+        lines += ["", "**간격 나누기 (목표 → 사람 → 방법).** "
+                  f"① 목표 − 사람 자기 일치 = {o['target'] - S:+.3f}: 라벨 일관성 쪽 몫(음수면 목표가 사람 일치도 아래). "
+                  f"② 사람 자기 일치 − 키워드 = {S - m[kw]['macro_f1']:+.3f}: 방법 쪽 몫. "
+                  "②가 어디서 생기는지는 `docs/error_breakdown_v1.md`(유형별 오탐·누락 분해)에 있다."]
     lines += ["", "## 5. 해석 (기준은 재라벨 전에 고정)", "",
               f"- 0.75 이상 → 목표 유지 / 0.60 이상 0.75 미만 → 목표 재설정 / 0.60 미만 → 정의서 정리 먼저. 이번 값 {o['self_macro_f1']:.3f} → **{v['label']}**.",
               "- 이 값은 상한으로 읽는다. 0.75 이상이어도 '도달 가능'이 아니라 '목표를 낮출 근거가 없다'는 뜻이다.",

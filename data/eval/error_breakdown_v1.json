@@ -1,0 +1,1110 @@
+{
+  "generated_at": "2026-12-14T18:18:30+00:00",
+  "sets": {
+    "시험셋": {
+      "n": 200,
+      "judge_types": [
+        "T02",
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "batch_run": "batch_s10-20261130T034124Z",
+      "gold_support": {
+        "T02": 6,
+        "T03": 131,
+        "T06": 12,
+        "T07": 21,
+        "T08": 24
+      },
+      "gold_empty": 46,
+      "methods": {
+        "A 키워드": {
+          "macro_f1": 0.38,
+          "total_loss": 0.62,
+          "loss_fp": 0.4269,
+          "loss_fn": 0.1931,
+          "per_type": {
+            "T02": {
+              "tp": 4,
+              "fp": 9,
+              "fn": 2,
+              "support": 6,
+              "predicted": 13,
+              "f1": 0.4211,
+              "loss": 0.1158,
+              "loss_fp": 0.0947,
+              "loss_fn": 0.0211,
+              "direction": "과다 예측"
+            },
+            "T03": {
+              "tp": 96,
+              "fp": 7,
+              "fn": 35,
+              "support": 131,
+              "predicted": 103,
+              "f1": 0.8205,
+              "loss": 0.0359,
+              "loss_fp": 0.006,
+              "loss_fn": 0.0299,
+              "direction": "수는 비슷(혼동)"
+            },
+            "T06": {
+              "tp": 4,
+              "fp": 19,
+              "fn": 8,
+              "support": 12,
+              "predicted": 23,
+              "f1": 0.2286,
+              "loss": 0.1543,
+              "loss_fp": 0.1086,
+              "loss_fn": 0.0457,
+              "direction": "과다 예측"
+            },
+            "T07": {
+              "tp": 5,
+              "fp": 36,
+              "fn": 16,
+              "support": 21,
+              "predicted": 41,
+              "f1": 0.1613,
+              "loss": 0.1677,
+              "loss_fp": 0.1161,
+              "loss_fn": 0.0516,
+              "direction": "과다 예측"
+            },
+            "T08": {
+              "tp": 9,
+              "fp": 34,
+              "fn": 15,
+              "support": 24,
+              "predicted": 43,
+              "f1": 0.2687,
+              "loss": 0.1463,
+              "loss_fp": 0.1015,
+              "loss_fn": 0.0448,
+              "direction": "과다 예측"
+            }
+          },
+          "fp_sources": {
+            "T02": {
+              "fp": 9,
+              "gold_empty": 0,
+              "gold_other": 9,
+              "gold_types_of_other": {
+                "T03": 8,
+                "T07": 3,
+                "T08": 2,
+                "T06": 1
+              }
+            },
+            "T03": {
+              "fp": 7,
+              "gold_empty": 2,
+              "gold_other": 5,
+              "gold_types_of_other": {
+                "T08": 3,
+                "T07": 2,
+                "T09": 1
+              }
+            },
+            "T06": {
+              "fp": 19,
+              "gold_empty": 0,
+              "gold_other": 19,
+              "gold_types_of_other": {
+                "T03": 15,
+                "T08": 5,
+                "T07": 3,
+                "T02": 2,
+                "T01": 1,
+                "T09": 1
+              }
+            },
+            "T07": {
+              "fp": 36,
+              "gold_empty": 2,
+              "gold_other": 34,
+              "gold_types_of_other": {
+                "T03": 33,
+                "T08": 13,
+                "T06": 3,
+                "T09": 2,
+                "T02": 1
+              }
+            },
+            "T08": {
+              "fp": 34,
+              "gold_empty": 2,
+              "gold_other": 32,
+              "gold_types_of_other": {
+                "T03": 32,
+                "T06": 2,
+                "T07": 1
+              }
+            }
+          },
+          "fn_sinks": {
+            "T02": {
+              "fn": 2,
+              "pred_empty": 0,
+              "pred_other": 2,
+              "pred_types_instead": {
+                "T06": 1,
+                "T01": 1
+              }
+            },
+            "T03": {
+              "fn": 35,
+              "pred_empty": 23,
+              "pred_other": 12,
+              "pred_types_instead": {
+                "T08": 5,
+                "T07": 3,
+                "T02": 3,
+                "T06": 1,
+                "T09": 1
+              }
+            },
+            "T06": {
+              "fn": 8,
+              "pred_empty": 3,
+              "pred_other": 5,
+              "pred_types_instead": {
+                "T03": 3,
+                "T08": 2,
+                "T02": 1
+              }
+            },
+            "T07": {
+              "fn": 16,
+              "pred_empty": 6,
+              "pred_other": 10,
+              "pred_types_instead": {
+                "T03": 9,
+                "T09": 4,
+                "T06": 2,
+                "T02": 2,
+                "T04": 1,
+                "T08": 1,
+                "T10": 1
+              }
+            },
+            "T08": {
+              "fn": 15,
+              "pred_empty": 2,
+              "pred_other": 13,
+              "pred_types_instead": {
+                "T03": 12,
+                "T07": 7,
+                "T06": 3,
+                "T09": 2,
+                "T04": 1,
+                "T02": 1
+              }
+            }
+          },
+          "one_review_effect": {
+            "T02": 0.0158,
+            "T03": 0.001,
+            "T06": 0.0098,
+            "T07": 0.0058,
+            "T08": 0.0051
+          },
+          "cardinality": {
+            "gold_mean": 0.97,
+            "pred_mean": 1.115,
+            "gold_empty_rate": 0.24,
+            "pred_empty_rate": 0.385
+          },
+          "ci95": [
+            0.2855,
+            0.4614
+          ]
+        },
+        "B BERTopic": {
+          "macro_f1": 0.3211,
+          "total_loss": 0.6789,
+          "loss_fp": 0.1857,
+          "loss_fn": 0.4932,
+          "per_type": {
+            "T02": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 6,
+              "support": 6,
+              "predicted": 0,
+              "f1": 0.0,
+              "loss": 0.2,
+              "loss_fp": 0.0,
+              "loss_fn": 0.2,
+              "direction": "누락"
+            },
+            "T03": {
+              "tp": 117,
+              "fp": 41,
+              "fn": 14,
+              "support": 131,
+              "predicted": 158,
+              "f1": 0.8097,
+              "loss": 0.0381,
+              "loss_fp": 0.0284,
+              "loss_fn": 0.0097,
+              "direction": "수는 비슷(혼동)"
+            },
+            "T06": {
+              "tp": 1,
+              "fp": 7,
+              "fn": 11,
+              "support": 12,
+              "predicted": 8,
+              "f1": 0.1,
+              "loss": 0.18,
+              "loss_fp": 0.07,
+              "loss_fn": 0.11,
+              "direction": "누락"
+            },
+            "T07": {
+              "tp": 5,
+              "fp": 9,
+              "fn": 16,
+              "support": 21,
+              "predicted": 14,
+              "f1": 0.2857,
+              "loss": 0.1429,
+              "loss_fp": 0.0514,
+              "loss_fn": 0.0914,
+              "direction": "누락"
+            },
+            "T08": {
+              "tp": 8,
+              "fp": 7,
+              "fn": 16,
+              "support": 24,
+              "predicted": 15,
+              "f1": 0.4103,
+              "loss": 0.1179,
+              "loss_fp": 0.0359,
+              "loss_fn": 0.0821,
+              "direction": "누락"
+            }
+          },
+          "fp_sources": {
+            "T02": {
+              "fp": 0,
+              "gold_empty": 0,
+              "gold_other": 0,
+              "gold_types_of_other": {}
+            },
+            "T03": {
+              "fp": 41,
+              "gold_empty": 28,
+              "gold_other": 13,
+              "gold_types_of_other": {
+                "T07": 6,
+                "T08": 3,
+                "T02": 3,
+                "T06": 2,
+                "T09": 2,
+                "T01": 1
+              }
+            },
+            "T06": {
+              "fp": 7,
+              "gold_empty": 1,
+              "gold_other": 6,
+              "gold_types_of_other": {
+                "T03": 6,
+                "T08": 3,
+                "T07": 2
+              }
+            },
+            "T07": {
+              "fp": 9,
+              "gold_empty": 1,
+              "gold_other": 8,
+              "gold_types_of_other": {
+                "T03": 7,
+                "T08": 5,
+                "T09": 1
+              }
+            },
+            "T08": {
+              "fp": 7,
+              "gold_empty": 3,
+              "gold_other": 4,
+              "gold_types_of_other": {
+                "T03": 3,
+                "T01": 1
+              }
+            }
+          },
+          "fn_sinks": {
+            "T02": {
+              "fn": 6,
+              "pred_empty": 3,
+              "pred_other": 3,
+              "pred_types_instead": {
+                "T03": 3,
+                "T09": 1
+              }
+            },
+            "T03": {
+              "fn": 14,
+              "pred_empty": 14,
+              "pred_other": 0,
+              "pred_types_instead": {}
+            },
+            "T06": {
+              "fn": 11,
+              "pred_empty": 3,
+              "pred_other": 8,
+              "pred_types_instead": {
+                "T03": 8,
+                "T09": 1
+              }
+            },
+            "T07": {
+              "fn": 16,
+              "pred_empty": 2,
+              "pred_other": 14,
+              "pred_types_instead": {
+                "T03": 14,
+                "T09": 3,
+                "T06": 1
+              }
+            },
+            "T08": {
+              "fn": 16,
+              "pred_empty": 2,
+              "pred_other": 14,
+              "pred_types_instead": {
+                "T03": 14,
+                "T07": 2,
+                "T09": 2
+              }
+            }
+          },
+          "one_review_effect": {
+            "T02": 0.0571,
+            "T03": 0.0008,
+            "T06": 0.0181,
+            "T07": 0.0095,
+            "T08": 0.0079
+          },
+          "cardinality": {
+            "gold_mean": 0.97,
+            "pred_mean": 0.975,
+            "gold_empty_rate": 0.24,
+            "pred_empty_rate": 0.2
+          },
+          "ci95": [
+            0.2389,
+            0.4037
+          ]
+        },
+        "LLM v1": {
+          "macro_f1": 0.3543,
+          "total_loss": 0.6457,
+          "loss_fp": 0.4096,
+          "loss_fn": 0.236,
+          "per_type": {
+            "T02": {
+              "tp": 5,
+              "fp": 12,
+              "fn": 1,
+              "support": 6,
+              "predicted": 17,
+              "f1": 0.4348,
+              "loss": 0.113,
+              "loss_fp": 0.1043,
+              "loss_fn": 0.0087,
+              "direction": "과다 예측"
+            },
+            "T03": {
+              "tp": 119,
+              "fp": 15,
+              "fn": 12,
+              "support": 131,
+              "predicted": 134,
+              "f1": 0.8981,
+              "loss": 0.0204,
+              "loss_fp": 0.0113,
+              "loss_fn": 0.0091,
+              "direction": "수는 비슷(혼동)"
+            },
+            "T06": {
+              "tp": 1,
+              "fp": 46,
+              "fn": 11,
+              "support": 12,
+              "predicted": 47,
+              "f1": 0.0339,
+              "loss": 0.1932,
+              "loss_fp": 0.1559,
+              "loss_fn": 0.0373,
+              "direction": "과다 예측"
+            },
+            "T07": {
+              "tp": 11,
+              "fp": 52,
+              "fn": 10,
+              "support": 21,
+              "predicted": 63,
+              "f1": 0.2619,
+              "loss": 0.1476,
+              "loss_fp": 0.1238,
+              "loss_fn": 0.0238,
+              "direction": "과다 예측"
+            },
+            "T08": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 22,
+              "support": 24,
+              "predicted": 4,
+              "f1": 0.1429,
+              "loss": 0.1714,
+              "loss_fp": 0.0143,
+              "loss_fn": 0.1571,
+              "direction": "누락"
+            }
+          },
+          "fp_sources": {
+            "T02": {
+              "fp": 12,
+              "gold_empty": 2,
+              "gold_other": 10,
+              "gold_types_of_other": {
+                "T03": 9,
+                "T08": 2,
+                "T06": 1
+              }
+            },
+            "T03": {
+              "fp": 15,
+              "gold_empty": 8,
+              "gold_other": 7,
+              "gold_types_of_other": {
+                "T07": 3,
+                "T08": 2,
+                "T02": 2
+              }
+            },
+            "T06": {
+              "fp": 46,
+              "gold_empty": 2,
+              "gold_other": 44,
+              "gold_types_of_other": {
+                "T03": 41,
+                "T08": 6,
+                "T07": 4,
+                "T01": 1,
+                "T02": 1
+              }
+            },
+            "T07": {
+              "fp": 52,
+              "gold_empty": 12,
+              "gold_other": 40,
+              "gold_types_of_other": {
+                "T03": 37,
+                "T08": 9,
+                "T06": 5,
+                "T09": 1
+              }
+            },
+            "T08": {
+              "fp": 2,
+              "gold_empty": 0,
+              "gold_other": 2,
+              "gold_types_of_other": {
+                "T03": 2,
+                "T06": 1
+              }
+            }
+          },
+          "fn_sinks": {
+            "T02": {
+              "fn": 1,
+              "pred_empty": 0,
+              "pred_other": 1,
+              "pred_types_instead": {
+                "T01": 1
+              }
+            },
+            "T03": {
+              "fn": 12,
+              "pred_empty": 7,
+              "pred_other": 5,
+              "pred_types_instead": {
+                "T06": 2,
+                "T07": 2,
+                "T02": 2,
+                "T04": 1
+              }
+            },
+            "T06": {
+              "fn": 11,
+              "pred_empty": 1,
+              "pred_other": 10,
+              "pred_types_instead": {
+                "T07": 6,
+                "T03": 6,
+                "T02": 2,
+                "T08": 2,
+                "T04": 1,
+                "T01": 1
+              }
+            },
+            "T07": {
+              "fn": 10,
+              "pred_empty": 2,
+              "pred_other": 8,
+              "pred_types_instead": {
+                "T03": 7,
+                "T06": 4,
+                "T04": 2,
+                "T01": 1
+              }
+            },
+            "T08": {
+              "fn": 22,
+              "pred_empty": 2,
+              "pred_other": 20,
+              "pred_types_instead": {
+                "T03": 17,
+                "T07": 9,
+                "T06": 6,
+                "T04": 3,
+                "T02": 2,
+                "T10": 1,
+                "T01": 1
+              }
+            }
+          },
+          "one_review_effect": {
+            "T02": 0.013,
+            "T03": 0.0008,
+            "T06": 0.0066,
+            "T07": 0.0041,
+            "T08": 0.0128
+          },
+          "cardinality": {
+            "gold_mean": 0.97,
+            "pred_mean": 1.325,
+            "gold_empty_rate": 0.24,
+            "pred_empty_rate": 0.225
+          },
+          "ci95": [
+            0.281,
+            0.4244
+          ]
+        }
+      },
+      "checked_against_report": {
+        "A 키워드": 0.38,
+        "B BERTopic": 0.3211,
+        "LLM v1": 0.3543
+      }
+    },
+    "확인셋": {
+      "n": 100,
+      "judge_types": [
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "batch_run": "batch_s10-20261130T034124Z",
+      "gold_support": {
+        "T03": 55,
+        "T06": 8,
+        "T07": 24,
+        "T08": 6
+      },
+      "gold_empty": 26,
+      "methods": {
+        "A 키워드": {
+          "macro_f1": 0.494,
+          "total_loss": 0.506,
+          "loss_fp": 0.3567,
+          "loss_fn": 0.1493,
+          "per_type": {
+            "T03": {
+              "tp": 46,
+              "fp": 9,
+              "fn": 9,
+              "support": 55,
+              "predicted": 55,
+              "f1": 0.8364,
+              "loss": 0.0409,
+              "loss_fp": 0.0205,
+              "loss_fn": 0.0205,
+              "direction": "수는 비슷(혼동)"
+            },
+            "T06": {
+              "tp": 5,
+              "fp": 8,
+              "fn": 3,
+              "support": 8,
+              "predicted": 13,
+              "f1": 0.4762,
+              "loss": 0.131,
+              "loss_fp": 0.0952,
+              "loss_fn": 0.0357,
+              "direction": "과다 예측"
+            },
+            "T07": {
+              "tp": 11,
+              "fp": 14,
+              "fn": 13,
+              "support": 24,
+              "predicted": 25,
+              "f1": 0.449,
+              "loss": 0.1378,
+              "loss_fp": 0.0714,
+              "loss_fn": 0.0663,
+              "direction": "수는 비슷(혼동)"
+            },
+            "T08": {
+              "tp": 3,
+              "fp": 19,
+              "fn": 3,
+              "support": 6,
+              "predicted": 22,
+              "f1": 0.2143,
+              "loss": 0.1964,
+              "loss_fp": 0.1696,
+              "loss_fn": 0.0268,
+              "direction": "과다 예측"
+            }
+          },
+          "fp_sources": {
+            "T03": {
+              "fp": 9,
+              "gold_empty": 1,
+              "gold_other": 8,
+              "gold_types_of_other": {
+                "T07": 5,
+                "T06": 2,
+                "T08": 2
+              }
+            },
+            "T06": {
+              "fp": 8,
+              "gold_empty": 0,
+              "gold_other": 8,
+              "gold_types_of_other": {
+                "T03": 5,
+                "T01": 2,
+                "T08": 1,
+                "T07": 1
+              }
+            },
+            "T07": {
+              "fp": 14,
+              "gold_empty": 2,
+              "gold_other": 12,
+              "gold_types_of_other": {
+                "T03": 11,
+                "T08": 2,
+                "T06": 1
+              }
+            },
+            "T08": {
+              "fp": 19,
+              "gold_empty": 2,
+              "gold_other": 17,
+              "gold_types_of_other": {
+                "T03": 15,
+                "T07": 7,
+                "T06": 2,
+                "T01": 1
+              }
+            }
+          },
+          "fn_sinks": {
+            "T03": {
+              "fn": 9,
+              "pred_empty": 7,
+              "pred_other": 2,
+              "pred_types_instead": {
+                "T02": 1,
+                "T07": 1
+              }
+            },
+            "T06": {
+              "fn": 3,
+              "pred_empty": 0,
+              "pred_other": 3,
+              "pred_types_instead": {
+                "T03": 3,
+                "T08": 1,
+                "T07": 1
+              }
+            },
+            "T07": {
+              "fn": 13,
+              "pred_empty": 5,
+              "pred_other": 8,
+              "pred_types_instead": {
+                "T03": 7,
+                "T08": 5,
+                "T02": 3,
+                "T09": 2,
+                "T01": 2,
+                "T06": 2,
+                "T04": 1
+              }
+            },
+            "T08": {
+              "fn": 3,
+              "pred_empty": 1,
+              "pred_other": 2,
+              "pred_types_instead": {
+                "T06": 1,
+                "T03": 1,
+                "T04": 1,
+                "T07": 1
+              }
+            }
+          },
+          "one_review_effect": {
+            "T03": 0.0026,
+            "T06": 0.0173,
+            "T07": 0.0078,
+            "T08": 0.0154
+          },
+          "cardinality": {
+            "gold_mean": 0.93,
+            "pred_mean": 1.15,
+            "gold_empty_rate": 0.28,
+            "pred_empty_rate": 0.37
+          },
+          "ci95": [
+            0.399,
+            0.5689
+          ]
+        },
+        "LLM v1": {
+          "macro_f1": 0.3503,
+          "total_loss": 0.6497,
+          "loss_fp": 0.3363,
+          "loss_fn": 0.3133,
+          "per_type": {
+            "T03": {
+              "tp": 52,
+              "fp": 18,
+              "fn": 3,
+              "support": 55,
+              "predicted": 70,
+              "f1": 0.832,
+              "loss": 0.042,
+              "loss_fp": 0.036,
+              "loss_fn": 0.006,
+              "direction": "수는 비슷(혼동)"
+            },
+            "T06": {
+              "tp": 3,
+              "fp": 30,
+              "fn": 5,
+              "support": 8,
+              "predicted": 33,
+              "f1": 0.1463,
+              "loss": 0.2134,
+              "loss_fp": 0.1829,
+              "loss_fn": 0.0305,
+              "direction": "과다 예측"
+            },
+            "T07": {
+              "tp": 11,
+              "fp": 17,
+              "fn": 13,
+              "support": 24,
+              "predicted": 28,
+              "f1": 0.4231,
+              "loss": 0.1442,
+              "loss_fp": 0.0817,
+              "loss_fn": 0.0625,
+              "direction": "수는 비슷(혼동)"
+            },
+            "T08": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 6,
+              "support": 6,
+              "predicted": 1,
+              "f1": 0.0,
+              "loss": 0.25,
+              "loss_fp": 0.0357,
+              "loss_fn": 0.2143,
+              "direction": "누락"
+            }
+          },
+          "fp_sources": {
+            "T03": {
+              "fp": 18,
+              "gold_empty": 5,
+              "gold_other": 13,
+              "gold_types_of_other": {
+                "T07": 10,
+                "T08": 2,
+                "T06": 1
+              }
+            },
+            "T06": {
+              "fp": 30,
+              "gold_empty": 2,
+              "gold_other": 28,
+              "gold_types_of_other": {
+                "T03": 22,
+                "T07": 9,
+                "T01": 2
+              }
+            },
+            "T07": {
+              "fp": 17,
+              "gold_empty": 3,
+              "gold_other": 14,
+              "gold_types_of_other": {
+                "T03": 12,
+                "T06": 3,
+                "T08": 3
+              }
+            },
+            "T08": {
+              "fp": 1,
+              "gold_empty": 1,
+              "gold_other": 0,
+              "gold_types_of_other": {}
+            }
+          },
+          "fn_sinks": {
+            "T03": {
+              "fn": 3,
+              "pred_empty": 1,
+              "pred_other": 2,
+              "pred_types_instead": {
+                "T01": 1,
+                "T02": 1,
+                "T07": 1
+              }
+            },
+            "T06": {
+              "fn": 5,
+              "pred_empty": 0,
+              "pred_other": 5,
+              "pred_types_instead": {
+                "T02": 2,
+                "T07": 2,
+                "T03": 2,
+                "T04": 2,
+                "T01": 1
+              }
+            },
+            "T07": {
+              "fn": 13,
+              "pred_empty": 0,
+              "pred_other": 13,
+              "pred_types_instead": {
+                "T03": 12,
+                "T06": 9,
+                "T02": 3,
+                "T01": 3
+              }
+            },
+            "T08": {
+              "fn": 6,
+              "pred_empty": 0,
+              "pred_other": 6,
+              "pred_types_instead": {
+                "T03": 5,
+                "T07": 4,
+                "T04": 2,
+                "T01": 1
+              }
+            }
+          },
+          "one_review_effect": {
+            "T03": 0.0023,
+            "T06": 0.011,
+            "T07": 0.0074,
+            "T08": 0.0625
+          },
+          "cardinality": {
+            "gold_mean": 0.93,
+            "pred_mean": 1.32,
+            "gold_empty_rate": 0.28,
+            "pred_empty_rate": 0.24
+          },
+          "ci95": [
+            0.2892,
+            0.4123
+          ]
+        },
+        "LLM v3": {
+          "macro_f1": 0.4113,
+          "total_loss": 0.5887,
+          "loss_fp": 0.2888,
+          "loss_fn": 0.2999,
+          "per_type": {
+            "T03": {
+              "tp": 53,
+              "fp": 16,
+              "fn": 2,
+              "support": 55,
+              "predicted": 69,
+              "f1": 0.8548,
+              "loss": 0.0363,
+              "loss_fp": 0.0323,
+              "loss_fn": 0.004,
+              "direction": "수는 비슷(혼동)"
+            },
+            "T06": {
+              "tp": 4,
+              "fp": 14,
+              "fn": 4,
+              "support": 8,
+              "predicted": 18,
+              "f1": 0.3077,
+              "loss": 0.1731,
+              "loss_fp": 0.1346,
+              "loss_fn": 0.0385,
+              "direction": "과다 예측"
+            },
+            "T07": {
+              "tp": 14,
+              "fp": 20,
+              "fn": 10,
+              "support": 24,
+              "predicted": 34,
+              "f1": 0.4828,
+              "loss": 0.1293,
+              "loss_fp": 0.0862,
+              "loss_fn": 0.0431,
+              "direction": "수는 비슷(혼동)"
+            },
+            "T08": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 6,
+              "support": 6,
+              "predicted": 1,
+              "f1": 0.0,
+              "loss": 0.25,
+              "loss_fp": 0.0357,
+              "loss_fn": 0.2143,
+              "direction": "누락"
+            }
+          },
+          "fp_sources": {
+            "T03": {
+              "fp": 16,
+              "gold_empty": 4,
+              "gold_other": 12,
+              "gold_types_of_other": {
+                "T07": 9,
+                "T08": 2,
+                "T06": 1
+              }
+            },
+            "T06": {
+              "fp": 14,
+              "gold_empty": 1,
+              "gold_other": 13,
+              "gold_types_of_other": {
+                "T03": 11,
+                "T07": 2,
+                "T01": 1,
+                "T08": 1
+              }
+            },
+            "T07": {
+              "fp": 20,
+              "gold_empty": 2,
+              "gold_other": 18,
+              "gold_types_of_other": {
+                "T03": 16,
+                "T08": 4,
+                "T06": 2
+              }
+            },
+            "T08": {
+              "fp": 1,
+              "gold_empty": 0,
+              "gold_other": 1,
+              "gold_types_of_other": {
+                "T07": 1,
+                "T03": 1
+              }
+            }
+          },
+          "fn_sinks": {
+            "T03": {
+              "fn": 2,
+              "pred_empty": 1,
+              "pred_other": 1,
+              "pred_types_instead": {
+                "T07": 1
+              }
+            },
+            "T06": {
+              "fn": 4,
+              "pred_empty": 0,
+              "pred_other": 4,
+              "pred_types_instead": {
+                "T03": 3,
+                "T07": 2,
+                "T04": 2
+              }
+            },
+            "T07": {
+              "fn": 10,
+              "pred_empty": 1,
+              "pred_other": 9,
+              "pred_types_instead": {
+                "T03": 8,
+                "T06": 3,
+                "T10": 1
+              }
+            },
+            "T08": {
+              "fn": 6,
+              "pred_empty": 0,
+              "pred_other": 6,
+              "pred_types_instead": {
+                "T07": 5,
+                "T03": 5,
+                "T04": 2,
+                "T06": 1
+              }
+            }
+          },
+          "one_review_effect": {
+            "T03": 0.0023,
+            "T06": 0.0157,
+            "T07": 0.0064,
+            "T08": 0.0625
+          },
+          "cardinality": {
+            "gold_mean": 0.93,
+            "pred_mean": 1.22,
+            "gold_empty_rate": 0.28,
+            "pred_empty_rate": 0.25
+          },
+          "ci95": [
+            0.3341,
+            0.482
+          ]
+        }
+      },
+      "checked_against_report": {
+        "A 키워드": 0.494,
+        "LLM v1": 0.3503,
+        "LLM v3": 0.4113
+      }
+    }
+  }
+}
