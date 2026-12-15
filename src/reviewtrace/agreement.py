@@ -95,3 +95,31 @@ def timing(first: dict[str, dict], second: dict[str, dict]) -> dict:
     s = [float(second[i]["seconds"]) for i in ids]
     return {"first_mean": round(mean(f), 1), "first_median": round(median(f), 1), "first_total": round(sum(f)),
             "relabel_mean": round(mean(s), 1), "relabel_median": round(median(s), 1), "relabel_total": round(sum(s))}
+
+
+# 14주차: 사람 자기 일치도로 계획서 목표(0.75)가 이 라벨로 도달 가능한 수준인지 본다.
+# 기준은 재라벨 전에 docs/self_agreement_v2_plan.md 와 config/self_agreement_v2.json 에 고정했다.
+CEILING_TARGET = 0.75
+CEILING_UNSTABLE = 0.60
+
+
+def ceiling_verdict(s: float, target: float = CEILING_TARGET, unstable: float = CEILING_UNSTABLE) -> dict:
+    """사람 자기 일치 macro-F1(s)로 목표 0.75의 현실성을 판정한다.
+
+    짧은 간격의 같은 사람 일치도는 기억 효과로 높게 나오는 상한이다. 그래서 s 가 목표 이상이어도
+    '도달 가능'이라고 하지 않고 '목표를 낮출 근거가 없다'고만 읽는다. 반대로 상한조차 목표보다 낮으면
+    목표가 라벨보다 높게 잡혔다는 근거가 된다.
+    """
+    if s >= target:
+        return {"label": "목표 유지",
+                "meaning": "상한으로 읽는 값이 목표 이상이라 목표를 낮출 근거가 없다. 남은 차이는 분류 방법 쪽 과제로 본다"}
+    if s >= unstable:
+        return {"label": "목표 재설정",
+                "meaning": "상한으로 읽는 사람 자기 일치도조차 목표보다 낮다. 다음 버전 성공 기준을 사람 자기 일치도로 다시 잡는다"}
+    return {"label": "정의서 정리 먼저",
+            "meaning": "라벨 경계가 불안정하다. 다음 버전은 모델 개선보다 정의서·유형 정리를 먼저 하고, 성공 기준은 사람 자기 일치도로 잡는다"}
+
+
+def unstable_types(per_type_f1: dict[str, float], thr: float = CEILING_UNSTABLE) -> list[str]:
+    """자기 일치 F1 이 기준 미만인 유형(경계 불안정 유형)."""
+    return [t for t, f in per_type_f1.items() if f < thr]

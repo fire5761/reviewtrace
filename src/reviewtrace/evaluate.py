@@ -77,3 +77,18 @@ def bootstrap_diff(gold: dict, pred_a: dict, pred_b: dict, ids: list[str], judge
              - macro(per_type(gold, pred_b, ids, judge_types), judge_types))
     return {"diff": round(point, 4), "ci95": [round(diffs[int(0.025 * n)], 4), round(diffs[int(0.975 * n) - 1], 4)],
             "n_boot": n, "seed": seed}
+
+
+def bootstrap_macro(gold: dict, pred: dict, ids: list[str], judge_types: list[str],
+                    n: int = 2000, seed: int = 0) -> dict:
+    """macro-F1 한 값의 부트스트랩 95% 구간(14주차 사람 자기 일치도). 유형은 고정해 둔 판정 유형을 쓴다."""
+    rng = random.Random(seed)
+    vals = []
+    for _ in range(n):
+        s = [rng.choice(ids) for _ in ids]
+        g = {k: gold[i] for k, i in enumerate(s)}
+        p = {k: pred.get(i, set()) for k, i in enumerate(s)}
+        vals.append(macro(per_type(g, p, list(g), judge_types), judge_types))
+    vals.sort()
+    return {"macro_f1": macro(per_type(gold, pred, ids, judge_types), judge_types),
+            "ci95": [round(vals[int(0.025 * n)], 4), round(vals[int(0.975 * n) - 1], 4)], "n_boot": n, "seed": seed}
