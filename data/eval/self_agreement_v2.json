@@ -1,0 +1,475 @@
+{
+  "generated_at": "2026-12-15T00:48:42+00:00",
+  "plan": "docs/self_agreement_v2_plan.md",
+  "plan_fixed_at": "2026-12-14T16:18:06+00:00",
+  "n": 100,
+  "judge_types": [
+    "T03",
+    "T06",
+    "T07",
+    "T08"
+  ],
+  "self_macro_f1": 0.6099,
+  "ci95": [
+    0.4501,
+    0.7357
+  ],
+  "n_boot": 2000,
+  "seed": 0,
+  "exact_match": 0.68,
+  "per_type_f1": {
+    "T03": 0.8889,
+    "T06": 0.4286,
+    "T07": 0.6222,
+    "T08": 0.5
+  },
+  "per_type_counts": {
+    "T03": {
+      "first": 55,
+      "relabel": 62,
+      "both": 52
+    },
+    "T06": {
+      "first": 8,
+      "relabel": 6,
+      "both": 3
+    },
+    "T07": {
+      "first": 24,
+      "relabel": 21,
+      "both": 14
+    },
+    "T08": {
+      "first": 6,
+      "relabel": 6,
+      "both": 3
+    }
+  },
+  "agreement": {
+    "n": 100,
+    "missing_in_relabel": [],
+    "per_type": {
+      "T01": {
+        "first": 2,
+        "relabel": 1,
+        "both": 1,
+        "agree_rate": 0.99,
+        "kappa": 0.6622,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      },
+      "T02": {
+        "first": 1,
+        "relabel": 1,
+        "both": 1,
+        "agree_rate": 1.0,
+        "kappa": 1.0,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      },
+      "T03": {
+        "first": 55,
+        "relabel": 62,
+        "both": 52,
+        "agree_rate": 0.87,
+        "kappa": 0.7336,
+        "judgeable": true,
+        "ci95": [
+          0.5927,
+          0.8569
+        ],
+        "below_threshold": false
+      },
+      "T04": {
+        "first": 0,
+        "relabel": 0,
+        "both": 0,
+        "agree_rate": 1.0,
+        "kappa": null,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      },
+      "T05": {
+        "first": 0,
+        "relabel": 0,
+        "both": 0,
+        "agree_rate": 1.0,
+        "kappa": null,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      },
+      "T06": {
+        "first": 8,
+        "relabel": 6,
+        "both": 3,
+        "agree_rate": 0.92,
+        "kappa": 0.3865,
+        "judgeable": true,
+        "ci95": [
+          -0.0331,
+          0.6928
+        ],
+        "below_threshold": true
+      },
+      "T07": {
+        "first": 24,
+        "relabel": 21,
+        "both": 14,
+        "agree_rate": 0.83,
+        "kappa": 0.5132,
+        "judgeable": true,
+        "ci95": [
+          0.3069,
+          0.7108
+        ],
+        "below_threshold": true
+      },
+      "T08": {
+        "first": 6,
+        "relabel": 6,
+        "both": 3,
+        "agree_rate": 0.94,
+        "kappa": 0.4681,
+        "judgeable": true,
+        "ci95": [
+          -0.0274,
+          0.8072
+        ],
+        "below_threshold": true
+      },
+      "T09": {
+        "first": 0,
+        "relabel": 0,
+        "both": 0,
+        "agree_rate": 1.0,
+        "kappa": null,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      },
+      "T10": {
+        "first": 0,
+        "relabel": 0,
+        "both": 0,
+        "agree_rate": 1.0,
+        "kappa": null,
+        "judgeable": false,
+        "ci95": null,
+        "below_threshold": false
+      }
+    },
+    "pooled_kappa": 0.7419,
+    "exact_match": 0.68,
+    "mean_jaccard": 0.7633,
+    "other_note_agree": "0/0",
+    "uncertain_reviews": 0,
+    "uncertain_disagree": 0,
+    "below_threshold_types": [
+      "T06",
+      "T07",
+      "T08"
+    ],
+    "not_judgeable_types": [
+      "T01",
+      "T02",
+      "T04",
+      "T05",
+      "T09",
+      "T10"
+    ]
+  },
+  "disagreements": [
+    {
+      "review_id": "206741386",
+      "first": "T06",
+      "relabel": "-",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "206789467",
+      "first": "T07",
+      "relabel": "T03",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "206793110",
+      "first": "T07",
+      "relabel": "T03",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "206799279",
+      "first": "T03",
+      "relabel": "T03;T07;T08",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "206873135",
+      "first": "T03",
+      "relabel": "-",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "206890767",
+      "first": "T03;T07",
+      "relabel": "T03;T06",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "206958631",
+      "first": "T06",
+      "relabel": "T03;T06",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "206975170",
+      "first": "T03;T06",
+      "relabel": "T03",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "207018822",
+      "first": "T03",
+      "relabel": "T03;T07",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "207047416",
+      "first": "T07",
+      "relabel": "T03",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "207088351",
+      "first": "T03;T06",
+      "relabel": "T03",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "207516169",
+      "first": "T03;T06;T07",
+      "relabel": "T03;T06",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "207590361",
+      "first": "T07",
+      "relabel": "T03",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "208350211",
+      "first": "T03;T07",
+      "relabel": "T03",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "208384648",
+      "first": "T06",
+      "relabel": "T08",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "208577372",
+      "first": "T01;T03",
+      "relabel": "T03;T06",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "208598723",
+      "first": "T08",
+      "relabel": "T03;T07",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "208777650",
+      "first": "T03;T07",
+      "relabel": "T03",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "208850947",
+      "first": "T07",
+      "relabel": "T03",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "208965348",
+      "first": "T03",
+      "relabel": "-",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "209226303",
+      "first": "T06;T08",
+      "relabel": "T07",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "209395211",
+      "first": "T03",
+      "relabel": "T03;T07",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "209435009",
+      "first": "T03;T07",
+      "relabel": "T03;T07;T08",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "209502590",
+      "first": "-",
+      "relabel": "T03",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "209555232",
+      "first": "T08",
+      "relabel": "-",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "209840696",
+      "first": "T03",
+      "relabel": "T03;T07",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "211022299",
+      "first": "T03",
+      "relabel": "T03;T07",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "211125668",
+      "first": "T07",
+      "relabel": "T03;T07",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "211196263",
+      "first": "T03",
+      "relabel": "T03;T06",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "211912868",
+      "first": "T03",
+      "relabel": "-",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "212644701",
+      "first": "T07",
+      "relabel": "T03;T07",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    },
+    {
+      "review_id": "212645145",
+      "first": "T07",
+      "relabel": "-",
+      "uncertain_first": false,
+      "uncertain_relabel": false
+    }
+  ],
+  "timing": {
+    "first_mean": 16.8,
+    "first_median": 11.6,
+    "first_total": 1676,
+    "relabel_mean": 18.4,
+    "relabel_median": 10.9,
+    "relabel_total": 1840
+  },
+  "gap_hours_median": 8.5,
+  "target": 0.75,
+  "unstable": 0.6,
+  "verdict": {
+    "label": "목표 재설정",
+    "meaning": "상한으로 읽는 사람 자기 일치도조차 목표보다 낮다. 다음 버전 성공 기준을 사람 자기 일치도로 다시 잡는다"
+  },
+  "unstable_types": [
+    "T06",
+    "T08"
+  ],
+  "methods_on_same_holdout": {
+    "A 키워드": {
+      "macro_f1": 0.494,
+      "ratio_to_self": 0.81,
+      "per_type": {
+        "T03": 0.8364,
+        "T06": 0.4762,
+        "T07": 0.449,
+        "T08": 0.2143
+      }
+    },
+    "LLM v1 (cls-v2·v0.1)": {
+      "macro_f1": 0.3503,
+      "ratio_to_self": 0.574,
+      "per_type": {
+        "T03": 0.832,
+        "T06": 0.1463,
+        "T07": 0.4231,
+        "T08": 0.0
+      }
+    },
+    "LLM v3 (cls-v3·v0.2)": {
+      "macro_f1": 0.4113,
+      "ratio_to_self": 0.674,
+      "per_type": {
+        "T03": 0.8548,
+        "T06": 0.3077,
+        "T07": 0.4828,
+        "T08": 0.0
+      }
+    }
+  },
+  "reference_dev_v01": {
+    "n": 50,
+    "guide_version": "v0.1",
+    "macro_f1": 0.4967,
+    "per_type_f1": {
+      "T03": 0.8732,
+      "T06": 0.25,
+      "T07": 0.3636,
+      "T08": 0.5
+    },
+    "exact_match": 0.52,
+    "note": "11단계 개발셋, 첫 라벨 8.1일 뒤 재라벨. 작은 유형 지지도 2–7건"
+  }
+}

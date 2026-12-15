@@ -12,7 +12,7 @@ Steam 비추천 리뷰 근거 기반 불만 분석 (LLMOps 2026-2 기말 프로�
 | `docs/ops_plan_v1.md` | 운영 계획 한 장(비용·지연·용량·복구) |
 | `docs/prompt_v3_plan.md`, `docs/prompt_v3_report.md` | 정의서 v0.2 프롬프트 실험(새 확인셋 100건, 기준 사전 고정) |
 | `docs/error_breakdown_v1.md` | 오류 분해: 점수를 어디서 잃었나(유형별 오탐·누락, 본문 없이 라벨·예측만) |
-| `docs/self_agreement_v2_plan.md` | 사람 자기 일치도 측정 계획(확인셋 재라벨, 해석 기준 사전 고정) |
+| `docs/self_agreement_v2_plan.md`, `docs/self_agreement_v2_report.md` | 사람 자기 일치도(확인셋 재라벨, 해석 기준 사전 고정) → 0.610, 목표 재설정 |
 | `docs/decision_log.md` | 단계별 결정 기록 |
 
 - 기획서: LLMOps_ReviewTrace_기획서_장민수_v0.2 (부록 B 로드맵 9–16주차)
