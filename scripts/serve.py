@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import uvicorn  # noqa: E402
 
-from reviewtrace.app import SERVICE_VERSION, create_app, load_summary  # noqa: E402
+from reviewtrace.app import SERVICE_VERSION, create_app, load_llm_accuracy, load_summary  # noqa: E402
 from reviewtrace.baseline_keywords import KeywordClassifier  # noqa: E402
 from reviewtrace.games import build_games, make_llm  # noqa: E402
 
@@ -43,6 +43,7 @@ def main():
                          json.loads((ROOT / "config" / "types.json").read_text(encoding="utf-8"))["types"]}
     games = build_games(ROOT, cfg)
     app = create_app(cfg, games, kc, llm=llm, llm_probe=probe, summary=load_summary(ROOT),
+                     llm_accuracy=load_llm_accuracy(ROOT, cfg["summary_game"]),
                      web_dir=ROOT / "src" / "reviewtrace" / "web")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s",
                         handlers=[logging.FileHandler(ROOT / "logs" / "serve_access.log", encoding="utf-8"),
