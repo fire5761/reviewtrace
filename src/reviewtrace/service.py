@@ -8,10 +8,11 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from reviewtrace.aggregate import aggregate, counts, record_review, _where
+from reviewtrace.aggregate import TYPES9, aggregate, counts, ranking, record_review, _where
 from reviewtrace.kwbatch import read_state
 
 TYPES10 = [f"T{i:02d}" for i in range(1, 11)]
@@ -80,6 +81,42 @@ def dashboard(con, g: Game, min_n: int, period=None, start=None, end=None) -> di
             "confirmed_denominator": c["denominator"], "provisional_denominator": a["denominator"],
             "other_warning": agg["other_warning"], "types": rows, "batch": batch_view(g),
             "basis": "라벨: 키워드 기준선(사람 검토 전 잠정) · 순위: 사람이 확정·수정한 리뷰만"}
+
+
+LLM_DONE = ("auto_confirmed", "pending_review", "on_hold")  # 분류실패(failed)·결과 없음은 뺀다
+
+
+def llm_auto(con, g: Game, min_n: int, period=None, start=None, end=None, accuracy: dict | None = None) -> dict:
+    """참고 비교(15주차): LLM 참고 라벨을 그대로 확정했다면의 순위. 공식 순위·DB 에는 쓰지 않는다.
+
+    - LLM 쪽: 고른 기간에서 LLM 이 분류한 리뷰 전부(분류실패 제외)의 라벨을 세고, 같은 최소 표본(n≥min_n)으로 순위를 낸다.
+    - 사람 쪽: 같은 기간에 사람이 확정·수정한 리뷰의 유형별 건수(지금은 대부분 무작위로 뽑은 시험셋). 표본 부족 유형도 건수 순으로 보여 준다.
+    - 사람 표본 상위 3 중 LLM 상위 3에 없는 유형(빠짐)과 그 반대(끼어듦)를 돌려준다.
+    """
+    w, a = _where(period, start, end)
+    ids = [r[0] for r in con.execute(f"SELECT review_id FROM current WHERE {w}", a).fetchall()]
+    done = [i for i in ids if (g.ref.get(i, {}).get("llm_status") or "") in LLM_DONE]
+    if not done:
+        return {"available": False, "reason": "이 게임·기간에는 LLM 참고 라벨이 없습니다"}
+    lc = Counter(t for i in done for t in (g.ref[i].get("llm_labels") or "").split(";") if t in TYPES9)
+    rk = ranking(dict(lc), min_n)
+    llm_top3 = [t for t, _ in rk["ranked"][:3]]
+    hn, hc = counts(con, HUMAN, period, start, end)
+    h_order = sorted(((t, hc.get(t, 0)) for t in TYPES9 if hc.get(t, 0) > 0), key=lambda x: (-x[1], x[0]))
+    h_top3 = [t for t, _ in h_order[:3]]
+    return {
+        "available": True,
+        "note": "참고용 비교 — 공식 순위(사람이 확인한 리뷰)에는 쓰지 않습니다(14단계 결정)",
+        "llm": {"denominator": len(done), "skipped_failed": sum(1 for i in ids if (g.ref.get(i, {}).get("llm_status") == "failed")),
+                "counts": dict(lc), "rates": {t: round(c / len(done), 4) for t, c in lc.items()},
+                "ranked": rk["ranked"], "top3": llm_top3},
+        "human": {"denominator": hn, "counts": hc, "rates": {t: round(c / hn, 4) for t, c in hc.items()} if hn else {},
+                  "order": h_order, "top3": h_top3, "min_n": min_n,
+                  "short": [t for t in h_top3 if hc.get(t, 0) < min_n]},
+        "missing_in_llm": [t for t in h_top3 if t not in llm_top3] if hn else [],
+        "extra_in_llm": [t for t in llm_top3 if t not in h_top3] if hn else [],
+        "accuracy": accuracy,
+    }
 
 
 def _item(row, g: Game, kc) -> dict:

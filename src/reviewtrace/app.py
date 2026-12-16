@@ -25,7 +25,8 @@ from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from reviewtrace.aggregate import connect
-from reviewtrace.service import Game, batch_view, dashboard, evidence, queue, recent_events, review_action, try_review
+from reviewtrace.service import (Game, batch_view, dashboard, evidence, llm_auto, queue, recent_events, review_action,
+                                 try_review)
 
 SERVICE_VERSION = "svc-v1"
 TypeId = Field(pattern=r"^T(0[1-9]|10)$")
@@ -63,7 +64,7 @@ def _err(status: int, code: str, message: str, rid: str, details=None) -> JSONRe
 
 
 def create_app(cfg: dict, games: dict[str, Game], kc, *, llm=None, llm_probe=None, summary: dict | None = None,
-               web_dir: Path | None = None) -> FastAPI:
+               web_dir: Path | None = None, llm_accuracy: dict | None = None) -> FastAPI:
     app = FastAPI(title="ReviewTrace", version=SERVICE_VERSION)
     lock = threading.Lock()
     min_n, worker = cfg["min_sample"], cfg["worker"]
@@ -147,6 +148,15 @@ def create_app(cfg: dict, games: dict[str, Game], kc, *, llm=None, llm_probe=Non
         p, s, e = scope(period, start, end)
         return with_db(g, lambda c: dashboard(c, g, min_n, p, s, e))
 
+    @app.get("/api/llm_auto")
+    def get_llm_auto(game: str, period: Literal["A", "B", "ALL"] | None = None,
+                     start: str | None = Query(None, pattern=DATE), end: str | None = Query(None, pattern=DATE)):
+        """참고 비교: LLM 에 확정을 맡겼다면의 순위(공식 순위에 쓰지 않음, 읽기 전용)."""
+        g = game_of(game)
+        p, s, e = scope(period, start, end)
+        acc = (llm_accuracy or {}).get(game)
+        return with_db(g, lambda c: llm_auto(c, g, min_n, p, s, e, accuracy=acc))
+
     @app.get("/api/evidence")
     def get_evidence(game: str, type: str = Query(..., pattern=r"^T(0[1-9]|10)$"),
                      period: Literal["A", "B", "ALL"] | None = None,
@@ -209,6 +219,21 @@ def create_app(cfg: dict, games: dict[str, Game], kc, *, llm=None, llm_probe=Non
             return FileResponse(Path(web_dir) / "index.html")
 
     return app
+
+
+def load_llm_accuracy(root: Path, game_key: str) -> dict:
+    """참고 비교 화면의 경고에 쓸 LLM 참고 라벨 정확도(14단계 시험셋, docs/error_breakdown_v1.md)."""
+    p = root / "data" / "eval" / "error_breakdown_v1.json"
+    if not p.exists():
+        return {}
+    m = json.loads(p.read_text(encoding="utf-8"))["sets"]["시험셋"]["methods"].get("LLM v1")
+    if not m:
+        return {}
+    pt = m["per_type"]
+    return {game_key: {"set": "시험셋 200건(직접 라벨)", "macro_f1": m["macro_f1"],
+                       "per_type": {t: {"predicted": pt[t]["predicted"], "support": pt[t]["support"], "f1": pt[t]["f1"]}
+                                    for t in pt},
+                       "source": "docs/error_breakdown_v1.md"}}
 
 
 def load_summary(root: Path) -> dict | None:

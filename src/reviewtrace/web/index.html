@@ -118,8 +118,16 @@ textarea{width:100%;min-height:140px;font:inherit;font-size:15px;padding:12px;bo
 details summary{cursor:pointer;font-weight:600}
 .delta{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px}
 .err{color:var(--bad)}
+.full{grid-column:span 6}
+.autohead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.autohead h3{margin:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px}
+.cmp h4{margin:0 0 4px;font-size:14px}
+.rank li.miss span,.rank li.miss b{color:var(--bad)}
+.rank li .tag{font-size:12px;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--bad-bg);color:var(--bad);font-weight:600}
+.rank li .tag.short{background:var(--warn-bg);color:var(--warn)}
 @media (max-width:1280px){header .logo span{display:none}.batch{font-size:12px}nav button{padding:7px 10px}}
-@media (max-width:1100px){.bento{grid-template-columns:repeat(3,1fr)}.hero,.wide,.chart,.side{grid-column:span 3}.two{grid-template-columns:1fr}}
+@media (max-width:1100px){.bento{grid-template-columns:repeat(3,1fr)}.hero,.wide,.chart,.side,.full{grid-column:span 3}.cmp{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -154,6 +162,7 @@ details summary{cursor:pointer;font-weight:600}
         <p class="small" id="otherWarn"></p>
       </div>
       <div class="t side" id="badgeBox"></div>
+      <div class="t full" id="autoBox"></div>
     </div>
   </section>
 
@@ -193,7 +202,7 @@ details summary{cursor:pointer;font-weight:600}
 
 <script>
 const S = {game: null, period: "A", start: "", end: "", types: {}, games: [], minN: 30, eviType: "T03",
-           eviOffset: 0, qOffset: 0, screen: "dash", llm: false};
+           eviOffset: 0, qOffset: 0, screen: "dash", llm: false, showAuto: false};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = (n) => Number(n).toLocaleString("ko-KR");
@@ -310,7 +319,7 @@ async function loadDash() {
     if (e.body?.error?.code === "no_result_yet") {
       const h = await api("/health").catch(() => null);
       renderBatch(h ? h.games[S.game].batch : {state: "결과 없음"});
-      ["hero", "k1", "k2", "k3", "provTop", "typeRows", "badgeBox"].forEach((id) => $(id).innerHTML = "");
+      ["hero", "k1", "k2", "k3", "provTop", "typeRows", "badgeBox", "autoBox"].forEach((id) => $(id).innerHTML = "");
       return;
     }
     throw e;
@@ -350,6 +359,41 @@ async function loadDash() {
     ${short.length ? `<p class="small muted">${short.map((t) => `${t.type} ${t.confirmed}`).join(" · ")} — 표본 부족(n&lt;${d.min_n})으로 순위 제외</p>` : ""}
     <h3 style="margin-top:18px">다음 행동</h3><p class="small" style="margin:0">${esc(next)}</p>
     <p class="small muted" style="margin-top:14px">사유: ${esc(b.reasons.join(", ") || "없음")}. 각 집계에서 n≥${d.min_n} 유형만 순위에 올리고, 사람 검토 기준과 잠정 포함 집계의 상위 3 구성이 같고 3·4위 동률이 아닐 때만 "순위 확정"입니다.</p>`;
+  loadAuto();
+}
+
+// 참고 비교(15주차): LLM 에 확정을 맡겼다면의 순위. 공식 순위는 바꾸지 않는다.
+async function loadAuto() {
+  const box = $("autoBox");
+  const head = (btn) => `<div class="autohead"><h3>LLM에 확정을 맡기면? <span class="small muted">참고 비교 · 공식 순위에 쓰지 않음</span></h3>${btn}</div>`;
+  if (!S.showAuto) {
+    box.innerHTML = head(`<button class="btn" onclick="S.showAuto=true;loadAuto()">비교 보기</button>`);
+    return;
+  }
+  const close = `<button class="btn" onclick="S.showAuto=false;loadAuto()">닫기</button>`;
+  let d;
+  try { d = await api("/api/llm_auto?" + scopeQS()); }
+  catch (e) { box.innerHTML = head(close) + `<p class="small err">${esc(e.message)}</p>`; return; }
+  if (!d.available) { box.innerHTML = head(close) + `<p class="small muted">${esc(d.reason)}</p>`; return; }
+  const L = d.llm, H = d.human, a = d.accuracy;
+  const acc = a ? `LLM 참고 라벨 정확도(${esc(a.set)}): macro-F1 ${a.macro_f1.toFixed(3)} · 스토리·연출 예측 ${fmt(a.per_type.T08?.predicted ?? 0)}건 / 정답 ${fmt(a.per_type.T08?.support ?? 0)}건 · UI·조작 예측 ${fmt(a.per_type.T06?.predicted ?? 0)}건 / 정답 ${fmt(a.per_type.T06?.support ?? 0)}건`
+    : "이 게임은 LLM 참고 라벨의 정확도를 재지 않았습니다.";
+  const lrate = (t) => L.denominator ? (L.counts[t] || 0) / L.denominator : 0;
+  const hrate = (t) => H.denominator ? (H.counts[t] || 0) / H.denominator : 0;
+  const left = H.denominator ? H.order.slice(0, 4).map(([t, n], i) =>
+      `<li><span>${i + 1}. ${esc(tname(t))}${n < H.min_n ? '<span class="tag short">표본 부족</span>' : ""}</span><b>${fmt(n)}건 · ${pct(hrate(t))}</b></li>`).join("")
+    : '<li class="muted">사람이 확인한 리뷰가 없습니다</li>';
+  const right = L.ranked.slice(0, 3).map(([t, n], i) =>
+      `<li><span>${i + 1}. ${esc(tname(t))}${d.extra_in_llm.includes(t) ? '<span class="tag">사람 표본에선 ' + pct(hrate(t)) + '</span>' : ""}</span><b>${fmt(n)}건 · ${pct(lrate(t))}</b></li>`).join("")
+    + d.missing_in_llm.map((t) => `<li class="miss"><span>빠짐: ${esc(tname(t))}</span><b>${fmt(L.counts[t] || 0)}건 · ${pct(lrate(t))}</b></li>`).join("");
+  const msg = !H.denominator ? "사람이 확인한 리뷰가 없어 비교할 수 없습니다."
+    : d.missing_in_llm.length ? `LLM에 맡기면 사람 표본 상위 3에 있던 ${d.missing_in_llm.map((t) => `${tname(t)}(사람 ${pct(hrate(t))} · LLM ${pct(lrate(t))})`).join(", ")} 유형이 순위에서 빠지고, ${d.extra_in_llm.map((t) => tname(t)).join(", ") || "다른 유형"} 유형이 들어옵니다.`
+    : "상위 3 구성은 사람 표본과 같습니다. 그래도 정확도가 낮아 공식 순위에는 쓰지 않습니다.";
+  const shortNote = H.short.length ? `<p class="small muted" style="margin:8px 0 0">사람 표본의 ${H.short.join("·")}는 아직 ${H.min_n}건 미만이라 공식 순위에는 오르지 않았고, 여기서는 방향 비교에만 씁니다.</p>` : "";
+  box.innerHTML = head(close) + `<div class="alert warn" style="margin:10px 0 0"><b>⚠ 참고용 비교 — 공식 순위에 쓰지 않습니다.</b> ${acc}</div>
+    <div class="cmp"><div><h4>공식 근거: 사람이 확인한 리뷰 ${fmt(H.denominator)}건</h4><ol class="rank">${left}</ol></div>
+    <div><h4>LLM이 확정했다면: LLM이 분류한 ${fmt(L.denominator)}건 전부 (n≥${H.min_n} 유형만 순위)</h4><ol class="rank">${right}</ol></div></div>
+    <p style="margin:12px 0 0;font-weight:600">${esc(msg)}</p>${shortNote}`;
 }
 
 function reviewCard(it, withActions) {
