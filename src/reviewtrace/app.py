@@ -25,8 +25,8 @@ from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from reviewtrace.aggregate import connect
-from reviewtrace.service import (Game, batch_view, dashboard, evidence, llm_auto, queue, recent_events, review_action,
-                                 try_review)
+from reviewtrace.service import (Game, batch_view, dashboard, evidence, llm_auto, overview, queue, recent_events,
+                                 review_action, try_review)
 
 SERVICE_VERSION = "svc-v1"
 TypeId = Field(pattern=r"^T(0[1-9]|10)$")
@@ -147,6 +147,16 @@ def create_app(cfg: dict, games: dict[str, Game], kc, *, llm=None, llm_probe=Non
         g = game_of(game)
         p, s, e = scope(period, start, end)
         return with_db(g, lambda c: dashboard(c, g, min_n, p, s, e))
+
+    @app.get("/api/overview")
+    def get_overview(game: str, period: Literal["A", "B", "ALL"] | None = None,
+                     start: str | None = Query(None, pattern=DATE), end: str | None = Query(None, pattern=DATE)):
+        """첫 화면: 모든 리뷰의 자동 분석 결과 + 사람 검증 표본 비교 + 유형별로 많이 나오는 내용(읽기 전용)."""
+        g = game_of(game)
+        p, s, e = scope(period, start, end)
+        key = None if (start or end) else (period or "ALL")
+        summ = summary if (summary and game == cfg.get("summary_game")) else None
+        return with_db(g, lambda c: overview(c, g, kc, min_n, p, s, e, summary=summ, scope_key=key))
 
     @app.get("/api/llm_auto")
     def get_llm_auto(game: str, period: Literal["A", "B", "ALL"] | None = None,

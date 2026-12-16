@@ -119,6 +119,15 @@ details summary{cursor:pointer;font-weight:600}
 .delta{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px}
 .err{color:var(--bad)}
 .full{grid-column:span 6}
+.badge.bad{background:var(--bad)}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.topic{border:1px solid var(--line2);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column}
+.topic .th{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.topic .link{align-self:flex-start;margin-top:auto;padding-top:8px}
+.topic .pill{margin:0 4px 4px 0}
+.quotes{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}
+.quotes li{margin:2px 0}
+.wide .warnline{font-size:12.5px;color:var(--warn);margin-top:6px}
 .autohead{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .autohead h3{margin:0}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px}
@@ -127,7 +136,7 @@ details summary{cursor:pointer;font-weight:600}
 .rank li .tag{font-size:12px;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--bad-bg);color:var(--bad);font-weight:600}
 .rank li .tag.short{background:var(--warn-bg);color:var(--warn)}
 @media (max-width:1280px){header .logo span{display:none}.batch{font-size:12px}nav button{padding:7px 10px}}
-@media (max-width:1100px){.bento{grid-template-columns:repeat(3,1fr)}.hero,.wide,.chart,.side,.full{grid-column:span 3}.cmp{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media (max-width:1100px){.bento{grid-template-columns:repeat(3,1fr)}.hero,.wide,.chart,.side,.full{grid-column:span 3}.cmp,.topics{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -155,9 +164,10 @@ details summary{cursor:pointer;font-weight:600}
       <div class="t hero" id="hero"></div>
       <div class="t k" id="k1"></div><div class="t k" id="k2"></div><div class="t k" id="k3"></div>
       <div class="t wide" id="provTop"></div>
+      <div class="t full" id="topics"></div>
       <div class="t chart">
         <h3>유형별 리뷰 수</h3>
-        <div class="legend"><span><i class="sw" style="background:var(--acc)"></i>사람 검토 (순위 근거)</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--acc-stripe) 0 3px,var(--acc-stripe2) 3px 6px)"></i>표본 부족 (n&lt;30, 순위 제외)</span><span><i class="sw" style="background:var(--track)"></i>키워드 잠정 (사람 검토 전)</span></div>
+        <div class="legend"><span><i class="sw" style="background:var(--acc)"></i>사람 검토 (순위 근거)</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--acc-stripe) 0 3px,var(--acc-stripe2) 3px 6px)"></i>표본 부족 (n&lt;30, 순위 제외)</span><span><i class="sw" style="background:var(--track)"></i>키워드 자동 분석 (전체)</span></div>
         <div id="typeRows"></div>
         <p class="small" id="otherWarn"></p>
       </div>
@@ -294,6 +304,40 @@ async function pollBatch() {
   } catch (e) {}
 }
 
+// 15주차: 첫 화면 결론은 모든 리뷰의 자동 분석 결과로 쓰고, 사람 검증 표본과의 일치 여부를 함께 적는다
+function autoHeadline(o, d) {
+  const nm = (t) => S.types[t] || t, top = o.auto.ranked.slice(0, 3).map(([t]) => nm(t));
+  const h = top.length >= 3 ? `${top[0]} 불만이 가장 많고,<br>그다음은 ${top[1]}, ${top[2]} 순입니다`
+    : top.length ? `${top[0]} 불만이 가장 많습니다` : "분류된 불만이 없습니다";
+  const H = o.human, c = o.check;
+  let v;
+  if (d.badge.stable) v = `사람 검증 표본 ${fmt(H.denominator)}건으로 순위까지 확정했습니다.`;
+  else if (!H.denominator) v = "아직 사람 검증 표본이 없습니다.";
+  else if (c.set_match) v = `사람 검증 표본 ${fmt(H.denominator)}건의 상위 3과 구성이 같습니다.` + (c.order_match && !H.short.length ? ""
+    : ` 다만 ${H.short.length ? H.short.map(nm).join("·") + " 표본이 " + H.min_n + "건 미만이라 " : ""}2·3위 순서는 아직 확정하지 않았습니다.`);
+  else v = `사람 검증 표본 ${fmt(H.denominator)}건의 상위 3(${H.top3.map(nm).join("·")})과 구성이 달라 확인이 필요합니다.`;
+  const badge = d.badge.stable ? ["ok", "순위 확정 · 사람 검증"] : !H.denominator ? ["no", "사람 검증 전"]
+    : c.set_match ? ["no", "상위 3 검증됨 · 순서 미확정"] : ["bad", "사람 표본과 다름"];
+  return {h, p: `키워드 자동 분석 ${fmt(o.total)}건 기준입니다. ${v}`, badge};
+}
+function renderTopics(o) {
+  const top = o.auto.ranked.slice(0, 3), sm = o.summary;
+  if (!top.length) { $("topics").innerHTML = ""; return; }
+  const col = ([t, n]) => {
+    const tm = (o.terms[t] || []).map(([w, c]) => `<span class="pill kw">${esc(w)} <span class="muted">${fmt(c)}</span></span>`).join("") || '<span class="muted small">걸린 낱말 없음</span>';
+    const it = sm.available ? sm.items[t] : null;
+    const q = !sm.available ? "" : !it ? '<p class="small muted" style="margin:0">이 유형의 LLM 인용 요약은 없습니다.</p>'
+      : it.kept.length ? `<ul class="quotes">${it.kept.slice(0, 3).map((k) => `<li>${esc(k.text)} <span class="small muted">(근거 ${k.review_ids.length}건)</span></li>`).join("")}</ul>`
+      : `<p class="small muted" style="margin:0">요약 문장 ${it.removed_n}개가 인용 검사에서 모두 빠졌습니다.</p>`;
+    return `<div class="topic"><div class="th"><b>${esc(tname(t))}</b><span class="muted small">${fmt(n)}건 · ${pct(o.auto.rates[t] || 0)}</span></div>
+      <div class="small muted" style="margin:8px 0 4px">자주 걸린 낱말 (리뷰 수)</div><div>${tm}</div>
+      ${sm.available ? `<div class="small muted" style="margin:10px 0 4px">LLM 인용 요약${it ? ` · ${fmt(it.basis_n)}건 바탕` : ""}</div>${q}` : ""}
+      <button class="link" onclick="S.eviType='${t}';show('evi')">근거 리뷰 보기</button></div>`;
+  };
+  const foot = sm.available && sm.check ? `<p class="small muted" style="margin:10px 0 0">인용 요약은 LLM이 리뷰 문장을 골라 묶은 것입니다. 인용 충실도 ${pct(sm.check.rate)}(목표 ${pct(sm.check.target)})이고, 요약 묶음은 LLM 분류 기준이라 바탕 건수가 자동 분석과 다릅니다.</p>` : "";
+  $("topics").innerHTML = `<h3>유형별로 많이 나오는 내용 <span class="small muted">자동 분석 상위 3 · 모든 리뷰</span></h3><div class="topics">${top.map(col).join("")}</div>${foot}`;
+}
+
 function headline(d) {
   const ranked = d.confirmed_ranked, nm = (t) => S.types[t] || t;
   const human = d.human_reviewed, un = d.badge.unresolved;
@@ -319,25 +363,42 @@ async function loadDash() {
     if (e.body?.error?.code === "no_result_yet") {
       const h = await api("/health").catch(() => null);
       renderBatch(h ? h.games[S.game].batch : {state: "결과 없음"});
-      ["hero", "k1", "k2", "k3", "provTop", "typeRows", "badgeBox", "autoBox"].forEach((id) => $(id).innerHTML = "");
+      ["hero", "k1", "k2", "k3", "provTop", "topics", "typeRows", "badgeBox", "autoBox"].forEach((id) => $(id).innerHTML = "");
       return;
     }
     throw e;
   }
   renderBatch(d.batch);
-  const st = d.status, b = d.badge, hl = headline(d);
+  const o = await api("/api/overview?" + scopeQS()).catch(() => null);
+  const st = d.status, b = d.badge, ah = o ? autoHeadline(o, d) : null, hl = ah || headline(d);
   const g = S.games.find((x) => x.key === S.game);
   const scope = S.period === "RANGE" ? `${S.start || "처음"} – ${S.end || "끝"}` : S.period === "ALL" ? "전체 기간"
     : `묶음 ${S.period} · ${(g.periods[S.period] || []).join(" – ")}`;
+  const [bcls, blabel] = ah ? ah.badge : [b.stable ? "ok" : "no", b.label];
   $("hero").className = "t hero " + (b.stable ? "ok" : "no");
   $("hero").innerHTML = `<div class="kicker">${esc(g.name)} · ${esc(scope)} · 비추천 ${fmt(d.total)}건</div>
-    <span class="badge ${b.stable ? "ok" : "no"}">${esc(b.label)}</span><h1>${hl.h}</h1><p>${esc(hl.p)}</p>`;
+    <span class="badge ${bcls}">${esc(blabel)}</span><h1>${hl.h}</h1><p>${esc(hl.p)}</p>`;
   const kpi = (l, v, s) => `<div class="l">${l}</div><div class="v">${v}</div><div class="s">${esc(s)}</div>`;
-  $("k1").innerHTML = kpi("분석 대상", fmt(d.total), "이 기간 비추천");
-  $("k2").innerHTML = kpi("사람 검토", fmt(d.human_reviewed), "사람확정 + 사람수정");
-  $("k3").innerHTML = kpi("검토대기", fmt(st.pending_review || 0), d.total ? `${pct((st.pending_review || 0) / d.total)} · 보류 ${fmt(st.on_hold || 0)}` : "");
-  const pr = d.provisional_ranked.map(([t, n]) => `${t} ${fmt(n)}`).join(" · ") || "없음";
-  $("provTop").innerHTML = `<div class="small muted">키워드 잠정 상위 3 · 사람 검토 전이라 순위 근거로 쓰지 않음</div><div class="tops">${pr}</div>`;
+  if (o) {
+    const H = o.human, c = o.check;
+    $("k1").innerHTML = kpi("자동 분석", fmt(o.total), "이 기간 비추천 전부 · 키워드");
+    $("k2").innerHTML = kpi("사람 검증 표본", fmt(d.human_reviewed), "사람확정 + 사람수정");
+    $("k3").innerHTML = kpi("상위 3 검증", b.stable ? "확정" : !H.denominator ? "—" : c.set_match ? "일치" : "불일치",
+      b.stable ? "구성·순서 모두 확정" : !H.denominator ? "사람 검증 전" : c.set_match ? (c.order_match ? "구성·순서 같음, 표본 부족" : "구성 같음 · 2·3위 순서 미확정") : "자동 분석과 사람 표본이 다름");
+    const pr = o.auto.ranked.slice(0, 3).map(([t, n]) => `${t} ${fmt(n)} <span class="muted" style="font-weight:500">(${pct(o.auto.rates[t] || 0)})</span>`).join(" · ") || "없음";
+    const ov = Object.entries(o.overcount).filter(([, r]) => r >= 1.3).map(([t, r]) => `${t} ${r.toFixed(1)}배`);
+    const warn = (ov.length ? `⚠ 키워드는 사람 표본보다 ${ov.join(", ")} 많이 잡습니다. 건수보다 순서를 보세요.` : "")
+      + (c.sample_note ? ` ${c.sample_note}.` : "");
+    $("provTop").innerHTML = `<div class="small muted">자동 분석 상위 3 · 키워드 기준선 · 모든 리뷰</div><div class="tops">${pr}</div>${warn ? `<div class="warnline">${esc(warn)}</div>` : ""}`;
+    renderTopics(o);
+  } else {
+    $("k1").innerHTML = kpi("분석 대상", fmt(d.total), "이 기간 비추천");
+    $("k2").innerHTML = kpi("사람 검토", fmt(d.human_reviewed), "사람확정 + 사람수정");
+    $("k3").innerHTML = kpi("검토대기", fmt(st.pending_review || 0), d.total ? `${pct((st.pending_review || 0) / d.total)} · 보류 ${fmt(st.on_hold || 0)}` : "");
+    const pr = d.provisional_ranked.map(([t, n]) => `${t} ${fmt(n)}`).join(" · ") || "없음";
+    $("provTop").innerHTML = `<div class="small muted">키워드 잠정 상위 3 · 사람 검토 전이라 순위 근거로 쓰지 않음</div><div class="tops">${pr}</div>`;
+    $("topics").innerHTML = "";
+  }
   const scale = Math.max(1, ...d.types.map((t) => t.provisional));
   $("typeRows").innerHTML = d.types.map((t) => {
     const short = t.type !== "T10" && t.confirmed > 0 && t.confirmed < d.min_n;
@@ -354,7 +415,7 @@ async function loadDash() {
   const next = b.stable ? "근거 상세에서 상위 유형의 근거 리뷰를 확인하세요."
     : !ranked.length ? `순위를 내려면 유형마다 사람 검토가 ${d.min_n}건 이상 필요합니다. 검토 큐에서 ${want.join("·") || "검토대기"} 리뷰부터 확인하세요.`
     : want.length ? `검토 큐에서 ${want.join("·")} 리뷰를 확인하면 순위를 확정할 수 있습니다.` : "검토 큐에서 검토대기를 확인하세요.";
-  $("badgeBox").innerHTML = `<h3>사람 검토 기준 순위</h3>
+  $("badgeBox").innerHTML = `<h3>사람 검증 표본 기준 순위</h3>
     <ol class="rank">${ranked.slice(0, 3).map(([t, n], i) => `<li><span>${i + 1}. ${esc(tname(t))}</span><b>${fmt(n)}</b></li>`).join("") || '<li class="muted">30건 이상인 유형 없음</li>'}</ol>
     ${short.length ? `<p class="small muted">${short.map((t) => `${t.type} ${t.confirmed}`).join(" · ")} — 표본 부족(n&lt;${d.min_n})으로 순위 제외</p>` : ""}
     <h3 style="margin-top:18px">다음 행동</h3><p class="small" style="margin:0">${esc(next)}</p>

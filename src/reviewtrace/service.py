@@ -83,6 +83,73 @@ def dashboard(con, g: Game, min_n: int, period=None, start=None, end=None) -> di
             "basis": "라벨: 키워드 기준선(사람 검토 전 잠정) · 순위: 사람이 확정·수정한 리뷰만"}
 
 
+_TERMS: dict = {}  # (게임, 리뷰 ID) → 유형별 걸린 낱말. 원문은 바뀌지 않으므로 서버가 켜져 있는 동안 재사용한다
+
+
+def _terms(g: Game, kc, rid: str) -> dict[str, list[str]]:
+    k = (g.key, rid)
+    if k not in _TERMS:
+        txt = g.text.get(rid)
+        _TERMS[k] = matched_terms(kc, txt) if txt else {}
+    return _TERMS[k]
+
+
+def overview(con, g: Game, kc, min_n: int, period=None, start=None, end=None, summary: dict | None = None,
+             scope_key: str | None = None, top_terms: int = 5) -> dict:
+    """첫 화면(15주차): 고른 기간의 모든 리뷰에 대한 자동 분석(키워드) 결과와 사람 검증 표본 비교. 읽기 전용.
+
+    - 자동 분석: 사람 검토 여부와 관계없이 키워드 라벨(model_labels)을 리뷰 전부에서 센다.
+    - 유형별로 많이 나오는 내용: 그 유형으로 분류된 리뷰에서 실제로 걸린 낱말 상위, LLM 인용 요약(있으면).
+    - 사람 검증: 사람이 확정·수정한 리뷰의 유형별 건수. 자동 분석 상위 3과 구성·순서가 같은지, 30건 미만 유형이 있는지.
+    - 공식 순위 규칙(aggregate)과 DB 는 바꾸지 않는다.
+    """
+    w, a = _where(period, start, end)
+    rows = con.execute(f"SELECT review_id, model_labels, period FROM current WHERE {w}", a).fetchall()
+    n = len(rows)
+    cnt: Counter = Counter()
+    terms: dict[str, Counter] = {}
+    for rid, ml, _ in rows:
+        labs = [t for t in (ml or "").split(";") if t]
+        cnt.update(labs)
+        if labs and rid in g.text:
+            mt = _terms(g, kc, rid)
+            for t in labs:
+                terms.setdefault(t, Counter()).update(mt.get(t, []))
+    auto = sorted(((t, c) for t, c in cnt.items() if t in TYPES9), key=lambda x: (-x[1], x[0]))
+    auto_top3 = [t for t, _ in auto[:3]]
+    hn, hc = counts(con, HUMAN, period, start, end)
+    h_order = sorted(((t, hc.get(t, 0)) for t in TYPES9 if hc.get(t, 0) > 0), key=lambda x: (-x[1], x[0]))
+    h_top3 = [t for t, _ in h_order[:3]]
+    hper = dict(con.execute(f"SELECT coalesce(period, '-'), count(*) FROM current WHERE {w} AND status IN ('human_confirmed', 'human_corrected') GROUP BY 1", a).fetchall())
+    in_ab = sum(1 for _, _, p in rows if p in ("A", "B"))
+    sample_note = None
+    if hn and period is None and in_ab < n and set(hper) <= {"A", "B"}:
+        sample_note = (f"사람 검증 표본 {hn}건은 모두 묶음 A·B에서 뽑았습니다. 이 범위 {n:,}건 중 묶음 A·B 밖 {n - in_ab:,}건은 "
+                       "표본에 없어, 이 범위 전체의 검증으로는 한계가 있습니다")
+    over = {}
+    for t in auto_top3:
+        if hn and hc.get(t):
+            over[t] = round((cnt[t] / n) / (hc[t] / hn), 2)
+    summ = {}
+    if summary and scope_key:
+        for r in summary.get("results", []):
+            if r.get("scope") == scope_key and r.get("type") in auto_top3:
+                summ[r["type"]] = {"basis_n": r["n"], "kept": r["kept"], "removed_n": len(r.get("removed", []))}
+    return {
+        "game": g.key, "total": n, "basis": "자동 분석 = 키워드 기준선(모든 리뷰) · 검증 = 사람이 확정·수정한 리뷰",
+        "auto": {"counts": dict(cnt), "rates": {t: round(c / n, 4) for t, c in cnt.items()} if n else {},
+                 "ranked": auto, "top3": auto_top3},
+        "terms": {t: terms.get(t, Counter()).most_common(top_terms) for t, _ in auto[:5]},
+        "human": {"denominator": hn, "counts": hc, "order": h_order, "top3": h_top3, "min_n": min_n,
+                  "short": [t for t in h_top3 if hc.get(t, 0) < min_n]},
+        "check": {"set_match": bool(hn) and set(auto_top3) == set(h_top3),
+                  "order_match": bool(hn) and auto_top3 == h_top3, "sample_note": sample_note},
+        "overcount": over,
+        "summary": {"available": bool(summ), "items": summ,
+                    "check": (summary or {}).get("check") if summ else None},
+    }
+
+
 LLM_DONE = ("auto_confirmed", "pending_review", "on_hold")  # 분류실패(failed)·결과 없음은 뺀다
 
 
