@@ -284,11 +284,12 @@ function refresh() {
 function renderBatch(b) {
   const last = b.last_success ? `마지막 성공 배치 ${when(b.last_success.finished_at)} · ${fmt(b.last_success.rows)}건` : "성공한 배치 없음";
   const cls = {"정상": "", "대기": "wait", "장애": "bad", "결과 없음": "none"}[b.state] ?? "none";
-  $("batchLine").innerHTML = `<span class="dot ${cls}"></span>${esc(b.state)} · ${esc(last)}`;
+  const shown = b.state === "장애" ? "에러" : b.state;  // 화면 표기만 "에러"(API 값은 그대로 "장애")
+  $("batchLine").innerHTML = `<span class="dot ${cls}"></span>${esc(shown)} · ${esc(last)}`;
   let html = "";
   const prev = b.last_success ? "아래 수치는 직전 성공 결과입니다." : "아직 성공한 결과가 없어 표시할 수치가 없습니다.";
   if (b.state === "대기") html = `<div class="alert amb"><b>대기 · 배치 진행 중 ${b.progress}% (${fmt(b.done)}/${fmt(b.total)})</b> — ${prev} 배치가 끝나면 수치와 배치 시각이 바뀝니다.</div>`;
-  if (b.state === "장애") html = `<div class="alert warn"><b>장애 · 배치 실패 ${esc(b.error_code)} (${when(b.failed_at)})</b> — ${fmt(b.done)}/${fmt(b.total)}건까지 저장했습니다. ${prev}<br><span class="small">다음 행동: ${esc(b.next_action)}</span></div>`;
+  if (b.state === "장애") html = `<div class="alert warn"><b>에러 · 배치 실패 ${esc(b.error_code)} (${when(b.failed_at)})</b> — ${fmt(b.done)}/${fmt(b.total)}건까지 저장했습니다. ${prev}<br><span class="small">다음 행동: ${esc(b.next_action)}</span></div>`;
   if (b.state === "결과 없음") html = `<div class="alert info"><b>아직 성공한 배치 결과가 없습니다.</b> 배치를 실행하면 결과가 나타납니다.</div>`;
   $("banner").innerHTML = S.screen === "try" ? "" : html;
 }
