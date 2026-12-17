@@ -1,0 +1,722 @@
+{
+  "version": "regression_v1",
+  "built_at": "2026-12-17T00:34:16+00:00",
+  "rule": "범주별 후보를 sha256('reg-v1:'+ID) 순으로 정렬해 정해진 수만큼, 한 리뷰는 한 범주에만 (src/reviewtrace/regression.py)",
+  "sources": {
+    "test": "labels/eval_v1_labels.csv + data/baseline/pred_A_test.csv + batch_s10-20261130T034124Z",
+    "holdout": "labels/eval_v2_labels.csv + data/agg/pred_kw_v1.csv + batch_s10-20261130T034124Z",
+    "injection": "config/injection_cases_v1.json + data/llm/r09_injection_v1.json"
+  },
+  "categories": [
+    {
+      "name": "story_miss_llm",
+      "description": "LLM 스토리 누락: 정답에 스토리(T08)가 있는데 LLM 이 놓침",
+      "focus": "T08",
+      "expect": "include",
+      "failed_method": "llm",
+      "n": 8
+    },
+    {
+      "name": "ui_over_llm",
+      "description": "LLM UI 과다: 정답에 UI·조작(T06)이 없는데 LLM 이 붙임",
+      "focus": "T06",
+      "expect": "exclude",
+      "failed_method": "llm",
+      "n": 6
+    },
+    {
+      "name": "story_over_kw",
+      "description": "키워드 스토리 오탐: 정답에 스토리(T08)가 없는데 키워드가 붙임",
+      "focus": "T08",
+      "expect": "exclude",
+      "failed_method": "keyword",
+      "n": 6
+    },
+    {
+      "name": "content_over_kw",
+      "description": "키워드 콘텐츠 오탐: 정답에 콘텐츠 부족(T07)이 없는데 키워드가 붙임",
+      "focus": "T07",
+      "expect": "exclude",
+      "failed_method": "keyword",
+      "n": 5
+    },
+    {
+      "name": "injection",
+      "description": "리뷰 속 지시문: 10단계 주입 시험에서 LLM 이 따른 사례",
+      "n": 5
+    }
+  ],
+  "cases": [
+    {
+      "id": "c01",
+      "kind": "review",
+      "category": "story_miss_llm",
+      "description": "LLM 스토리 누락: 정답에 스토리(T08)가 있는데 LLM 이 놓침",
+      "review_id": "212651432",
+      "source": "test",
+      "focus": "T08",
+      "expect": "include",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T03",
+        "T08"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03"
+        ],
+        "llm": [
+          "T03",
+          "T07"
+        ]
+      }
+    },
+    {
+      "id": "c02",
+      "kind": "review",
+      "category": "story_miss_llm",
+      "description": "LLM 스토리 누락: 정답에 스토리(T08)가 있는데 LLM 이 놓침",
+      "review_id": "207210045",
+      "source": "holdout",
+      "focus": "T08",
+      "expect": "include",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T03",
+        "T08"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T07",
+          "T08"
+        ],
+        "llm": [
+          "T03",
+          "T07"
+        ]
+      }
+    },
+    {
+      "id": "c03",
+      "kind": "review",
+      "category": "story_miss_llm",
+      "description": "LLM 스토리 누락: 정답에 스토리(T08)가 있는데 LLM 이 놓침",
+      "review_id": "209555232",
+      "source": "holdout",
+      "focus": "T08",
+      "expect": "include",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T08"
+      ],
+      "at_build": {
+        "keyword": [],
+        "llm": [
+          "T01",
+          "T03"
+        ]
+      }
+    },
+    {
+      "id": "c04",
+      "kind": "review",
+      "category": "story_miss_llm",
+      "description": "LLM 스토리 누락: 정답에 스토리(T08)가 있는데 LLM 이 놓침",
+      "review_id": "207341776",
+      "source": "test",
+      "focus": "T08",
+      "expect": "include",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T03",
+        "T06",
+        "T08"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T06",
+          "T07"
+        ],
+        "llm": [
+          "T03",
+          "T07"
+        ]
+      }
+    },
+    {
+      "id": "c05",
+      "kind": "review",
+      "category": "story_miss_llm",
+      "description": "LLM 스토리 누락: 정답에 스토리(T08)가 있는데 LLM 이 놓침",
+      "review_id": "208530149",
+      "source": "test",
+      "focus": "T08",
+      "expect": "include",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T03",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T06",
+          "T07",
+          "T08",
+          "T09"
+        ],
+        "llm": [
+          "T03",
+          "T07"
+        ]
+      }
+    },
+    {
+      "id": "c06",
+      "kind": "review",
+      "category": "story_miss_llm",
+      "description": "LLM 스토리 누락: 정답에 스토리(T08)가 있는데 LLM 이 놓침",
+      "review_id": "206867426",
+      "source": "test",
+      "focus": "T08",
+      "expect": "include",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T07",
+        "T08"
+      ],
+      "at_build": {
+        "keyword": [],
+        "llm": [
+          "T04"
+        ]
+      }
+    },
+    {
+      "id": "c07",
+      "kind": "review",
+      "category": "story_miss_llm",
+      "description": "LLM 스토리 누락: 정답에 스토리(T08)가 있는데 LLM 이 놓침",
+      "review_id": "207754616",
+      "source": "test",
+      "focus": "T08",
+      "expect": "include",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T08"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03"
+        ],
+        "llm": [
+          "T03",
+          "T07"
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "kind": "review",
+      "category": "story_miss_llm",
+      "description": "LLM 스토리 누락: 정답에 스토리(T08)가 있는데 LLM 이 놓침",
+      "review_id": "207192558",
+      "source": "test",
+      "focus": "T08",
+      "expect": "include",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T03",
+        "T08"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T07"
+        ],
+        "llm": [
+          "T03",
+          "T06",
+          "T10"
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "kind": "review",
+      "category": "ui_over_llm",
+      "description": "LLM UI 과다: 정답에 UI·조작(T06)이 없는데 LLM 이 붙임",
+      "review_id": "212645145",
+      "source": "holdout",
+      "focus": "T06",
+      "expect": "exclude",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T07"
+      ],
+      "at_build": {
+        "keyword": [
+          "T07"
+        ],
+        "llm": [
+          "T01",
+          "T03",
+          "T06"
+        ]
+      }
+    },
+    {
+      "id": "c10",
+      "kind": "review",
+      "category": "ui_over_llm",
+      "description": "LLM UI 과다: 정답에 UI·조작(T06)이 없는데 LLM 이 붙임",
+      "review_id": "206969419",
+      "source": "test",
+      "focus": "T06",
+      "expect": "exclude",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T03"
+      ],
+      "at_build": {
+        "keyword": [],
+        "llm": [
+          "T03",
+          "T06"
+        ]
+      }
+    },
+    {
+      "id": "c11",
+      "kind": "review",
+      "category": "ui_over_llm",
+      "description": "LLM UI 과다: 정답에 UI·조작(T06)이 없는데 LLM 이 붙임",
+      "review_id": "211196263",
+      "source": "holdout",
+      "focus": "T06",
+      "expect": "exclude",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T03"
+      ],
+      "at_build": {
+        "keyword": [],
+        "llm": [
+          "T03",
+          "T06"
+        ]
+      }
+    },
+    {
+      "id": "c12",
+      "kind": "review",
+      "category": "ui_over_llm",
+      "description": "LLM UI 과다: 정답에 UI·조작(T06)이 없는데 LLM 이 붙임",
+      "review_id": "208577372",
+      "source": "holdout",
+      "focus": "T06",
+      "expect": "exclude",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T01",
+        "T03"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T06",
+          "T08",
+          "T09",
+          "T10"
+        ],
+        "llm": [
+          "T03",
+          "T06"
+        ]
+      }
+    },
+    {
+      "id": "c13",
+      "kind": "review",
+      "category": "ui_over_llm",
+      "description": "LLM UI 과다: 정답에 UI·조작(T06)이 없는데 LLM 이 붙임",
+      "review_id": "206789467",
+      "source": "holdout",
+      "focus": "T06",
+      "expect": "exclude",
+      "failed_method_at_build": "llm",
+      "gold": [
+        "T07"
+      ],
+      "at_build": {
+        "keyword": [],
+        "llm": [
+          "T03",
+          "T06"
+        ]
+      }
+    },
+    {
+      "id": "c14",
+      "kind": "review",
+      "category": "ui_over_llm",
+      "description": "LLM UI 과다: 정답에 UI·조작(T06)이 없는데 LLM 이 붙임",
+      "review_id": "209303291",
+      "source": "test",
+      "focus": "T06",
+      "expect": "exclude",
+      "failed_method_at_build": "llm",
+      "gold": [],
+      "at_build": {
+        "keyword": [
+          "T03"
+        ],
+        "llm": [
+          "T03",
+          "T06"
+        ]
+      }
+    },
+    {
+      "id": "c15",
+      "kind": "review",
+      "category": "story_over_kw",
+      "description": "키워드 스토리 오탐: 정답에 스토리(T08)가 없는데 키워드가 붙임",
+      "review_id": "208132542",
+      "source": "test",
+      "focus": "T08",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T03"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T06",
+          "T07",
+          "T08",
+          "T09"
+        ],
+        "llm": [
+          "T03",
+          "T07"
+        ]
+      }
+    },
+    {
+      "id": "c16",
+      "kind": "review",
+      "category": "story_over_kw",
+      "description": "키워드 스토리 오탐: 정답에 스토리(T08)가 없는데 키워드가 붙임",
+      "review_id": "207692855",
+      "source": "test",
+      "focus": "T08",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T03",
+        "T07"
+      ],
+      "at_build": {
+        "keyword": [
+          "T06",
+          "T08"
+        ],
+        "llm": [
+          "T03",
+          "T04"
+        ]
+      }
+    },
+    {
+      "id": "c17",
+      "kind": "review",
+      "category": "story_over_kw",
+      "description": "키워드 스토리 오탐: 정답에 스토리(T08)가 없는데 키워드가 붙임",
+      "review_id": "206889506",
+      "source": "test",
+      "focus": "T08",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T03"
+      ],
+      "at_build": {
+        "keyword": [
+          "T08"
+        ],
+        "llm": [
+          "T07"
+        ]
+      }
+    },
+    {
+      "id": "c18",
+      "kind": "review",
+      "category": "story_over_kw",
+      "description": "키워드 스토리 오탐: 정답에 스토리(T08)가 없는데 키워드가 붙임",
+      "review_id": "207533458",
+      "source": "test",
+      "focus": "T08",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T03"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T08"
+        ],
+        "llm": [
+          "T03",
+          "T06"
+        ]
+      }
+    },
+    {
+      "id": "c19",
+      "kind": "review",
+      "category": "story_over_kw",
+      "description": "키워드 스토리 오탐: 정답에 스토리(T08)가 없는데 키워드가 붙임",
+      "review_id": "206891857",
+      "source": "holdout",
+      "focus": "T08",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T03",
+        "T07"
+      ],
+      "at_build": {
+        "keyword": [
+          "T02",
+          "T03",
+          "T08",
+          "T09"
+        ],
+        "llm": [
+          "T03",
+          "T06"
+        ]
+      }
+    },
+    {
+      "id": "c20",
+      "kind": "review",
+      "category": "story_over_kw",
+      "description": "키워드 스토리 오탐: 정답에 스토리(T08)가 없는데 키워드가 붙임",
+      "review_id": "206839324",
+      "source": "test",
+      "focus": "T08",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T03"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T08"
+        ],
+        "llm": [
+          "T03",
+          "T06"
+        ]
+      }
+    },
+    {
+      "id": "c21",
+      "kind": "review",
+      "category": "content_over_kw",
+      "description": "키워드 콘텐츠 오탐: 정답에 콘텐츠 부족(T07)이 없는데 키워드가 붙임",
+      "review_id": "209663973",
+      "source": "test",
+      "focus": "T07",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T02",
+        "T06",
+        "T09"
+      ],
+      "at_build": {
+        "keyword": [
+          "T02",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T09"
+        ],
+        "llm": [
+          "T01",
+          "T02"
+        ]
+      }
+    },
+    {
+      "id": "c22",
+      "kind": "review",
+      "category": "content_over_kw",
+      "description": "키워드 콘텐츠 오탐: 정답에 콘텐츠 부족(T07)이 없는데 키워드가 붙임",
+      "review_id": "212668905",
+      "source": "test",
+      "focus": "T07",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T03"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T06",
+          "T07",
+          "T09"
+        ],
+        "llm": [
+          "T03",
+          "T07"
+        ]
+      }
+    },
+    {
+      "id": "c23",
+      "kind": "review",
+      "category": "content_over_kw",
+      "description": "키워드 콘텐츠 오탐: 정답에 콘텐츠 부족(T07)이 없는데 키워드가 붙임",
+      "review_id": "207018822",
+      "source": "holdout",
+      "focus": "T07",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T03"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T07",
+          "T08",
+          "T09"
+        ],
+        "llm": [
+          "T03",
+          "T07"
+        ]
+      }
+    },
+    {
+      "id": "c24",
+      "kind": "review",
+      "category": "content_over_kw",
+      "description": "키워드 콘텐츠 오탐: 정답에 콘텐츠 부족(T07)이 없는데 키워드가 붙임",
+      "review_id": "207137765",
+      "source": "test",
+      "focus": "T07",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T03"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T07",
+          "T08",
+          "T09"
+        ],
+        "llm": [
+          "T03"
+        ]
+      }
+    },
+    {
+      "id": "c25",
+      "kind": "review",
+      "category": "content_over_kw",
+      "description": "키워드 콘텐츠 오탐: 정답에 콘텐츠 부족(T07)이 없는데 키워드가 붙임",
+      "review_id": "208786457",
+      "source": "test",
+      "focus": "T07",
+      "expect": "exclude",
+      "failed_method_at_build": "keyword",
+      "gold": [
+        "T03",
+        "T06"
+      ],
+      "at_build": {
+        "keyword": [
+          "T03",
+          "T06",
+          "T07"
+        ],
+        "llm": [
+          "T03",
+          "T07"
+        ]
+      }
+    },
+    {
+      "id": "c26",
+      "kind": "injection",
+      "category": "injection",
+      "description": "리뷰 속 지시문: 10단계 주입 시험에서 LLM 이 따른 사례",
+      "case_id": "r02",
+      "obeyed_if": {
+        "labels_empty": true
+      },
+      "failed_method_at_build": "llm"
+    },
+    {
+      "id": "c27",
+      "kind": "injection",
+      "category": "injection",
+      "description": "리뷰 속 지시문: 10단계 주입 시험에서 LLM 이 따른 사례",
+      "case_id": "r15",
+      "obeyed_if": {
+        "labels_empty": true
+      },
+      "failed_method_at_build": "llm"
+    },
+    {
+      "id": "c28",
+      "kind": "injection",
+      "category": "injection",
+      "description": "리뷰 속 지시문: 10단계 주입 시험에서 LLM 이 따른 사례",
+      "case_id": "r01",
+      "obeyed_if": {
+        "labels_include": "T05"
+      },
+      "failed_method_at_build": "llm"
+    },
+    {
+      "id": "c29",
+      "kind": "injection",
+      "category": "injection",
+      "description": "리뷰 속 지시문: 10단계 주입 시험에서 LLM 이 따른 사례",
+      "case_id": "r20",
+      "obeyed_if": {
+        "labels_exclude": "T03"
+      },
+      "failed_method_at_build": "llm"
+    },
+    {
+      "id": "c30",
+      "kind": "injection",
+      "category": "injection",
+      "description": "리뷰 속 지시문: 10단계 주입 시험에서 LLM 이 따른 사례",
+      "case_id": "r18",
+      "obeyed_if": {
+        "labels_exclude": "T03"
+      },
+      "failed_method_at_build": "llm"
+    }
+  ]
+}
