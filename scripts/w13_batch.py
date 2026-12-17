@@ -45,7 +45,7 @@ def main():
     run_dir = ROOT / "runs" / gc["run"]
     ckpt = run_dir / "kw_trace.jsonl"
     if args.reset and ckpt.exists():
-        ckpt.rename(ckpt.with_suffix(".jsonl.bak"))
+        ckpt.replace(ckpt.with_suffix(".jsonl.bak"))  # Windows 에서도 이전 백업을 덮어쓴다
     llm = None
     if args.llm:
         classify, probe, _ = make_llm(ROOT, environment="batch", release=gc["run"])
